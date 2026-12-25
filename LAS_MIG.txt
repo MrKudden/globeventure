@@ -1,0 +1,1 @@
+Publicera index.html, manifest.webmanifest, sw.js och båda PNG-ikonerna tillsammans på en HTTPS-webbplats. Öppna adressen i Safari, välj Dela > Lägg till på hemskärmen. Öppna online första gången. Sparningar är lokala per webbläsare/webbadress. Ändra cacheversion i sw.js vid nästa utgåva.

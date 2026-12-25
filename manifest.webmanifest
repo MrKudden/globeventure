@@ -1,0 +1,1 @@
+{"name": "Globeventure – Pocket Atlas", "short_name": "Globeventure", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#244e49", "theme_color": "#244e49", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
