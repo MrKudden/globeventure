@@ -122,3 +122,5 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 #home .menu:has(#setup:not([hidden])){width:min(580px,88vw);max-height:100%;overflow:auto}
 #home .menu:has(#setup:not([hidden]))>img{max-height:min(22dvh,95px)}
 }
+
+.soundsettings{display:grid;gap:8px;margin:8px 0}.soundsettings label{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:8px}.soundsettings input{padding:0;accent-color:#244e49}.soundsettings output{text-align:right;font-size:12px}
