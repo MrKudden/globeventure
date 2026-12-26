@@ -50,3 +50,5 @@ dialog:open:has(.book) #body{display:flex;overflow:hidden}
 .ripple{animation-duration:4.5s;stroke-width:2.2}
 
 .canvas094{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.motionoff .canvas094{display:none}@media(prefers-reduced-motion:reduce){.canvas094{display:none}}
+
+.canvas094{z-index:1}.motionoff .canvas094{display:block}@media(prefers-reduced-motion:reduce){.canvas094{display:block}}
