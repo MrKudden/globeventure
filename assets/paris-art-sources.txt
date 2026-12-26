@@ -1,0 +1,5 @@
+Public-domain artwork reproductions from The Metropolitan Museum of Art, obtained from the Museum's Open Access API, 2026-12-26. Each record returned isPublicDomain: true.
+Vincent van Gogh, Wheat Field with Cypresses (1889), https://www.metmuseum.org/art/collection/search/436535
+Edgar Degas, A Woman Seated beside a Vase of Flowers (1865), https://www.metmuseum.org/art/collection/search/436121
+Vincent van Gogh, Self-Portrait with a Straw Hat (1887), https://www.metmuseum.org/art/collection/search/436532
+Vincent van Gogh, L’Arlésienne (1888–89), https://www.metmuseum.org/art/collection/search/436529
