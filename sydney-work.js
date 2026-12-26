@@ -44,7 +44,7 @@ Varför kontrolleras behörigheter inför säsongen?|För att rätt personer ska
 banks.lifeguard=quizRows(`
 Du ser en person försvinna under ytan. Vilken uppgift är viktig att minnas när du larmar?|Senast sedda position|Pris på hyrbrädan|Färg på närmaste parasoll utan riktning
 En simmare ropar och vinkar för hjälp. Vad är din första uppgift som utkik?|Larma laget och håll visuell kontakt|Vänta till nästa rast|Gå till kiosken
-En person ligger onormalt stilla med ansiktet i vattnet. Hur bedöms det?|Möjligt akut nödläge|Säkert en lek|Ett vanligt sätt att sola
+En person ligger orörlig med ansiktet i vattnet. Hur bedöms det?|Möjligt akut nödläge|Säkert en lek|Ett vanligt sätt att sola
 En badgäst rör armarna men tar sig inte fram och har munnen vid ytan. Vad misstänker du?|Möjlig drunkningssituation|Perfekt simteknik|Att personen fotograferar
 Varför räcker det inte att lyssna efter rop på hjälp?|Drunkning kan ske tyst|Alla simmare har visselpipa|Vatten förstärker alla röster
 En förälder pekar mot en drivande badring med ett barn. Vad rapporterar du?|Barnets position och driftriktning direkt|Bara badringens fabrikat|Familjens bilmodell
@@ -123,7 +123,7 @@ Vad gör du med en blöt radio som inte är vattentät?|Tar den ur bruk för kon
 Vem får köra en motordriven räddningsfarkost i tjänst?|Behörig utsedd förare|Vilken turist som helst|Den som står närmast
 Vad behöver hållas fritt när en räddningsbåt sjösätts?|Den markerade sjösättningskorridoren|Kaféets uteservering|Cykelstället i staden
 En okänd manet ligger på stranden. Vad säger du till barnen?|Håll avstånd och rör den inte|Plocka upp den i handen|Kasta den på varandra
-Varför rapporterar laget en ansamling av blåflaskor vid stranden?|De kan orsaka smärtsamma brännskador från nässelceller|De visar exakt vindstyrka|De renar allt vatten
+Varför rapporterar laget en ansamling av nässeldjur som kallas bluebottles vid stranden?|Deras nässelceller kan orsaka smärtsamma stick|De visar exakt vindstyrka|De renar allt vatten
 Vad är rätt vid en misstänkt hajobservation i badzonen?|Meddela ledaren direkt och följ varningsplanen|Simma ut för ett foto|Tysta alla varningar
 Vad behöver noteras när ett större djur rör sig längs stranden?|Position och rörelseriktning|Ett påhittat namn|Matvanor från en film
 Vem avgör när ett avspärrat vattenområde får öppnas igen?|Behörig ansvarig efter ny riskbedömning|Första otåliga besökare|Glassförsäljaren
@@ -212,13 +212,13 @@ Vilken egenskap hos vombatens pung minskar mängden jord som kommer in vid gräv
 Vilket fynd i vombathägnet kan vara normalt för arten?|Kubformad spillning|Ett bo med ägg|Fällda horn
 Vilket material passar bättre i en kontrollerad grävzon för vombat?|Godkänt grävbart jordsubstrat|Vassa glasbitar|Slät stålplåt
 Varför finns en sval skyddad håla i vombatens miljö?|För vila och skydd mot hetta|För att lagra besökares väskor|För att träna flygning
-Vilken föda fångar den mindre pingvinen ofta till havs?|Småfisk|Eukalyptusblad|Gräsfrön
+Vilken föda fångar dvärgpingvinen ofta till havs?|Småfisk|Eukalyptusblad|Gräsfrön
 Hur tar sig en pingvin fram under vatten?|Driver sig fram med vingarna|Ror med näbben|Använder gälar
 Varför måste pingviner kunna komma upp till ytan?|De andas luft med lungor|De behöver dricka luft|De saknar blod
 Vad ska vara lätt att nå från pingvinernas bassäng?|En säker väg upp på land|En hög hal stege|En öppen servicebrunn
 Varför kontrolleras fiskens kylkedja för pingviner?|För att undvika att fodret förstörs|För att ändra fiskens art|För att öka salthalten
 Vad antecknar du när en pingvin avvisar sin fisk?|Individ och mängd den faktiskt åt|Bara gruppens namn|Att alla åt upp
-Vad används en holk till för häckande mindre pingviner?|Skyddad boplats|Förvaring av kemikalier|Plats för publikens skor
+Vad används en holk till för häckande dvärgpingviner?|Skyddad boplats|Förvaring av kemikalier|Plats för publikens skor
 En pingvin har oljig förorenad fjäderdräkt. Vem ska bedöma den?|Parkens veterinärteam|En besökare med schampo|Glassförsäljaren
 Vad letar ett kortnäbbat myrpiggsvin efter vid en termitstack?|Insekter|Sjögräs|Fruktjuice
 Vilken kroppsdel fångar små insekter hos myrpiggsvinet?|Klibbig tunga|En snabel med tänder|Simfenor
@@ -228,14 +228,14 @@ Vad kan Emily erbjuda myrpiggsvinet för att stimulera födosök?|Godkänt foder
 Hur reagerar ett myrpiggsvin ofta om det känner sig hotat?|Rullar ihop sig eller gräver ner sig|Flyger till trädtoppen|Tappar alla taggar frivilligt
 Varför behövs kontroll av botten längs myrpiggsvinets stängsel?|Djuret kan gräva sig under hinder|Djuret kan lösa upp metall|Stängsel gör djuret flygkunnigt
 Vad för slags strukturer är myrpiggsvinets taggar?|Omvandlade hår|Små horn av ben|Hårda fjädrar
-Vilken fågel har en pensellik tungspets anpassad för nektar?|Regnbågslorikit|Emu|Mindre pingvin
+Vilken fågel har en pensellik tungspets anpassad för nektar?|Regnbågslorikit|Emu|Dvärgpingvin
 Varför rengörs nektarskålar ofta?|Söt vätska kan snabbt bli dålig|Fåglar kan inte se rena skålar|Skålarna ska lukta jäst
 Vad erbjuder olika grova sittgrenar en lorikit?|Variation för fötter och grepp|Samma belastning hela tiden|En plats för simträning
 Vilken växtresurs samlar regnbågslorikiter utöver nektar?|Pollen|Bark som enda näring|Rötter under havsbotten
 Varför har fågelvoljären en sluss med två dörrar?|Minskar risken att fåglar flyger ut|Gör sittpinnarna högre|Ersätter all ventilation
 Vad gör du om en fågel sitter i slussen?|Håller ytterdörren stängd och följer återföringsrutinen|Öppnar mot publiken|Lämnar båda dörrarna öppna
 En lorikit sitter uppburrad och ovanligt stilla. Vad gör du?|Rapporterar förändringen för bedömning|Antar att den vill uppträda|Sätter in fler besökare
-Vilken annan australisk fågel tillhör papegojordningen?|Gultofskakadua|Svart svan|Kookaburra
+Vilken av dessa australiska fåglar tillhör papegojordningen?|Gultofskakadua|Svart svan|Kookaburra
 Vilken föda passar den tasmanska djävulens naturliga roll som asätare?|Kött|Enbart gräs|Nektar
 När är tasmanska djävlar vanligen mest aktiva?|På natten|Bara mitt på dagen|Endast under gryning i juni
 Vilken typ av viloplats passar en tasmansk djävul?|Mörkt skyddat krypin|Öppen belyst scen|Flytande flotte
@@ -258,7 +258,7 @@ Varför används separata håvar för olika grodgrupper?|Minska risken för smit
 Vad visar en våg som tarerats med tom skål före vägning?|Innehållets nettovikt när maten lagts i|Skålens pris|Djurets ålder
 Dagens fodergiva är 600 gram i tre lika mål. Hur mycket per mål?|200 gram|300 gram|180 gram
 Fyra djur får vardera 75 gram. Vilken totalmängd väger du upp?|300 gram|225 gram|750 gram
-Hur många gram är 1,2 kg hö?|1 200 gram|120 gram|12 000 gram
+Hur många gram väger 1,2 kg hö?|1 200 gram|120 gram|12 000 gram
 Du erbjuder 350 gram och väger 80 gram rester utan spill. Hur mycket åts?|270 gram|430 gram|280 gram
 En skål väger 100 gram tom och 450 gram fylld. Vad väger maten?|350 gram|550 gram|450 gram
 Två identiska förpackningar har olika sista användningsdag. Vilken väljer du först om båda är godkända?|Den med kortast tid kvar|Den senaste leveransen oavsett datum|Ingen förrän båda gått ut

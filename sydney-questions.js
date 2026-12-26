@@ -1,7 +1,7 @@
 cityKnowledge11.Sydney=quizRows(`
 I vilket land ligger Sydney?|Australien|Nya Zeeland|Sydafrika
 Vilken delstat har Sydney som huvudstad?|New South Wales|Victoria|Queensland
-Vilken förkortning syns på delstatens registreringsskyltar?|NSW|WA|SA
+Vilken förkortning används för New South Wales på registreringsskyltar?|NSW|WA|SA
 Vilken stad är Australiens federala huvudstad?|Canberra|Sydney|Melbourne
 På vilken kust ligger Sydney?|Östkusten|Västkusten|Nordkusten
 Vilket hav möter Sydneys kust?|Tasmanhavet|Korallhavet|Arafurahavet
@@ -12,9 +12,9 @@ Ungefär vilken breddgrad har Sydney?|34° syd|12° nord|60° syd
 Vilken årstid är det normalt i Sydney vid jul?|Sommar|Vinter|Vår
 När börjar den australiska meteorologiska vintern?|Juni|Mars|December
 Vilken månad hör till våren i Sydney?|Oktober|Januari|Juli
-Vilken tid använder Sydney under australisk vinter?|UTC+10|UTC+8|UTC+12
+Vilken tidszon gäller i Sydney under australisk vinter?|UTC+10|UTC+8|UTC+12
 Hur ändras klockan när Sydney går över till sommartid?|En timme framåt|En timme bakåt|Två timmar framåt
-Vilken stad ligger längst norrut av dessa tre?|Brisbane|Sydney|Melbourne
+Vilken av de tre städerna ligger längst norrut?|Brisbane|Sydney|Melbourne
 Vilken storstad ligger sydväst om Sydney i Victoria?|Melbourne|Perth|Darwin
 Vilket bergsområde ligger väster om Sydney?|Blue Mountains|Southern Alps|Grampians
 Vilken ort i Blue Mountains är känd för utsikten mot Three Sisters?|Katoomba|Manly|Newcastle
@@ -41,7 +41,7 @@ Vad var en viktig funktion hos den tidiga brittiska kolonin?|Straffkoloni|Skidor
 Efter vem fick Sydney sitt engelska namn?|Lord Sydney|Drottning Victoria|Kapten Cook
 Vilken brittisk sjöfarare kom till Botany Bay 1770?|James Cook|Francis Drake|Walter Raleigh
 Vad hette Cooks fartyg vid besöket 1770?|Endeavour|Beagle|Bounty
-Vilken effekt fick kolonisationen för många lokala urfolkssamhällen?|Förlust av mark och spridning av sjukdomar|Oinskränkt tillgång till all mark|Inga samhällsförändringar
+Hur påverkade den brittiska kolonisationen många aboriginska samhällen?|Förlust av mark och spridning av sjukdomar|Oinskränkt tillgång till all mark|Inga samhällsförändringar
 Vilket år bildades Australiens federation?|1901|1788|1945
 Vilket brittiskt arv märks i vägtrafiken?|Vänstertrafik|Högertrafik|Hastigheter i knop
 Vilken valuta används i Sydney?|Australisk dollar|Nyzeeländsk dollar|Brittiskt pund
@@ -90,7 +90,7 @@ Till vilken stad går den stora havskappseglingen från Sydney på annandagen?|H
 På vilken ö ligger målet för Sydney–Hobart?|Tasmanien|Bali|Nya Guinea
 Vilken fågel känns igen på vit fjäderdräkt och lång böjd svart näbb i stadsparkerna?|Australisk ibis|Kungsfiskare|Emu
 Vilken fågel har ett läte som låter som skratt?|Skrattkokaburra|Kejsarpingvin|Kiwi
-Vilken färg har tofsen hos en större gultofskakadua?|Gul|Blå|Röd
+Vilken färg har den uppfällbara tofsen på en sulphur-crested cockatoo?|Gul|Blå|Röd
 Vad är de stora flyghundar som kan ses i skymningen?|Fladdermöss|Rovfåglar|Flygekorrar
 Vilket barrträd med symmetriska grenvarv syns ofta vid stränderna?|Norfolkgran|Fjällbjörk|Olivträd
 Vilken dryck består av espresso och mjölk med ett tunt lager mikroskum?|Flat white|Long black|Iste
@@ -117,12 +117,12 @@ Vad består takens bärande ribbor huvudsakligen av?|Prefabricerad betong|Massiv
 Från vilket land levererades de keramiska takplattorna?|Sverige|Spanien|Japan
 Vilken svensk ort förknippas med tillverkningen av operans takplattor?|Höganäs|Kiruna|Visby
 Vilka nyanser kombineras på taken?|Vitt och gräddvitt|Rött och svart|Grönt och blått
-Hur många keramiska plattor täcker taken ungefär?|Drygt en miljon|Ungefär tusen|Cirka tio tusen
+Ungefär hur många keramiska plattor täcker operahusets tak?|Drygt en miljon|Ungefär tusen|Cirka tio tusen
 Vad påminner takens silhuett många om ute på hamnen?|Segel|Fyrkantiga containrar|Radiomaster
 Vilken sal är störst sett till publikplatser på operahuset?|Concert Hall|Drama Theatre|Utzon Room
 Efter vilken australisk sopran har operascenen fått sitt namn?|Joan Sutherland|Nellie Melba|Kylie Minogue
 Vilket stort instrument har byggts in i Concert Hall?|Piporgel|Cembalo|Harpa
-Vad kallas rummet som Utzon själv ritade om interiören till på 2000-talet?|Utzon Room|Great Hall|The Studio i Melbourne
+Vilket rum i operahuset återinvigdes 2004 efter Utzons omgestaltning?|Utzon Room|Great Hall|The Studio i Melbourne
 Vilket år lämnade Utzon det ursprungliga byggprojektet?|1966|1956|1976
 Vilken arkitekt ledde teamet som slutförde mycket av interiören efter Utzon?|Peter Hall|Alvar Aalto|Antoni Gaudí
 När togs Sydney Opera House upp på Unescos världsarvslista?|2007|1987|1973
@@ -154,7 +154,7 @@ Vilket trafikslag använde tidigare två av de nuvarande vägbanorna på östsid
 På vilken sida av Harbour Bridge går gångbanan?|Östra|Västra|Mitt mellan järnvägsspåren
 Var får cyklister en egen bana på Harbour Bridge?|På västra sidan|På taket av bågen|Inne i pylonerna
 Vad gör besökare på en guidad BridgeClimb?|Går med säkerhetsutrustning på bågen|Dyker från bron|Kör tåg över bron
-Vilken annan vägförbindelse under hamnen öppnade 1992?|Sydney Harbour Tunnel|Channel Tunnel|Cross City Tunnel
+Vilken vägtunnel under Sydney Harbour öppnade 1992?|Sydney Harbour Tunnel|Channel Tunnel|Cross City Tunnel
 `),
 bondi:quizRows(`
 I vilken del av Sydney ligger Bondi Beach?|Östra förorterna|Västra inlandet|Norra hamnstranden
@@ -200,11 +200,11 @@ Hur kan botaniska trädgårdar bidra till att rädda hotade arter?|Odla dokument
 Vad är ett herbarium som forskare använder?|En samling bevarade växtexemplar|En fågelbur|Ett bevattningsrör
 Vilken levande samling kan du se i trädgårdens Palm Grove?|Palmer|Enbart mossor|Enbart kaktusar
 Vad lagrar suckulenter i sina tjocka växtdelar?|Vatten|Saltvattenfisk|Pollen från fåglar
-Vilken växtgrupp bildar sporer på bladens undersida hos många arter i en skuggig trädgård?|Ormbunkar|Rosor|Palmer
+I vilken växtgrupp har många arter samlingar av sporangier på bladens undersida?|Ormbunkar|Rosor|Palmer
 Varför bör besökare hålla sig utanför rabatterna?|Marken kan packas runt rötterna|Blommorna tappar sin färg av ljud|Stigen blir längre
 Vilken roll kan nektarätande fåglar spela bland blommorna?|Pollinerare|De skapar solljus|De hindrar all fröspridning
 Vilken funktion har trädgårdens kompost i odlingsjorden?|Tillför organiskt material|Tar bort alla näringsämnen|Stoppar fotosyntes
-Vad är speciellt med wollemitallen som odlas för bevarande?|Den upptäcktes levande av forskare i NSW 1994|Den växer bara i saltvatten|Den saknar barr och blad
+Vad är speciellt med wollemitallen som odlas för bevarande?|Ett vilt bestånd dokumenterades i NSW 1994|Den växer bara i saltvatten|Den saknar barr och blad
 Vilken sorts växt är wollemitallen?|Barrträd|Vattenlilja|Gräs
 Vad kan du lära dig på en guidad tur om aboriginska nyttoväxter?|Hur lokala växter traditionellt använts|Hur man flyttar hamnbron|Hur man bryter granit
 Varför ska du låta frukten på en okänd växt i trädgården vara kvar?|Den kan vara giftig och ingå i samlingen|Alla frukter är mogna året runt|Växten saknar ägare
@@ -242,7 +242,7 @@ På vilken sida av Sydney Cove ligger The Rocks?|Västra|Östra|På en ö mitt i
 Vad syftar namnet The Rocks på?|Den klippiga terrängen|En musikfestival|Stora korallrev
 Vilket material syns ofta i områdets historiska fasader?|Lokal sandsten|Isblock|Bambu
 Vilken urbefolkning har lång anknytning till The Rocks?|Gadigal|Inka|Samer
-Vilken brittisk flotta förknippas med bosättningen vid Sydney Cove 1788?|First Fleet|Grand Fleet|Home Fleet
+Vad kallas de elva brittiska fartyg som anlände till Sydney Cove 1788?|First Fleet|Grand Fleet|Home Fleet
 Vilka gjorde mycket av det tidiga byggarbetet i The Rocks?|Straffångar|Flygtekniker|Oljearbetare
 Varför bosatte sig många hamnarbetare i The Rocks?|De bodde nära kajerna|De behövde närhet till skidbackar|Där låg flygplatsen
 Vilken gata löper genom The Rocks mot stadskärnan?|George Street|Campbell Parade|Chapel Street i Melbourne
@@ -262,7 +262,7 @@ Vad ville många invånare skydda mot rivning?|Bostäder och äldre kvarter|En n
 Vad brukar säljas på The Rocks Markets under helger?|Konsthantverk och design|Enbart bildelar|Enbart spannmål i bulk
 Vilken smal passage i The Rocks delar namn med en vattenväg i Egypten?|Suez Canal|The Corso|Pitt Street Mall
 Vilken passagerarterminal för stora kryssningsfartyg ligger vid The Rocks?|Overseas Passenger Terminal|White Bay Power Station|Domestic Airport Terminal
-Vilken väg upp till brons gångbana når du från Cumberland Street?|Bridge Stairs|Opera House Steps|Bondi Promenade
+Vad heter trapporna från Cumberland Street upp till gångbanan på Harbour Bridge?|Bridge Stairs|Opera House Steps|Bondi Promenade
 `),
 hayesQuest:quizRows(`
 Oliver börjar före 1788. Vilken berättelse hör hemma först?|Gadigalfolkets liv vid hamnen|Öppningen av Harbour Bridge|Kolonins första tidning

@@ -2,8 +2,8 @@ function sydneyShift(id){
   const beach=id==='lifeguard';
   const roster=shuffleItems(animalCards);
   playShift(sydneyJobs[id],5,beach
-    ? 'Du är utkik med Jack. Välj först personen med högst prioritet enligt signalnyckeln, sedan rätt åtgärd. Översta signalen i listan går först. Övningen visar bara några möjliga tecken på fara.'
-    : 'Läs Emilys kort för det efterfrågade djuret. Välj först dagens föda, sedan skötseln. Korten gäller dagens uppgift i parken. Mata aldrig vilda djur.',
+    ? 'Du är utkik med Jack. Välj först en gäst och sedan åtgärden på samma rad i listan. Översta signalen i listan går först. Övningen visar bara några möjliga tecken på fara.'
+    : 'Läs Emilys markerade kort för dagens djur. Välj först dagens föda, sedan skötseln. Korten gäller dagens uppgift i parken. Mata aldrig vilda djur.',
     beach?beachRound:(round,submit)=>animalRound(round,submit,roster[round]));
 }
 
@@ -35,12 +35,12 @@ function beachRound(round,submit){
   const letters='ABCDE';
   const answer='Gäst '+letters[slot]+' · '+beachSignals[target].join(' → ');
   function draw(error=''){
-    const guide=ranks.map(i=>`<li><b>${i+1} · ${beachSignals[i][0]}</b> → ${beachSignals[i][1]}</li>`).join('');
+    const guide=ranks.map((i,rank)=>`<li class="${picked&&i===target?'focus17':''}"><b>${rank+1} · ${beachSignals[i][0]}</b> → ${beachSignals[i][1]}</li>`).join('');
     const cards=guests.map((id,i)=>`<button data-guest="${i}" ${picked?'disabled':''}>
       ${swimmer17(id)}${letters[i]}. ${beachSignals[id][0]}</button>`).join('');
     show('Strandbevakning · '+(round+1)+'/5',`<section class="task17">
       <div class="key17"><strong>Jacks signaler · överst går först</strong><ul>${guide}</ul></div>
-      <div><p role="status">${error||(picked?'Gäst '+letters[slot]+' · '+beachSignals[target][0]+' – vad gör du?':'Vem behöver hjälp först?')}</p>
+      <div><p role="status">${error||(picked?'Gäst '+letters[slot]+' · '+beachSignals[target][0]+' – vad gör du?':'Välj gästen med översta signalen.')}</p>
       <div class="guests17 ${picked?'actions17':''}">${picked?actions.map(i=>`<button data-action17="${i}">${beachSignals[i][1]}</button>`).join(''):cards}</div></div></section>`,[]);
     for(const b of document.querySelectorAll('[data-guest]')) b.onclick=()=>{
       if(+b.dataset.guest===slot){picked=true;sound12.effect('sort');draw()}
@@ -57,7 +57,7 @@ const animalCards=[
   ['Koala','Eukalyptusblad','Ordna en stadig grenklyka','🐨'],
   ['Röd jättekänguru','Gräs','Ge plats för långa hopp','🦘'],
   ['Vombat','Hö','Kontrollera grävgången','🐾'],
-  ['Mindre pingvin','Småfisk','Rengör bassängkanten','🐧'],
+  ['Dvärgpingvin','Småfisk','Rengör bassängkanten','🐧'],
   ['Kortnäbbat myrpiggsvin','Myror och termiter','Fyll på grävsubstrat','🐾'],
   ['Regnbågslorikit','Nektarblandning','Diska nektarskålen','🦜'],
   ['Tasmansk djävul','Kött','Ordna ett mörkt krypin','🐾']
@@ -74,7 +74,7 @@ function animalRound(round,submit,animal=animalCards[round]){
   function draw(error=''){
     show('Djurvård · '+(round+1)+'/5',`<section class="task17">
       <div class="key17"><strong>Emilys faktakort</strong>${facts.map(([name,food,care,icon])=>
-        `<div class="fact17"><b>${icon} ${name}</b><br>${food} · ${care}</div>`).join('')}</div>
+        `<div class="fact17${name===animal[0]?' focus17':''}"><b>${icon} ${name}</b><br>${food} · ${care}</div>`).join('')}</div>
       <div><p role="status">${error||animal[0]+' · '+(step===1?'Välj föda':'Välj skötsel')}</p>
       <div class="guests17 actions17">${choices[step].map((a,i)=>`<button data-care17="${i}">${a[step]}</button>`).join('')}</div></div></section>`,[]);
     for(const b of document.querySelectorAll('[data-care17]')) b.onclick=()=>{
