@@ -16,7 +16,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
-    p = browser.new_page(viewport={'width':390,'height':844})
+    p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -53,12 +53,53 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('s.city==="Kairo" && s.foodTrail && s.nileGuide && s.records.Fyndrestaurering===4')
-    for w,h in [(390,844),(844,390),(320,568),(1440,900)]:
+    def inspect_map(w,h):
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("document.body.scrollWidth <= innerWidth && document.querySelectorAll('.cairoList .pin[data-city=Kairo]').length===13")
-        p.locator('[data-place="Kairos flygplats"]').click(timeout=3000)
-        assert ev("$('title').textContent==='Världsatlas'")
+        ev("modal.close(); $('log').textContent=''")
+        ev("async()=>await $('city').decode()")
+        assert ev("$('city').src.endsWith('/cairo.webp') && document.body.scrollWidth <= innerWidth")
+        pins=p.locator('.pin[data-city=Kairo]:visible')
+        assert pins.count()==13
+        assert ev("""() => {
+          const points = [...document.querySelectorAll('.pin[data-city=Kairo]')].map(b=>b.getBoundingClientRect());
+          const map = $('city').getBoundingClientRect();
+          return points.every((a,i)=>a.left>=map.left && a.right<=map.right && a.top>=map.top && a.bottom<=map.bottom &&
+            points.slice(i+1).every(b=>Math.hypot(a.x-b.x,a.y-b.y)>=a.width));
+        }"""), (w,h)
+        p.mouse.move(0,0)
+        ev("document.activeElement.blur()")
+        p.screenshot(path=f'/tmp/cairo-{w}.png')
+        for i,title in enumerate(['Gizas pyramider','Sfinxen','Egyptiska museet','Kairos citadell',
+                'Khan el-Khalili','Al-Azhar-moskén','Nadia Hassan','Omar Farouk','Salma Amin',
+                'Youssef Adel','Nilkaféet','Vandrarhem','Världsatlas']):
+            if w<=844:
+                pins.nth(i).tap(timeout=3000)
+            else:
+                pins.nth(i).click(timeout=3000)
+            assert ev("$('title').textContent")==title
+            if 6<=i<=9:
+                art=['nadia','omar','salma','youssef'][i-6]
+                assert ev("async()=>{const img=$('body').querySelector('img'); await img.decode();return img.src}").endswith('/'+art+'.webp')
+                if w in [390,844,1440]: p.screenshot(path=f'/tmp/{art}-{w}.png')
+            ev('modal.close()')
+        ev("passport('pass',2)")
+        ev("async()=>await $('body').querySelector('.stampart').decode()")
+        p.screenshot(path=f'/tmp/stamp-{w}.png')
+        ev("""() => {
+          s.cash+=3000;
+          for(const city of ['Rom','Kairo']){
+            modal.close();
+            routes(city);
+            for(let step=0;step<3;step++) $('choices').firstChild.click();
+          }
+        }""")
+        assert ev("async()=>{const img=$('body').querySelector('img'); await img.decode();return img.naturalWidth}") == 1400
+        p.screenshot(path=f'/tmp/arrival-{w}.png')
         ev("modal.close()")
+
+    for w,h in [(390,844),(844,390),(320,568),(1440,900),(568,320)]:
+        inspect_map(w,h)
+    print('All map pins, portraits, stamp and arrival OK')
     p.set_viewport_size(dict(width=390,height=844))
     ev("localStorage.removeItem(key);home()")
     p.locator('button[onclick="setup()"]').click()
@@ -76,6 +117,10 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Kairo' && banks.cairoMuseum.length===100")
+    assert ev("async()=> (await Promise.all(cairoArt.map(id=>caches.match('./'+A[id])))).every(r=>r?.ok)")
+    ev("s.cities=['Stockholm','London','Paris','Rom','Kairo'];render()")
+    inspect_map(375,812)
+    inspect_map(1280,800)
     assert not errors, errors
     print('Offline OK, no JS or HTTP errors')
     browser.close()

@@ -1,7 +1,5 @@
-// Enable only after the seven local originals and their offline cache entries are reviewed.
-const cairoArtReady = false;
 const cairoArt = ['cairo','arrivalCairo','stampCairo','nadia','omar','salma','youssef'];
-if (cairoArtReady) for (const id of cairoArt) A[id] = 'assets/'+id+'.webp';
+for (const id of cairoArt) A[id] = 'assets/'+id+'.webp';
 
 function cairoRoutes(other) {
   const [fare,hours] = {Stockholm:[1350,7],London:[1250,7],Paris:[1100,6],Rom:[850,5]}[other];
@@ -22,51 +20,48 @@ function cairoQuest(key,title) {
 }
 
 function cairoHost(id,name,line,actions) {
-  show(name,(cairoArtReady?pic(id):'')+'<p>'+line+'</p>',actions);
+  show(name,pic(id)+'<p>'+line+'</p>',actions);
 }
 
 const cairoPlaces = [
-  ['Gizas pyramider',10,49,0,()=>sight('Gizas pyramider','giza')],
-  ['Sfinxen',19,72,0,()=>sight('Sfinxen','sphinx')],
-  ['Egyptiska museet',46,37,0,()=>sight('Egyptiska museet','tahrir')],
-  ['Kairos citadell',80,78,0,()=>sight('Kairos citadell','citadel')],
-  ['Khan el-Khalili',71,30,0,()=>sight('Khan el-Khalili','khan')],
-  ['Al-Azhar-moskén',78,48,0,()=>sight('Al-Azhar-moskén','azhar')],
-  ['Nadias museiverkstad',51,56,3,()=>cairoHost('nadia','Nadia Hassan',
+  ['Gizas pyramider',18,19,0,()=>sight('Gizas pyramider','giza')],
+  ['Sfinxen',14,45,0,()=>sight('Sfinxen','sphinx')],
+  ['Egyptiska museet',51,25,0,()=>sight('Egyptiska museet','tahrir')],
+  ['Kairos citadell',83,17,0,()=>sight('Kairos citadell','citadel')],
+  ['Khan el-Khalili',77,46,0,()=>sight('Khan el-Khalili','khan')],
+  ['Al-Azhar-moskén',85,75,0,()=>sight('Al-Azhar-moskén','azhar')],
+  ['Nadias museiverkstad',61,43,3,()=>cairoHost('nadia','Nadia Hassan',
     'Jag är konservator. Vi har fått in skärvor från en utgrävning. Hjälp mig med katalogen eller träna på att passa ihop fyndkopior.',[
       ['Museijobb',()=>job('Fyndassistent','cairoMuseum','nadia',520,'Konservering')],
       ['Restaurera fynd',()=>cairoShift(true)]
     ]),['Fyndassistent','Fyndrestaurering']],
-  ['Omars basarstånd',62,17,3,()=>cairoHost('omar','Omar Farouk',
+  ['Omars basarstånd',93,43,3,()=>cairoHost('omar','Omar Farouk',
     'Min familj säljer lyktor och textilier. Jag behöver en säljare och någon som kan packa dagens beställningar.',[
       ['Basarjobb',()=>job('Basarsäljare','cairoMarket','omar',480,'Handel')],
       ['Packa kundorder',()=>cairoShift(false)]
     ]),['Basarsäljare','Basarbeställningar']],
-  ['Salmas flodtur',32,29,2,()=>cairoHost('salma','Salma Amin',
+  ['Salmas flodtur',35,57,2,()=>cairoHost('salma','Salma Amin',
     'Jag guidar längs Nilen. Hjälp mig planera nästa tur eller testa vad du vet om Kairo.',[
       ['Planera flodturen · 2 timmar',()=>cairoQuest('nileGuide','Flodguidens uppdrag')],
       ['Stadsquiz',cityKnowledgeMenu11]
     ]),null,'nileGuide'],
-  ['Youssefs kök',64,66,2,()=>cairoHost('youssef','Youssef Adel',
+  ['Youssefs kök',63,72,2,()=>cairoHost('youssef','Youssef Adel',
     'Jag lagar koshari efter min mormors recept. Vill du smaka eller hjälpa mig ordna en matvandring?',[
       ['Koshari · 75 kr',()=>buy('Koshari',75,60,8,1)],
       ['Planera matvandringen · 2 timmar',()=>cairoQuest('foodTrail','Matvandringen')]
     ]),null,'foodTrail'],
-  ['Nilkaféet',39,76,3,()=>show('Nilkaféet','<p>Ta en paus vid vattnet.</p>',[
+  ['Nilkaféet',39,85,3,()=>show('Nilkaféet','<p>Ta en paus vid vattnet.</p>',[
     ['Karkadé · 20 kr',()=>buy('Karkadé',20,12,8,1)],
     ['Taameya · 45 kr',()=>buy('Taameya',45,35,5,1)]
   ])],
-  ['Kairo vandrarhem',49,15,4,sleep],
-  ['Kairos flygplats',90,16,6,world]
+  ['Kairo vandrarhem',15,78,4,sleep],
+  ['Kairos flygplats',67,13,6,world]
 ];
 
 function renderCairo() {
   const active = s.city==='Kairo';
-  const list = active && !cairoArtReady;
-  $('map').classList.toggle('cairoList',list);
+  $('map').classList.toggle('cairoMap',active);
   if (!active) return;
-  if (cairoArtReady) $('city').src=A.cairo;
-  else $('city').removeAttribute('src');
   for (const [name,,,,,jobs,quest] of cairoPlaces) {
     const b = document.querySelector(`.pin[data-place="${name}"]`);
     const done = s.visits.includes(name) || s[quest];

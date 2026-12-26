@@ -125,24 +125,23 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 
 .soundsettings{display:grid;gap:8px;margin:8px 0}.soundsettings label{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:8px}.soundsettings input{padding:0;accent-color:#244e49}.soundsettings output{text-align:right;font-size:12px}
 
-/* Cairo development navigation without a map asset. */
-#map.cairoList {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));
-  gap:10px; padding:12px; overflow:auto; align-content:start;
-  width:100%; max-height:65dvh; box-sizing:border-box;
+/* Keep Cairo markers inside the map and apart on narrow displays. */
+#map.cairoMap {container-type:inline-size}
+.cairoMap .pin {
+  width:clamp(34px,10.8cqw,58px);height:clamp(34px,10.8cqw,58px);min-height:0;
 }
-#map.cairoList > img {display:none}
-.cairoList .pin[data-city="Kairo"] {
-  position:static; transform:none; width:auto; height:auto; min-height:54px;
-  border-radius:10px; display:flex; align-items:center; gap:8px;
-  padding:7px; color:#244e49; text-align:left;
-}
-.cairoList .pin img {width:28px;height:28px}
-.cairoList .pin span {
-  position:static; display:block; white-space:normal; transform:none; padding:0;
-  color:inherit; background:none; font:600 13px/1.3 system-ui;
-}
-.cairoList .pin[data-status]::after {display:none}
+.cairoMap .pin span {max-width:min(165px,38cqw);white-space:normal;width:max-content}
+.cairoMap .pin[data-place="Omars basarstånd"] span,
+.cairoMap .pin[data-place="Al-Azhar-moskén"] span,
+.cairoMap .pin[data-place="Kairos citadell"] span {left:auto;right:0;transform:none}
+.cairoMap .pin[data-place="Sfinxen"] span,
+.cairoMap .pin[data-place="Gizas pyramider"] span,
+.cairoMap .pin[data-place="Kairo vandrarhem"] span {left:0;transform:none}
+.cairoMap .pin span {pointer-events:none}
+.cairoMap .pin[data-place="Nilkaféet"] span,
+.cairoMap .pin[data-place="Kairo vandrarhem"] span,
+.cairoMap .pin[data-place="Al-Azhar-moskén"] span,
+.cairoMap .pin[data-place="Youssefs kök"] span {top:auto;bottom:100%}
 #fragments {display:grid; grid-template-columns:1fr 1fr; gap:3px; max-width:210px; margin:auto}
 #fragments button {
   display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
@@ -155,3 +154,19 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 #fragments span:nth-child(4) {grid-area:2/1}
 .order14 {width:100%;text-align:center;border-collapse:collapse}
 .order14 th,.order14 td {padding:4px;border-bottom:1px solid #b1843d}
+
+@media (max-width:540px) and (orientation:portrait) {
+  #map.cairoMap ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #map.cairoMap ~ nav button {flex-direction:column;min-height:48px;overflow-wrap:anywhere}
+  .cairoMap .pin[data-status]:not([data-status="new"])::after {
+    width:16px;height:16px;right:-4px;top:-5px;font-size:10px
+  }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  .cairoMap .pin {width:clamp(34px,12dvh,48px);height:clamp(34px,12dvh,48px)}
+  .result:has(img[src$="arrivalCairo.webp"]) {display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  .result img[src$="arrivalCairo.webp"] {grid-area:1/1/3/2;width:100%;margin:0}
+  .result:has(img[src$="arrivalCairo.webp"]) .seal {display:none}
+  .result:has(img[src$="arrivalCairo.webp"]) :is(blockquote,dl) {margin:0;padding:2px}
+  .result:has(img[src$="arrivalCairo.webp"]) dl div {padding:2px}
+}

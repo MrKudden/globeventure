@@ -24,6 +24,7 @@ function checkCairo() {
     const cash=s.cash;
     click(0);
     click(0);
+    if(city==='Kairo') assert($('body').querySelector('img')?.src.endsWith('/arrivalCairo.webp'),'Arrival art');
     assert(s.city===city && s.cash===cash-s.trips.at(-1).cost,'Travel');
     modal.close();
   }
@@ -50,7 +51,7 @@ function checkCairo() {
   travel('Kairo',1);
   assert(s.cities.length===5 && s.trips.length===9,'History');
   passport('pass',2);
-  assert($('body').innerHTML.includes('#b1843d'),'Stamp');
+  assert($('body').querySelector('img')?.src.endsWith('/stampCairo.webp'),'Stamp');
   modal.close();
   const budget=s.cash;
   s.cash=1;
