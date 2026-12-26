@@ -1,8 +1,8 @@
 function nyShift(id){
   const taxi=id==='nyTaxi';
   playShift(nyJobs[id],5,taxi
-    ? 'Kör från TAXI till MÅL på kortast tid. Varje gata visar minuter och riktning. Tryck på nästa korsning. Du kan ångra eller be Marcus om hjälp före leverans.'
-    : 'Matcha Evelyns ljuskort från vänster till höger. Välj lampans bokstav, färg och styrka. Se ljuset på scenen och kontrollera inställningarna före premiären.',
+    ? 'Kör från TAXI till MÅL på kortast tid. Siffran är hela gatans restid, även vid kö. Utan pil får du köra åt båda håll. Tryck på nästa korsning. Du kan ångra eller be Marcus om hjälp före leverans.'
+    : 'Följ det gula kortet. Börja överst och arbeta nedåt. Välj lampans bokstav, färg och styrka. Se ljuset på scenen och kontrollera inställningarna före premiären.',
     taxi?nyTaxiRound:nyLightRound);
 }
 
@@ -42,11 +42,12 @@ function nyTaxiRound(round,submit){
     const at=path.at(-1),spent=minutes.at(-1),moves=exits(at),arrived=at===goal;
     const over=spent+dist[at]>dist[start];
     const next=moves.find(e=>e.time+dist[e.to]===dist[at]);
-    const advice=over?'Ångra senaste steget.':arrived?'Tryck på Släpp av.':'Kör till '+next.to+' · '+next.time+' min.';
+    const advice=over?(Number.isFinite(dist[at])?'Ångra steget för att nå bästa tid.':'Ångra steget. Härifrån saknas väg till målet.'):arrived?'Tryck på Släpp av.':'Kör till '+next.to+' · '+next.time+' min.';
     const roads=links.map(({a,b,rule,time})=>{
       const vertical=x(a)===x(b);
       const arrow=rule==='>'?(vertical?'↓':x(b)>x(a)?'→':'←'):'';
-      return `<span class="road18 ${vertical?'vert18':''} ${time>1?'slow18':''}" style="left:${(x(a)+x(b))/2}%;top:${(y(a)+y(b))*50/height}%"><b>${rule==='x'?'✕':arrow+time}</b></span>`;
+      const description=rule==='x'?a+'–'+b+' stängd':a+(rule==='>'?' till ':' åt båda håll ')+b+', '+time+' min';
+      return `<span role="img" aria-label="${description}" class="road18 ${vertical?'vert18':''} ${time>1?'slow18':''}" style="left:${(x(a)+x(b))/2}%;top:${(y(a)+y(b))*50/height}%"><b>${rule==='x'?'✕':arrow+time}</b></span>`;
     }).join('');
     const stops=nodes.map(n=>`<button data-stop="${n}" style="left:${x(n)}%;top:${y(n)*100/height}%"
       class="${n===at?'cab18':n===goal?'end18':''}" ${!arrived&&moves.some(e=>e.to===n)?'':'disabled'}>
@@ -54,7 +55,7 @@ function nyTaxiRound(round,submit){
     show('New York Taxi · '+(round+1)+'/5',`<section class="task18">
       <div class="grid18" style="--height:${height}">${roads}${stops}</div>
       <div class="brief18"><b>Till ${goal} · ${spent} av ${dist[start]} min</b>
-      <p>Tal = minuter · orange = kö<br>Pil = enkelriktat · ✕ = stängt</p>
+      <p>Minuter per gata · orange = kö<br>Pil = enkelriktat · ✕ = stängt</p>
       <strong role="status">${hint||(over?advice:arrived?'Framme! Släpp av kunden.':'Tryck på nästa gröna korsning.')}</strong></div></section>`,
       [['Ångra',()=>{path.pop();minutes.pop();hint='';draw()}],
        ['Ledtråd',()=>{hint=advice;draw()}],
@@ -83,17 +84,19 @@ function nyLightRound(round,submit){
   const describe=([n,color,power])=>n+' · '+color+' · '+power+'%';
   function draw(error=''){
     const index=Math.floor(made.length/3),field=made.length%3,done=index===cues.length;
+    const instruction=done?'Kontrollera scenen mot korten.':
+      'Kort '+(index+1)+' · Välj '+['lampa ','färg ','styrka '][field]+cues[index][field]+(field===2?'%':'');
     const stage=['A','B','C'].map(n=>{
       const i=made.findIndex((v,k)=>k%3===0&&v===n);
       const color=i<0?'':made[i+1],power=i<0?0:made[i+2];
-      return `<div><b>${n}</b><span style="background:${nyColors[color]||'transparent'};opacity:${(power||35)/100}"></span>
+      return `<div><b>${n}</b><span style="background:${nyColors[color]||'transparent'};opacity:${(power||0)/100}"></span>
         <small>${i<0?'Av':(color||'Vald')+(power?' '+power+'%':'')}</small></div>`;
     }).join('');
     const cards=cues.map((cue,i)=>`<div class="${i===index?'cue18':''}"><i style="background:${nyColors[cue[1]]}"></i>${describe(cue)}</div>`).join('');
     const options=done?[]:[['A','B','C'],colors,levels][field];
     show('Broadway · '+(round+1)+'/5',`<section class="task18">
       <div><div class="stage18">${stage}</div><div class="sheet18">${cards}</div></div>
-      <div class="brief18"><strong role="status">${error||(done?'Kontrollera scenen mot korten.':'Kort '+(index+1)+' · Välj '+['lampa','färg','styrka'][field])}</strong>
+      <div class="brief18"><strong role="status">${error||instruction}</strong>
       <div class="keys18">${options.map((v,k)=>`<button data-light="${k}" ${!field&&made.includes(v)?'disabled':''}>${field===1?'<i style="background:'+nyColors[v]+'"></i>':''}${v}${field===2?'%':''}</button>`).join('')}</div></div></section>`,
       [['Ångra',()=>{made.pop();draw()}],['Visa scen',()=>{
         const wanted=cues.flat(),wrong=wanted.findIndex((v,k)=>v!==made[k]);

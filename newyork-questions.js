@@ -3,20 +3,20 @@ I vilken amerikansk delstat ligger New York City?|New York|New Jersey|Connecticu
 Vilken stad är delstaten New Yorks huvudstad?|Albany|New York City|Buffalo
 Vid vilken ocean ligger New York?|Atlanten|Stilla havet|Indiska oceanen
 Vilken tidszon använder New York City?|Eastern Time|Central Time|Pacific Time
-Vilken tid är det i New York vid 15 UTC när staden har normaltid, UTC−5?|10|20|11
+Vad är klockan i New York när klockan är 15.00 UTC och staden har normaltid (UTC−5)?|10|20|11
 Hur många boroughs har New York City?|Fem|Fyra|Sju
-Vilken stadsdel ligger till största delen på det nordamerikanska fastlandet?|Bronx|Brooklyn|Queens
+Vilken av New Yorks fem boroughs ligger till största delen på det nordamerikanska fastlandet?|Bronx|Brooklyn|Queens
 Vilka två stadsdelar ligger på västra Long Island?|Brooklyn och Queens|Manhattan och Bronx|Staten Island och Manhattan
 Vilken borough är störst till landytan?|Queens|Manhattan|Bronx
 Vilken borough omfattar bland annat Roosevelt Island?|Manhattan|Brooklyn|Staten Island
-Vilket vatten skiljer Manhattan från New Jersey i väster?|Hudsonfloden|East River|Harlem River
+Vilken flod skiljer Manhattan från New Jersey i väster?|Hudsonfloden|East River|Harlem River
 Vad skiljer Manhattan från Brooklyn?|East River|Hudsonfloden|Eriekanalen
 Vad är East River egentligen för slags vattenväg?|Ett tidvattensund|En grävd slusskanal|En insjö
 Vilket vatten löper mellan norra Manhattan och Bronx?|Harlem River|Mississippi|Delaware River
 Vilket sund vid Brooklyn och Staten Island leder in mot övre hamnen?|The Narrows|Berings sund|Gibraltar sund
 Vilken ö i East River når du med linbana från Manhattan?|Roosevelt Island|Ellis Island|Liberty Island
 Vilken ö söder om Manhattan har tidigare använts som militärbas och är nu ett utflyktsmål?|Governors Island|Coney Island|Long Island
-Vilket namn används om Manhattans södra spets med finansdistriktet?|Lower Manhattan|Upper West Side|Queens Village
+Vad kallas området på södra Manhattan där Financial District ligger?|Lower Manhattan|Upper West Side|Queens Village
 Vad betyder Midtown på en karta över Manhattan?|Öns centrala del|Hamnen i Bronx|Östra Brooklyn
 Vad betyder uptown på Manhattan vanligtvis som färdriktning?|Norrut längs ön|Söderut längs ön|Mot New Jersey över Hudson
 Vad betyder downtown på ett tåg som går längs Manhattan från Harlem?|Mot södra Manhattan|Mot norra Bronx|Mot Albany
@@ -36,7 +36,7 @@ Vilken kanal knöt Hudsonflodens vattenväg till de stora sjöarna 1825?|Eriekan
 Vilken ö är känd för en stor federal immigrationsstation som öppnade 1892?|Ellis Island|Manhattan|Rikers Island
 Vilket område på Manhattan blev känt för en svart kulturell renässans på 1920-talet?|Harlem|Tribeca|Chelsea
 Vilken poet förknippas med Harlemrenässansen?|Langston Hughes|William Wordsworth|Dante
-Vilken musik- och danskultur växte fram i Bronx på 1970-talet?|Hiphop|Wienervals|Flamenco
+Vilken kultur växte fram kring bland annat DJ:er och dansare i Bronx under 1970-talet?|Hiphop|Wienervals|Flamenco
 På vilken gata ligger Apollo Theater i Harlem?|125th Street|14th Street|Canal Street
 Vilket område förknippas med Stonewallupproret 1969?|Greenwich Village|Midtown East|Battery Park City
 Vilken organisation har sitt högkvarter vid East River på Manhattan?|FN|EU|Afrikanska unionen
@@ -45,9 +45,9 @@ Vad står NYSE för?|New York Stock Exchange|New York State Express|North Yard S
 Vilket djur föreställer skulpturen Charging Bull?|Tjur|Björn|Häst
 Vilket monument vid World Trade Center har två stora bassänger?|9/11 Memorial|Grant’s Tomb|Washington Square Arch
 Vilken skyskrapa kallas även Freedom Tower?|One World Trade Center|Chrysler Building|Flatiron Building
-Vilken höjd i fot har One World Trade Center inklusive spiran?|1776|1492|2001
+Hur hög är One World Trade Center i fot, inklusive spiran?|1776|1492|2001
 Vad syftar höjden 1776 fot på i amerikansk historia?|Självständighetsförklaringen|Inbördeskrigets slut|Månlandningen
-Vilken byggnad i Midtown känns igen på sin glänsande krona i rostfritt stål?|Chrysler Building|Flatiron Building|Metropolitan Opera House
+Vilken art déco-skyskrapa vid Lexington Avenue har en krona av rostfritt stål?|Chrysler Building|Flatiron Building|Metropolitan Opera House
 Vilken byggnad har en kilform vid korsningen Broadway och Fifth Avenue nära 23rd Street?|Flatiron Building|Seagram Building|Woolworth Building
 Vilken park ligger intill Flatiron Building?|Madison Square Park|Prospect Park|Bryant Park
 Var finns en berömd skridskobana och en stor julgran varje vinter?|Rockefeller Center|Grand Central Terminal|Brooklyn Navy Yard
@@ -60,7 +60,7 @@ Vad heter de två bibliotekslejonen på engelska?|Patience och Fortitude|Hope oc
 Vilket motiv syns i taket i Grand Centrals stora hall?|Stjärnbilder|En karta över tunnelbanan|Havsbottnen
 Vilken järnvägsstation ligger under Madison Square Garden?|Penn Station|Grand Central Terminal|Atlantic Terminal
 Vilken myndighetsgrupp ansvarar för New Yorks tunnelbanesystem?|MTA|NASA|BBC
-Vilket år öppnade stadens första underjordiska tunnelbanelinje för allmänheten?|1904|1804|1964
+Vilket år öppnade IRT:s första tunnelbanelinje i New York?|1904|1804|1964
 Vad kallas tunnelbanan lokalt på engelska?|Subway|Tube|U-Bahn
 Vad skiljer normalt ett expresståg från ett lokaltåg på samma sträcka?|Det hoppar över vissa stationer|Det kör enbart nattetid|Det kräver flygbiljett
 Vad kallas systemet för kontaktlös betalning i tunnelbanan?|OMNY|Opal|Oyster
@@ -90,7 +90,7 @@ I vilken stadsdel startar New York City Marathon?|Staten Island|Bronx|Queens
 Vilket smeknamn på New York syftar på en frukt?|The Big Apple|The Big Peach|The Golden Orange
 Vad är en bodega i New Yorks vardagsspråk?|En liten närbutik|En tunnelbanevagn|En fotbollsplan
 Vad är en bagel?|Ett ringformat bröd|En sorts ost|En läsk
-Vilket pålägg menas ofta med lox på en bagel?|Saltad lax|Strimlad biff|Jordnötssmör
+Vilket pålägg syftar traditionell lox på i en New York-deli?|Saltad lax|Strimlad biff|Jordnötssmör
 Vad är en typisk New York slice?|En stor tunn pizzabit|En tjock pannkaka|En skiva melon
 Vilken ingrediens är central i New York cheesecake?|Färskost|Ris|Majonnäs
 Vilken valuta använder du i New York?|Amerikansk dollar|Kanadensisk dollar|Mexikansk peso
@@ -115,7 +115,7 @@ Varför är statyn grön?|Kopparn har fått patina|Den täcks av mossa|Den är g
 Vilken färg hade den nya kopparytan ungefär?|Rödbrun|Turkos|Vit
 Vad håller Frihetsgudinnan i sin högra hand?|En fackla|En bok|En nyckel
 Vad bär hon i vänster hand?|En tavla med ett datum|Ett svärd|En sköld med stjärnor
-Vilket datum står på tavlan med romerska siffror?|4 juli 1776|1 januari 1900|28 oktober 1886
+Vilket datum återger inskriften JULY IV MDCCLXXVI på Frihetsgudinnans tavla?|4 juli 1776|1 januari 1900|28 oktober 1886
 Hur många strålar har statyns krona?|Sju|Fem|Tolv
 Vad finns vid statyns fötter som symbol för befrielse?|En bruten kedja|En kungakrona|Ett ankare
 Hur hög är statyn från marken till facklans topp inklusive sockeln ungefär?|93 meter|46 meter|193 meter
@@ -140,8 +140,8 @@ Vilken skyskrapa var världens högsta före Empire State Building?|Chrysler Bui
 Vilket byggprojekt gick om Empire State Building i höjd omkring 1970?|World Trade Centers norra torn|Brooklyn Bridge|Rockefeller Center
 Vad betyder Empire State i byggnadens namn?|Delstaten New Yorks smeknamn|Ett brittiskt rederi|Ett biografnamn
 Hur många våningar brukar Empire State Building anges ha?|102|72|150
-Hur hög är byggnaden ungefär till den arkitektoniska toppen utan antennen?|381 meter|443 meter|250 meter
-Hur högt når byggnaden med antenn ungefär?|443 meter|381 meter|828 meter
+Hur hög är Empire State Building till taket utan antennen, avrundat till hela meter?|381 meter|443 meter|250 meter
+Hur högt når Empire State Building med antenn, avrundat till hela meter?|443 meter|381 meter|828 meter
 På vilken våning ligger det berömda öppna utsiktsdäcket?|86|16|64
 På vilken våning finns det övre inglasade observatoriet?|102|88|52
 Vad utgör huvudstommen i Empire State Building?|Stål|Trä|Massiv tegelmur
@@ -267,7 +267,7 @@ Varför visas känsliga textilier ibland i svagt ljus?|För att bromsa blekning|
 cohenQuest:quizRows(`
 Vilken bok hör först på Arthurs kronologiska hylla?|Lenape före den europeiska kolonisationen|Tunnelbanans öppning|Broadways ljusskyltar
 En karta har namnet Nieuw Amsterdam. Vilket kolonialt skede beskriver den?|Det nederländska|Det spanska|Det portugisiska
-Arthur har ett tryck om maktskiftet 1664. Vilket namn fick staden då?|New York|Boston|Philadelphia
+Arthur har ett tryck om maktskiftet 1664. Vilket engelskt namn fick staden då?|New York|Boston|Philadelphia
 Vilket dokument hör till 1776 i Arthurs skyltning?|USA:s självständighetsförklaring|Brooklyn Bridges invigningsprogram|FN-stadgan
 En gravyr visar Washingtons presidentinstallation. Vilket år anger Arthur?|1789|1889|1689
 Vilket ämne passar en bok om Eriekanalen och Hudsonfloden?|Handel mellan inlandet och hamnen|Flygtrafik till Europa|Tunnelbanans biljettsystem

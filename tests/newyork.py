@@ -37,18 +37,26 @@ with sync_playwright() as pw:
     assert '0.17.1' in p.title()
     ev("setup();$('startcity').value='Sydney';start();s.records.Strandbevakning=4;s.career.Restaurang=70;save()")
     previous=ev('JSON.stringify(s)')
-    ev("async()=>{const c=await caches.open('globeventure-0171');await c.add('./sydney-games.js?v=0171')}")
+    revision='5a31d35'
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==previous
+    ev("s.city='New York';s.cities.push('New York');s.records.Broadway=4;save()")
+    previous=ev('JSON.stringify(s)')
+    ev("async()=>{await caches.open('globeventure-0180');const c=await caches.open('globeventure-0171');await c.add('./sydney-games.js?v=0171')}")
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.18.0' in p.title()
+    assert '0.18.1' in p.title()
+    assert ev("$('city').src.endsWith('/newyork.webp')")
+    ev("s.city='Sydney';s.cities=['Sydney'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
     ev("""checkCity('New York',{sights:nySights,places:nyPlaces,jobs:nyJobs,startShift:nyShift,
       mission1:'cohenQuest',mission2:'riveraQuest',work1:'nyTaxi',work2:'nyLight',guide:'Arthurs bokhandel',
       shops:['Isabellas deli','Brooklyn Pizza','Manhattan vandrarhem'],cost:385,
-      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney'],page:4,seal:'svg[aria-label="New York, USA"]'})""")
-    print('v0.17.1 save, 570 questions, 9 cities, 16 routes, stamp, icons, jobs, quests and economy OK')
+      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney'],page:4,seal:'img[src$="stampNewYork.webp"]'})""")
+    print('v0.17.1 and v0.18.0 saves, 570 questions, 9 cities, 16 routes, stamp, icons, jobs, quests and economy OK')
 
     # Independently enumerate legal simple paths and compare with the minimum in the game.
     for i in range(5):
@@ -69,6 +77,52 @@ with sync_playwright() as pw:
                 if possible:
                     assert min(possible)==m['dist'][n]
             assert m['dist'][m['start']]==[2,3,3,4,5][i]
+    def inspect_newyork(w,h):
+        p.set_viewport_size(dict(width=w,height=h))
+        ev("modal.close(); $('log').textContent='';document.activeElement.blur()")
+        ev("async()=>await $('city').decode()")
+        assert ev("""() => {
+          const map=$('city').getBoundingClientRect();
+          const buttons=[...document.querySelectorAll('.nyMap .pin[data-city="New York"]')];
+          const points=buttons.map(b=>b.getBoundingClientRect());
+          return $('city').src.endsWith('/newyork.webp') && points.length===14 &&
+            points.every((a,i)=>a.left>=map.left && a.right<=map.right && a.top>=map.top && a.bottom<=map.bottom &&
+            a.width>=34 && points.slice(i+1).every(b=>Math.hypot(a.x-b.x,a.y-b.y)>=a.width));
+        }"""), (w,h)
+        p.screenshot(path=f'/tmp/newyork-map-{w}.png')
+        pins=p.locator('.pin[data-city="New York"]:visible')
+        titles=['Frihetsgudinnan','Empire State Building','Central Park','Times Square',
+                'Brooklyn Bridge','Metropolitan Museum of Art','Marcus Reed','Evelyn Brooks','Arthur Cohen',
+                'Isabella Rivera','Isabellas deli','Brooklyn Pizza','Vandrarhem','Världsatlas']
+        for i,title in enumerate(titles):
+            b=pins.nth(i)
+            if w<=844:
+                b.tap()
+            else:
+                b.click()
+            assert ev("$('title').textContent")==title,(w,h,title)
+            if 6<=i<=9:
+                art=['marcusReed','evelynBrooks','arthurCohen','isabellaRivera'][i-6]
+                assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/'+art+'.webp')
+                p.screenshot(path=f'/tmp/{art}-{w}.png')
+            ev('modal.close()')
+        ev("passport('pass',4)")
+        ev("""async()=>await document.querySelector('img[src$="stampNewYork.webp"]').decode()""")
+        p.screenshot(path=f'/tmp/stampNewYork-{w}.png')
+        ev("""() => {
+          const saveState=JSON.stringify(s);
+          s.cash+=6000;
+          for(const city of ['Kairo','New York']){
+            modal.close();routes(city);
+            for(let step=0;step<3;step++) $('choices').firstChild.click();
+          }
+          s=JSON.parse(saveState);render();
+        }""")
+        assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/arrivalNewYork.webp')
+        p.screenshot(path=f'/tmp/arrivalNewYork-{w}.png')
+        ev("modal.close()")
+
+    inspect_newyork(390,844)
     def tap(selector):
         p.locator(selector).first.tap()
     def choose(i=0):
@@ -89,6 +143,7 @@ with sync_playwright() as pw:
             if p.locator('#choices button').last.is_enabled():
                 choose(2)
                 return
+            assert fit()
             choose(1)
             hint=p.locator('.brief18 strong').inner_text()
             assert hint.startswith('Kör till '),hint
@@ -98,6 +153,8 @@ with sync_playwright() as pw:
         for cue in p.locator('.sheet18 div').all_inner_texts():
             for value in cue.split(' · '):
                 assert fit(),value
+                assert p.locator('.brief18 strong').inner_text().endswith(value)
+                assert cue==p.locator('.cue18').inner_text()
                 if len(p.locator('.sheet18 div').all_inner_texts())==3 and value.endswith('%'):
                     p.screenshot(path=f"/tmp/ny-stage-{p.viewport_size['width']}.png")
                 p.get_by_role('button',name=value,exact=True).tap()
@@ -159,15 +216,15 @@ with sync_playwright() as pw:
     print('Both shifts, legal routes, instructions, undo, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0180') && !keys.includes('globeventure-0171')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0181') && !keys.includes('globeventure-0180') && !keys.includes('globeventure-0171')}""")
     p.context.set_offline(True)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='New York' && s.cohenQuest && s.riveraQuest && s.records.Broadway===5")
     for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.nyList .pin[data-city=\"New York\"]').length===14")
-        p.screenshot(path=f'/tmp/ny-{w}.png')
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.nyMap .pin[data-city=\"New York\"]').length===14")
+        inspect_newyork(w,h)
         for game in ['nyTaxiRound','nyLightRound']:
             ev(f'{game}(4,()=>true)')
             p.screenshot(path=f'/tmp/{game}-{w}.png')

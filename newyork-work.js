@@ -5,7 +5,7 @@ Hur bemöter du en stressad kund?|Bekräftar målet och ger en realistisk ankoms
 Varför behöver du kunna hitta utan GPS?|Tekniken kan tappa signal|Kartor är förbjudna|Alla resor har samma mål
 Vilken inställning har du till trafikregler under tidspress?|Följer reglerna även vid försening|Hoppar över stopplikt|Kör på trottoaren
 En passagerare har en ledarhund. Hur agerar du?|Välkomnar ekipaget utan extra avgift|Kräver dubbel betalning|Vägrar resan för hundens skull
-Vilken myndighet licensierar stadens taxiförare?|NYC Taxi and Limousine Commission|Federal Reserve|National Park Service
+Vilken myndighet utfärdar förarlicenser för New York Citys gula taxibilar?|NYC Taxi and Limousine Commission|Federal Reserve|National Park Service
 Vad betyder TLC i New Yorks taxitrafik?|Taxi and Limousine Commission|Traffic Light Company|Transit Line Control
 Vilken roll har säkerhetsavståndet?|Ger tid att reagera|Reserverar en parkeringsplats|Höjer taxan
 Vad gör du när tröttheten påverkar koncentrationen?|Stannar säkert och tar paus|Ökar farten|Höjer musiken och fortsätter
@@ -54,7 +54,7 @@ Hur tolkar du Local Traffic Only vid ett vägarbete?|Genomfartstrafik ska ta ann
 Vad innebär en pil rakt fram med ONLY över körfältet?|Fortsätt rakt fram därifrån|Sväng åt valfritt håll|Stanna och parkera
 Vad gäller normalt för högersväng vid rött i New York City?|Förbjuden om inte skylt tillåter|Alltid tillåten efter stopp|Obligatorisk
 Vilken enhet används för hastighetsgränser i New York?|Miles per hour|Kilometer per timme|Knop
-Vilken är stadens normala hastighetsgräns om inget annat anges?|25 mph|55 mph|75 mph
+Vilken hastighetsgräns gäller som grundregel på New York Citys gator där ingen annan gräns anges?|25 mph|55 mph|75 mph
 Vad betyder en skylt med 20 mph i en zon där du väntade dig 25?|Högst 20 mph|Minst 25 mph|Fritt val
 Signalen är grön men korsningens utfart blockerad. Vad gör du?|Väntar före korsningen|Kör in och blockerar tvärgatan|Tar trottoaren
 En polis dirigerar trafiken annorlunda än trafikljuset. Vad följer du?|Polisens tecken|Enbart ljuset|Bilens GPS
@@ -65,7 +65,7 @@ Vilken trafikant bör du särskilt söka efter före sväng över en cykelbana?|
 Vad gör du om en cyklist ligger i döda vinkeln inför ett filbyte?|Avvaktar tills vägen är fri|Byter fil snabbare|Pressar cyklisten mot kanten
 Hur öppnar kunden dörren säkrare nära cykeltrafik?|Kontrollerar bakåt före öppning|Slår upp dörren snabbt|Öppnar båda dörrarna samtidigt
 En skolbuss framför dig blinkar rött vid avstigning. Vad krävs?|Stanna på föreskrivet avstånd|Kör om på höger sida|Fortsätt om du kör taxi
-Hur agerar du när ett utryckningsfordon närmar sig bakifrån med larm?|Ger fri väg och stannar säkert till höger när möjligt|Följer nära bakom|Stannar mitt i korsningen
+Hur agerar du på en vanlig dubbelriktad gata när ett utryckningsfordon närmar sig bakifrån med siren och blåljus eller rödljus?|Ger fri väg och stannar säkert till höger när möjligt|Följer nära bakom|Stannar mitt i korsningen
 En bil framför bromsar ofta i regn. Vilken marginal hjälper?|Ökat avstånd|Minskat avstånd|Ingen lucka
 Varför kan en brobana bli hal före markvägen vintertid?|Kall luft kyler även underifrån|Broar är alltid saltfria|Metall skapar snö
 Kraftigt regn gör en tunnelinfart översvämmad. Vad väljer du?|Undviker vattnet och tar säker omväg|Gissar djupet och kör|Ökar farten genom vattnet
@@ -96,10 +96,10 @@ Vad heter tunneln mellan södra Manhattan och Brooklyn även kallad Battery Tunn
 Vilken bro leder direkt mellan Brooklyn och Staten Island?|Verrazzano-Narrows Bridge|Brooklyn Bridge|Manhattan Bridge
 Vilken väg över East River förbinder Lower East Side och Williamsburg?|Williamsburg Bridge|George Washington Bridge|Verrazzano-Narrows Bridge
 Vilken bro förbinder Manhattan med Queens vid 59th Street?|Queensboro Bridge|Brooklyn Bridge|Manhattan Bridge
-Vilken bro leder från Brooklyn till Lower Manhattan nära City Hall?|Brooklyn Bridge|Queensboro Bridge|Triborough Bridges Queensgren
+Vilken bro leder från Brooklyn till Lower Manhattan nära City Hall?|Brooklyn Bridge|Queensboro Bridge|Bronx–Whitestone Bridge
 Vilket mål ligger i Bronx?|Yankee Stadium|Citi Field|Barclays Center
 Hur undviker du att köra till fel arena när kunden säger Mets?|Bekräftar Citi Field i Queens|Kör till Yankee Stadium|Väljer Madison Square Garden
-Vilken stadsdel anges för en taxiresa till Brooklyn Museums entré?|Brooklyn|Bronx|Queens
+Vid vilken gata ligger Brooklyn Museums huvudentré?|Eastern Parkway|Park Avenue på Manhattan|Grand Concourse i Bronx
 Vad behöver du veta för en avlämning vid den flera kilometer långa Central Park?|Vilken entré eller tvärgata kunden vill till|Enbart parkens namn|Hur många träd parken har
 Vilken stadsdel är rätt för Arthur om han ska till Apollo Theater?|Harlem|Chelsea|Tribeca
 Vilken rutt är snabbast om A tar 4+3 minuter och B tar 2+6?|A på 7 minuter|B på 8 minuter|De är lika snabba
@@ -190,7 +190,7 @@ Vad lämnar du efter ett avslutat teknikpass?|Uppdaterad logg och säker arbetsp
 banks.nyLight=quizRows(`
 Vad ändras när du höjer en dimmer för en vanlig dimbar scenlampa?|Ljusnivån|Armaturens position|Kabelns längd
 Vad betyder intensitet 0 procent för en vanlig dimmerkanal?|Inget ljus från kanalen|Fullt ljus|Halv nivå
-Vilket kommando motsvarar Full på en intensitetskanal?|100 procent|50 procent|10 procent
+Vilken nivå motsvarar Full på en intensitetskanal?|100 procent|50 procent|10 procent
 Vad betyder en nivå på 50 procent på ljusbordet?|Halva reglagets skala|Exakt halv upplevd ljusstyrka för alla lampor|Halva scenen belyst
 Varför ser två olika lampor på 60 procent inte alltid lika ljusa ut?|Optik, ljuskälla och dimmerkurva kan skilja sig|Procent ändrar avståndet|Alla lampor är optiskt identiska
 Vad påverkar en dimmerkurva?|Hur ljusutbytet förändras med styrvärdet|Hur lång kabeln är|Hur många stolar som säljs
@@ -241,7 +241,7 @@ Vad kallas mönsterskivan som kan projicera lövverk på scenen?|Gobo|Fader|Patc
 Vad är en följspot?|En riktad strålkastare som följer en artist|En blinkande nödskylt|En ljudkanal
 Vad gör en iris i en strålkastare?|Ändrar storleken på en rund ljusöppning|Ändrar scenens golvfärg permanent|Flyttar stativet
 Vad används avskärmningsklaffar framför en Fresnel till?|Begränsa oönskat ljusspill|Öka lampans spänning|Hänga upp rekvisita
-Vad betyder pan på ett rörligt ljushuvud?|Horisontell vridning|Enbart färgbyte|Vertikal lutning
+Vad avser pan på ett upprätt monterat rörligt ljushuvud?|Horisontell vridning|Enbart färgbyte|Vertikal lutning
 Vad betyder tilt i ett rörelseschema för en strålkastare?|Lutning uppåt eller nedåt|Sidledes panorering|En sorts kabel
 Vad är en wash i en scenbild?|Ett brett område med jämn belysning|En smal laserpunkt|En tvättpaus
 Vad är en special i en teaterljusplan ofta till för?|Ett särskilt objekt eller en bestämd spelplats|All belysning i biljettkassan|En reservsäkring
@@ -262,7 +262,7 @@ Vad är ett ljusbord till för?|Styra och lagra ljusinställningar|Klippa tyg|M�
 Vad är en fader?|Ett reglage för en nivå eller övergång|En ljusrigg i taket|Ett reservhjul
 Vad gör en patch i ett digitalt ljusbord?|Kopplar styrkanaler till armaturer och adresser|Ritar publikens biljetter|Lagar trasig isolering
 Vad används DMX512 vanligen för på teatern?|Digital styrning av bland annat scenljus|Transport av nätström till alla lampor|Bokning av artister
-Hur många styrplatser ryms i ett fullt DMX512-universum?|512|128|1 000
+Hur många styrkanaler med åtta bitar vardera ryms i ett fullt DMX512-universum?|512|128|1 000
 Vad anger en DMX-startadress?|Första styrplats som armaturen lyssnar på|Tid för publikinsläpp|Armaturens maxvikt
 En armatur använder adresserna 11 till 15. Vilken är nästa fria direkt efter dem?|16|15|14
 Vad kan hända om två likadana lampor har samma startadress och läge i samma universum?|De reagerar på samma styrvärden|Den ena blir automatiskt reserv|Båda byter plats
