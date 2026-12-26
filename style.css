@@ -40,3 +40,11 @@ dialog:open:has(.book) #body{display:flex;overflow:hidden}
 .ripple{stroke:#f6f6dc;stroke-width:2;filter:none;animation:water092 5s ease-in-out infinite}
 @keyframes water092{0%,100%{opacity:0;transform:translate(-5px,1px) scaleX(.8)}45%,60%{opacity:.55;transform:translate(5px,-1px) scaleX(1.15)}}
 .leafglow{display:none}
+
+#log{transition:opacity .45s;pointer-events:none}#log.fade093{opacity:0}#log:empty{display:none}
+@media (orientation:landscape) and (max-height:550px){#log{bottom:76px;z-index:9;max-height:none;line-height:1.35;white-space:normal;text-align:center}}
+.smoke093{transform-box:fill-box;transform-origin:center;animation:smoke093 5s linear infinite;opacity:0}
+@keyframes smoke093{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.42}70%{opacity:.22}100%{opacity:0;transform:translate(13px,-28px) scale(2.1)}}
+.leaf093{transform-box:fill-box;transform-origin:center;animation:leaf093 3.8s ease-in-out infinite}
+@keyframes leaf093{0%,100%{transform:rotate(-5deg) translateX(-1px);opacity:.28}50%{transform:rotate(7deg) translateX(2px);opacity:.65}}
+.ripple{animation-duration:4.5s;stroke-width:2.2}
