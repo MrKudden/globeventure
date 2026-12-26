@@ -1,12 +1,4 @@
-// Första alternativet är rätt före spelets slumpning.
-function tokyoRows(text) {
-  return text.trim().split('\n').map(line => {
-    const [t,...a] = line.split('|');
-    return {t,a,c:0};
-  });
-}
-
-cityKnowledge11.Tokyo = tokyoRows(`
+cityKnowledge11.Tokyo = quizRows(`
 I vilket land ligger Tokyo?|Japan|Sydkorea|Kina
 På vilken ö ligger centrala Tokyo?|Honshū|Shikoku|Kyūshū
 Vilken region tillhör Tokyo?|Kantō|Kansai|Tōhoku
@@ -110,7 +102,7 @@ Vad kallas den stora fyrverkerifestivalen vid floden nära Asakusa?|Sumidagawa H
 `);
 
 Object.assign(banks, {
-  senso: tokyoRows(`
+  senso: quizRows(`
 I vilket område ligger Sensō-ji?|Asakusa|Shibuya|Roppongi
 Vilken specialstadsdel tillhör Sensō-ji?|Taitō|Minato|Chiyoda
 Vilken religion tillhör Sensō-ji?|Buddhism|Shinto|Kristendom
@@ -137,7 +129,7 @@ Vad förstörde mycket av tempelområdet 1945?|Flyganfall|Ett vulkanutbrott|En t
 Vilken shintohelgedom ligger intill Sensō-ji?|Asakusa-jinja|Meiji Jingū|Itsukushima
 Vilken festival i Asakusa hör till helgedomen bredvid templet?|Sanja Matsuri|Aoi Matsuri|Nebuta Matsuri
 `),
-  skytree: tokyoRows(`
+  skytree: quizRows(`
 I vilken specialstadsdel står Tokyo Skytree?|Sumida|Chūō|Shinjuku
 I vilket område i Sumida ligger Tokyo Skytree?|Oshiage|Harajuku|Kanda
 Vilket år öppnade Tokyo Skytree för allmänheten?|2012|1958|1999
@@ -164,7 +156,7 @@ Vilken grundfärg har tornets stålstomme?|Blåtonat vitt|Rödorange|Mörkgrönt
 Vilken flod korsar man på väg från Sensō-ji österut till Skytree?|Sumida|Tama|Katsura
 Vilket berg kan synas långt bort från utsiktsdäcken i klart väder?|Fuji|Etna|Kilimanjaro
 `),
-  crossing: tokyoRows(`
+  crossing: quizRows(`
 Vid vilken station ligger Shibuya Crossing?|Shibuya|Ueno|Asakusa
 Vilket lokalt namn används om korsningen vid Hachikō?|Shibuya Scramble Kōsaten|Ginza Yonchōme|Nihonbashi
 Vad är typiskt för en scramble crossing?|Gående kan korsa även diagonalt under sin fas|Bara cyklar får passera|Gående måste använda en tunnel
@@ -191,7 +183,7 @@ Vad är en säker plats att stanna för att fotografera korsningen?|Vid sidan av
 Vilken typ av vägmarkering leder gående över gatan?|Breda vita ränder|Enbart blå cirklar|Röda stopplinjer för tåg
 Vad bör gruppen bestämma innan ni går över i rusningstid?|En mötesplats på andra sidan|Vem som ska stoppa trafiken|Var ni ska ställa väskorna i körbanan
 `),
-  meiji: tokyoRows(`
+  meiji: quizRows(`
 Vilken religion är Meiji Jingū helgad åt?|Shinto|Buddhism|Hinduism
 Vilket kejsarpar hedras i Meiji Jingū?|Meiji och Shōken|Taishō och Teimei|Shōwa och Kōjun
 När invigdes Meiji Jingū?|1920|1868|1964
@@ -218,7 +210,7 @@ Var finns kejsar Meijis grav trots att han hedras i Tokyo?|I Kyoto|Under helgedo
 Vilken händelse ledde till återuppbyggnaden av huvudbyggnaderna 1958?|Förstörelse under andra världskriget|OS i Tokyo 1964|En tyfon 1991
 Vilket museum visar personliga föremål från kejsarparet vid helgedomen?|Meiji Jingu Museum|Sumida Hokusai Museum|Edo-Tokyo Museum
 `),
-  kokyo: tokyoRows(`
+  kokyo: quizRows(`
 Vad heter Kejserliga palatset i Tokyo på japanska?|Kōkyo|Kinkaku-ji|Kōfuku-ji
 I vilken specialstadsdel ligger palatset?|Chiyoda|Taitō|Shibuya
 Vilket äldre slott låg på platsen?|Edo slott|Osaka slott|Himeji slott
@@ -245,7 +237,7 @@ Ungefär hur lång är den populära löprundan runt palatsets vallgravar?|5 kil
 När brukar allmänheten få hälsa kejsarfamiljen vid ett särskilt nyårstillfälle?|Den 2 januari|Den 1 april|Den 15 augusti
 Hur får man normalt se delar av det inre området på en organiserad tur?|Följa palatsförvaltningens besöksrutiner|Gå genom valfri personalport|Simma över vallgraven
 `),
-  akiba: tokyoRows(`
+  akiba: quizRows(`
 Vad kallas Akihabara ofta i kortform?|Akiba|Bashi|Hara
 Vad syftar smeknamnet Electric Town på?|Elektronikhandeln|Stadens första vattenkraftverk|En elbilstävling
 Vilken stadsdel tillhör stationsområdet och stora delar av elektronikhandeln?|Chiyoda|Setagaya|Ōta
@@ -272,7 +264,7 @@ Vad är en vanlig vara i en modellbyggesbutik i Akihabara?|Byggsatser i plast|F�
 Vilken nätspänning måste Haruto räkna med i vanliga vägguttag i Tokyo?|100 volt|230 volt|400 volt
 Vilken nätfrekvens används i Tokyo till skillnad från stora delar av västra Japan?|50 Hz|60 Hz|100 Hz
 `),
-  harutoQuest: tokyoRows(`
+  harutoQuest: quizRows(`
 Haruto vill bygga en enkel radio. I vilket område finns många komponentbutiker?|Akihabara|Tsukiji|Yoyogiparken
 Vilken utgång föreslår Haruto för en träff på elektroniksidan av Akihabara station?|Electric Town|Hachikō|Marunouchi
 Haruto behöver en komponent som begränsar strömmen. Vad köper han?|Ett motstånd|En högtalare|En antenn
@@ -294,7 +286,7 @@ Vilken förvaring skyddar känsliga komponenter mot statisk elektricitet under t
 Var lämnar Haruto uttjänta småbatterier enligt lokala regler?|På avsedd insamlingsplats|I floden|I avloppet
 Vad bör Haruto fråga om innan han tar bilder i en liten komponentbutik?|Butikens fotoregler|Tågets spårnummer|Entrén till palatset
 `),
-  aikoQuest: tokyoRows(`
+  aikoQuest: quizRows(`
 Aiko börjar sin kulturvandring vid en röd jättelykta i Asakusa. Vilken port?|Kaminarimon|Ōtemon|Sakuradamon
 Vilken gata tar gruppen mellan åskporten och Hōzōmon?|Nakamise|Takeshita|Center-gai
 Vilken byggnad pekar Aiko ut när hon visar fem tak ovanpå varandra vid Sensō-ji?|Pagoden|En torii|En bro
