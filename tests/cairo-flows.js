@@ -108,9 +108,23 @@ function checkCairo() {
     pin(place);click(1);click(0);
     for(let round=0;round<4;round++){
       if (bank==='cairoMuseum') {
-        for(const [i,answer] of ['–AB–','––CA','BD––','C––D'].entries()){
-          for(let n=0;n<3 && $('fragments').children[i].textContent!==answer;n++) $('fragments').children[i].click();
+        // Read the source quadrant and rotation from the visible illustration.
+        const tiles=()=>[...$('fragments').children];
+        const tile=i=>tiles()[i].firstElementChild;
+        const place=i=>Number.parseFloat(tile(i).style.backgroundPositionX)/100+
+          2*Number.parseFloat(tile(i).style.backgroundPositionY)/100;
+        assert(tile(0).style.backgroundImage.includes('image/svg+xml'),'Illustration');
+        tiles()[0].click();tiles()[1].click();
+        for(let i=0;i<4;i++){
+          const j=tiles().findIndex((_,k)=>place(k)===i);
+          if(i!==j){tiles()[i].click();tiles()[j].click()}
+          tiles()[i].click();
+          click(0);
+          for(let n=0;n<3 && tile(i).style.transform!=='rotate(0deg)';n++) click(0);
+          tiles()[i].click();
         }
+        click(1);
+        assert($('title').textContent==='Föremålet är återställt!','Puzzle');
       } else {
         click(0);click(4);
         const rows=[...document.querySelectorAll('.order14 td:nth-child(2)')];
