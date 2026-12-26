@@ -1,69 +1,10 @@
-// No running clock or deferred callbacks. Closing the dialog discards the local shift.
 function tokyoShift(id) {
-  const {shift,career}=tokyoJobs[id];
-  const key=shift+Math.floor(s.time/24);
-  if(s.jobs[key]) return show(shift,'<p>Dagens pass är klart. Kom tillbaka i morgon.</p>',[]);
   const kitchen=id==='sushi';
   const rounds=kitchen?5:6;
   const intro=kitchen
     ? 'Tryck på ingredienserna i receptets ordning, från vänster till höger. Ångra tar bort det senaste valet. Servera när brickan är klar.'
     : 'Läs etiketten på väskan. Tryck på ett fack med samma stad och kod. Om stad eller kod saknas ska väskan alltid till Manuell kontroll. Du ska aldrig gissa.';
-  show(shift,`<p>${intro}</p><p>${rounds} uppgifter · 4 timmar · 20 energi</p>
-    <p>100 kr per löst uppgift och 100 kr extra för ett felfritt pass. Du får två försök per uppgift. Avbrutet pass ger ingen lön.</p>`,
-    [['Börja passet',startShift]]);
-
-  function startShift() {
-    if(!can(0,20)) return;
-    let round=0,score=0,errors=0;
-    function next() {
-      if(round===rounds) return pay();
-      let attempts=0,closed=false;
-      function submit(ok,explanation,plating='') {
-        if(closed) return;
-        sound12.effect(ok?'right':'wrong');
-        if(!ok) {
-          attempts++;
-          errors++;
-          if(attempts===1) return false;
-        }
-        closed=true;
-        if(ok) score++;
-        round++;
-        show(ok?'Rätt!':'Nästa gång går det bättre',
-          `${ok?plating:''}<p class="feedback ${ok?'':'bad'}">${explanation}</p><p>${score} av ${round} lösta · ${score*100} kr intjänat hittills</p>`,
-          [[round===rounds?'Avsluta och få lön':'Nästa uppgift',next]]);
-        return true;
-      }
-      if(kitchen) tokyoSushi(round,submit);
-      else tokyoBags(round,submit);
-    }
-    function pay() {
-      if(s.jobs[key]) return;
-      const bonus=errors===0?100:0,wage=score*100+bonus,xp=score*10;
-      s.jobs[key]=true;
-      s.records[shift]=Math.max(s.records[shift]||0,score);
-      tick(4,20);
-      s.cash+=wage;
-      s.earned+=wage;
-      s.xp+=xp;
-      s.career[career]=(s.career[career]||0)+xp;
-      finish(shift+' · '+wage+' kr',{title:'Passet är klart!',ok:score>0,
-        message:bonus?'Alla rätt på första försöket!':'Välkommen tillbaka nästa speldag.',
-        rows:[['Lösta uppgifter',score+'/'+rounds],['Rekord',s.records[shift]+'/'+rounds],
-          ['Felfrihetsbonus',bonus+' kr'],['Total lön',wage+' kr'],[career,'+'+xp+' XP'],
-          ['Resenärs-XP','+'+xp],['Tid','4 timmar']]});
-    }
-    next();
-  }
-}
-
-function tokyoShuffle(items) {
-  const copy=items.slice();
-  for(let i=copy.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
-  }
-  return copy;
+  playShift(tokyoJobs[id],rounds,intro,kitchen?tokyoSushi:tokyoBags);
 }
 
 const sushiPieces = {
@@ -142,7 +83,7 @@ function tokyoSushi(round,submit) {
 }
 
 function tokyoBags(round,submit) {
-  const [city,other,third]=tokyoShuffle(['Kyoto','Osaka','Nagoya','Sendai','Niigata']);
+  const [city,other,third]=shuffleItems(['Kyoto','Osaka','Nagoya','Sendai','Niigata']);
   const num=1+Math.floor(Math.random()*8);
   const code='A'+num,similar='A'+(num+1);
   const target=city+' · '+code;
@@ -153,7 +94,7 @@ function tokyoBags(round,submit) {
   if(round>=1) bins.push(city+' · '+similar);
   if(round>=2) bins.push(third+' · '+code);
   if(round>=4) bins[1]=other+' · '+similar;
-  const options=tokyoShuffle(bins);
+  const options=shuffleItems(bins);
   if(round>=3) options.push('Manuell kontroll');
   function draw(hint) {
     show('Bagage · '+(round+1)+'/6',`<section class="task15">

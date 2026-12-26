@@ -1,4 +1,4 @@
-interview11.sushi = tokyoRows(`
+interview11.sushi = quizRows(`
 Kenji vill veta hur du förbereder dig innan du tar i mat. Vad kommer först?|Tvätta och torka händerna noggrant|Ta på förkläde över smutsiga händer|Börja skiva direkt
 Du har kräkts under natten. Hur hanterar du ditt kökspass?|Meddelar ansvarig och avstår från livsmedelshantering|Arbetar med bara riset|Byter till dubbla handskar
 En gäst nämner fiskallergi. Hur tar du emot beställningen?|Noterar allergin och kontrollerar ingredienser och korskontakt|Plockar bort synlig fisk efteråt|Antar att all maki är säker
@@ -41,7 +41,7 @@ Vad gör du om ett barn i matsalen får tecken på en allvarlig allergisk reakti
 Vad är en bra avslutning på ett arbetspass hos Kenji?|Rengör, dokumenterar kontroller och rapporterar avvikelser|Ställer in odaterade kärl|Låter nästa skift upptäcka fel
 `);
 
-interview11.rail = tokyoRows(`
+interview11.rail = quizRows(`
 Yuki frågar hur du inleder ett stationspass. Vad läser du först?|Aktuell driftinformation och överlämning|Gårdagens reklamaffischer|En gammal turistkarta
 En resenär har tappat mobilen på spåret. Vad gör du?|Håller personen på säkert avstånd och larmar behörig personal|Kliver ner och hämtar mobilen|Ber resenären hoppa ner mellan tågen
 Hur hjälper du en resenär som inte talar japanska att hitta rätt linje?|Visar linjenamn, stationskod och riktning|Upprepar samma ord högre|Pekar på första tåget
@@ -84,7 +84,7 @@ Hur gör du en avvikelsejournal användbar för nästa skift?|Skiljer fakta, åt
 Vilken princip gäller om punktlighet hamnar i konflikt med säkerhet?|Följ säkerhetsrutinen även vid försening|Hoppa över sista kontrollen|Låt kunderna rösta om säkerheten
 `);
 
-banks.sushi = tokyoRows(`
+banks.sushi = quizRows(`
 Vad gör ris till sushiris efter kokning?|Smaksättning med vinägerblandning|Fritering|Tillsats av fiskbuljong enbart
 Vilken ristyp passar traditionellt till nigiri?|Japanskt kortkornigt ris|Långkornigt basmatiris|Vildris
 Vad kallar Kenji det färdigkryddade riset i sushiköket?|Shari|Neta|Gari
@@ -187,7 +187,7 @@ Hur mycket ris behövs till åtta bitar om varje bit använder 20 gram?|160 gram
 Fyra gäster delar lika på 24 nigiri. Hur många får var och en?|6|4|8
 `);
 
-banks.rail = tokyoRows(`
+banks.rail = quizRows(`
 Vad visar tågets slutdestination på tavlan?|Tågets sista ordinarie station i den visade riktningen|Samtliga stationer i Japan|Lokförarens hemstad
 Vad ska du läsa för att veta om ett snabbtåg stannar vid kundens station?|Listan över uppehåll för just avgången|Färgen på första väskan|Endast linjens längd
 Vilket tåg gör normalt uppehåll vid varje station längs sin trafikerade sträcka?|Lokaltåg|Direktgående expresståg|Tomt tjänstetåg

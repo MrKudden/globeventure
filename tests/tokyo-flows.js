@@ -1,9 +1,9 @@
-function checkTokyo() {
+function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,work2,guide,shops,cost,oldCities,page,seal}) {
   function check(ok,why) {
     if(!ok) throw Error(why+' · '+$('title').textContent+' '+$('body').innerText.slice(0,100));
   }
-  const sets=[cityKnowledge11.Tokyo,...tokyoSights.map(([,id])=>banks[id]),
-    banks.harutoQuest,banks.aikoQuest,interview11.sushi,interview11.rail,banks.sushi,banks.rail];
+  const sets=[cityKnowledge11[city],...sights.map(([,id])=>banks[id]),
+    banks[mission1],banks[mission2],interview11[work1],interview11[work2],banks[work1],banks[work2]];
   const sizes=[100,25,25,25,25,25,25,20,20,40,40,100,100];
   const all=sets.flat();
   check(sets.every((set,i)=>set.length===sizes[i]),'Counts');
@@ -30,31 +30,31 @@ function checkTokyo() {
     const dest=[...$('choices').children].find(x=>x.textContent.startsWith(city+' ·'));
     check(dest,'Route to '+city);
     dest.click();click(index);click(0);click(0);
-    if(city==='Tokyo') check($('body').querySelector('img[src$="arrivalTokyo.webp"]'),'Arrival');
+    if(['Tokyo','Bangkok'].includes(city)) check($('body').querySelector(`img[src$="arrival${city}.webp"]`),'Arrival');
     check(s.city===city && s.cash===fare-s.trips.at(-1).cost,'Journey');
     modal.close();
   }
   s.cash=60000;
-  travel('Tokyo',1);
-  for(const city of ['Stockholm','London','Paris','Rom','Kairo']){
-    travel(city,0);
-    check($('city').getAttribute('src') && !$('map').classList.contains('tokyoMap'),'City art');
-    travel('Tokyo',1);
+  travel(city,1);
+  for(const other of oldCities){
+    travel(other,0);
+    check($('city').getAttribute('src'),'City art');
+    travel(city,1);
   }
-  check(s.cities.length===6 && s.trips.length===11,'Travel history');
-  passport('pass',2);
-  check($('body').querySelector('img[src$="stampTokyo.webp"]'),'Red stamp');
+  check(s.cities.length===oldCities.length+1 && s.trips.length===2*oldCities.length+1,'Travel history');
+  passport('pass',page);
+  check($('body').querySelector(seal),'Stamp');
   modal.close();
   s.energy=s.food=100;
   const icons=[0,0,0,0,0,0,1,1,2,2,3,3,4,6];
-  check(tokyoPlaces.length===icons.length && tokyoPlaces.every(({button},i)=>
+  check(places.length===icons.length && places.every(({button},i)=>
     button.querySelector('img').src.endsWith('/i'+icons[i]+'.webp')),'Icons');
-  for(const [name,id] of tokyoSights) {
+  for(const [name,id] of sights) {
     pin(name);click(0);solve(banks[id],3);
     check(s.visits.includes(name),'Sight '+name);
   }
-  pin('Aikos kulturvandring');click(1);click(0);solve(cityKnowledge11.Tokyo,5);
-  for(const {name,quest} of tokyoPlaces.filter(p=>p.quest)) {
+  pin(guide);click(1);click(0);solve(cityKnowledge11[city],5);
+  for(const {name,quest} of places.filter(p=>p.quest)) {
     const cash=s.cash;
     pin(name);click(0);solve(banks[quest],3,false);
     check(!s[quest] && s.cash===cash,'Failed quest');
@@ -62,8 +62,8 @@ function checkTokyo() {
     check(s[quest] && s.cash===cash+350,'Quest reward');
     pin(name);click(0);check(!$('choices').children.length,'Repeat quest');modal.close();
   }
-  for(const {name,work} of tokyoPlaces.filter(p=>p.work)) {
-    const {role,career}=tokyoJobs[work];
+  for(const {name,work} of places.filter(p=>p.work)) {
+    const {role,career}=jobs[work];
     s.energy=s.food=100;
     const earned=s.earned;
     pin(name);click(0);click(0);click(0);solve(interview11[work],2,false);
@@ -74,18 +74,32 @@ function checkTokyo() {
   }
   const cash=s.cash;
   s.food=s.energy=10;
-  for(const name of ['Tsukijis matstånd','Harajukus tehus','Tokyo vandrarhem']){
+  for(const name of shops){
     pin(name);click(0);modal.close();
     check(s.used.includes(name),'Food and sleep');
   }
-  check(s.cash===cash-285 && s.energy===100 && s.food>10,'Economy');
+  check(s.cash===cash-cost && s.energy===100 && s.food>10,'Economy');
   passport('stats');
   check([...document.querySelectorAll('.statcell')].some(x=>x.textContent==='2Uppdrag'),'Quest stats');
   modal.close();
   s.energy=0;
-  tokyoShift('rail');click(0);
+  startShift(work2);click(0);
   check($('title').textContent.includes('vila'),'Energy');
   modal.close();
   s.food=s.energy=100;s.time=104;
   render();
+}
+
+function checkTokyo() {
+  checkCity('Tokyo',{sights:tokyoSights,places:tokyoPlaces,jobs:tokyoJobs,startShift:tokyoShift,
+    mission1:'harutoQuest',mission2:'aikoQuest',work1:'sushi',work2:'rail',guide:'Aikos kulturvandring',
+    shops:['Tsukijis matstånd','Harajukus tehus','Tokyo vandrarhem'],cost:285,
+    oldCities:['Stockholm','London','Paris','Rom','Kairo'],page:2,seal:'img[src$="stampTokyo.webp"]'});
+}
+
+function checkBangkok() {
+  checkCity('Bangkok',{sights:bangkokSights,places:bangkokPlaces,jobs:bangkokJobs,startShift:bangkokShift,
+    mission1:'niranQuest',mission2:'pimQuest',work1:'florist',work2:'boat',guide:'Pims kulturvandring',
+    shops:['Nirans gatukök','Kafé vid kanalen','Bangkok vandrarhem'],cost:310,
+    oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo'],page:3,seal:'img[src$="stampBangkok.webp"]'});
 }

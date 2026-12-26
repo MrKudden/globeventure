@@ -1,0 +1,58 @@
+.task16 {display:grid;align-items:center;gap:10px;color:#244e49;text-align:center;font:600 15px/1.35 system-ui}
+.task16 p {margin:6px 0}
+.task16 button,#modal:has(.task16) #choices button {touch-action:manipulation;min-height:44px}
+#modal:has(.task16) #choices {display:flex;gap:8px;margin-top:8px}
+#modal:has(.task16) #choices button {flex:1;text-align:center;padding:6px}
+#modal:has(.task16) #choices button:disabled,.flowers16 button:disabled {opacity:.55}
+.rings16 {display:flex;gap:6px;justify-content:center}
+.wreath16 {
+  width:min(48%,220px);aspect-ratio:1;position:relative;display:grid;place-items:center;
+  color:#653377;font:700 clamp(14px,4vw,20px) Georgia;container-type:inline-size;
+  background:radial-gradient(circle closest-side,#fff9e9 71%,#aa8454 72% 74%,#fff9e9 75%);
+  border-radius:50%;box-shadow:inset 0 0 0 1px #dcc097;
+}
+#body>.wreath16 {margin:auto}
+.wreath16 span {position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#e5d7bd}
+.wreath16 svg {width:100%;display:block}
+.wreath16 b {position:absolute;inset:0;display:grid;place-items:center;font:700 12px system-ui}
+.wreath16 [data-bloom] b {inset:auto -3px -2px auto;width:15px;height:15px;background:#244e49;color:white;border-radius:50%;font-size:10px}
+.wreath16 span.next16 {outline:3px solid #783990;background:#ffedbb}
+.flowers16 {display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.flowers16 button {flex:1 1 56px;max-width:110px;padding:5px 2px;font:600 13px system-ui}
+.flowers16 svg {display:block;width:40px;margin:auto}
+.flowers16 button:active,.chart16 button:enabled:active {background:#8c431f}
+.chart16 {
+  position:relative;background:#f8eccb;border:1px solid #cfb07a;border-radius:14px;
+  min-height:calc(79px * var(--rows));height:min(calc(100px * var(--rows)),48dvh);
+  background-image:radial-gradient(#d5bd8c 0.8px,transparent 1px);background-size:9px 9px
+}
+.chart16>svg {position:absolute;inset:0;width:100%;height:100%}
+.chart16 button {
+  position:absolute;transform:translate(-50%,-50%);width:20%;max-width:86px;padding:2px;
+  min-width:44px;min-height:44px;line-height:1;font:700 clamp(11px,3vw,14px) system-ui;
+  background:#146e72;color:white;border:2px solid #fff9ec;border-radius:10px;box-shadow:0 1px 3px #50341255
+}
+.chart16 button:disabled {background:#f2e1bd;color:#584323;opacity:1;border-color:#c8ab72}
+.chart16 button.here16 {background:#244637;color:white}
+.chart16 button svg {width:36px;height:16px;display:block;margin:auto}
+.chart16 button.goal16 {background:#783990;color:white}
+.chart16 button.goal16 b {display:block;font:800 10px system-ui;letter-spacing:1px}
+.chart16 button.goal16:enabled {outline:3px solid #146e72}
+.guide16 strong {color:#783990;font-size:17px}
+@media (max-width:540px) and (orientation:portrait) {
+  .chart16 button {font-size:11px;width:21%}
+}
+@media (max-width:360px) {
+  .flowers16 button {font-size:11px;flex-basis:60px}
+  .chart16 button {font-size:10px;padding:0}
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #modal:open:has(.task16) {width:min(920px,96vw);max-width:96vw;padding:6px}
+  .task16 {grid-template-columns:3fr 2fr;gap:6px;font-size:13px}
+  .chart16 {height:min(53dvh,255px);min-height:calc(55px * var(--rows))}
+  .chart16 button {font-size:11px;min-height:44px}
+  .wreath16 {max-width:47dvh;font-size:14px}
+  .flowers16 button {font-size:11px;flex-basis:56px;padding:2px}
+  .flowers16 svg {width:31px}
+  .guide16 strong {font-size:15px}
+}

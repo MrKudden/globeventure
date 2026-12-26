@@ -143,11 +143,12 @@ with sync_playwright() as pw:
     shift('Yukis bagageservice')
     for i in range(6):
         label=p.locator('#tag15').inner_text()
-        target='Kontroll' if '?' in label else label
+        target='Manuell kontroll' if 'saknas' in label else label
         if i==0:
             tap(f'[data-bin]:not([data-bin="{target}"])')
             assert 'Försök igen' in p.locator('.note15').inner_text()
         if i==3:
+            assert p.locator('[data-bin]:enabled').count()==1
             p.screenshot(path='/tmp/tokyo-bag.png')
         tap(f'[data-bin="{target}"]')
         choose(0)
@@ -166,7 +167,7 @@ with sync_playwright() as pw:
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0151') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0161') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
