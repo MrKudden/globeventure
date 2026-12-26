@@ -30,12 +30,12 @@ const cairoPlaces = [
   ['Kairos citadell',83,17,0,()=>sight('Kairos citadell','citadel')],
   ['Khan el-Khalili',77,46,0,()=>sight('Khan el-Khalili','khan')],
   ['Al-Azhar-moskén',85,75,0,()=>sight('Al-Azhar-moskén','azhar')],
-  ['Nadias museiverkstad',61,43,3,()=>cairoHost('nadia','Nadia Hassan',
+  ['Nadias museiverkstad',61,43,1,()=>cairoHost('nadia','Nadia Hassan',
     'Jag är konservator. Vi har fått in skärvor från en utgrävning. Hjälp mig med katalogen eller träna på att passa ihop fyndkopior.',[
       ['Museijobb',()=>job('Fyndassistent','cairoMuseum','nadia',520,'Konservering')],
       ['Restaurera fynd',()=>cairoShift(true)]
     ]),['Fyndassistent','Fyndrestaurering']],
-  ['Omars basarstånd',93,43,3,()=>cairoHost('omar','Omar Farouk',
+  ['Omars basarstånd',93,43,1,()=>cairoHost('omar','Omar Farouk',
     'Min familj säljer lyktor och textilier. Jag behöver en säljare och någon som kan packa dagens beställningar.',[
       ['Basarjobb',()=>job('Basarsäljare','cairoMarket','omar',480,'Handel')],
       ['Packa kundorder',()=>cairoShift(false)]
@@ -45,7 +45,7 @@ const cairoPlaces = [
       ['Planera flodturen · 2 timmar',()=>cairoQuest('nileGuide','Flodguidens uppdrag')],
       ['Stadsquiz',cityKnowledgeMenu11]
     ]),null,'nileGuide'],
-  ['Youssefs kök',63,72,2,()=>cairoHost('youssef','Youssef Adel',
+  ['Youssefs kök',63,72,3,()=>cairoHost('youssef','Youssef Adel',
     'Jag lagar koshari efter min mormors recept. Vill du smaka eller hjälpa mig ordna en matvandring?',[
       ['Koshari · 75 kr',()=>buy('Koshari',75,60,8,1)],
       ['Planera matvandringen · 2 timmar',()=>cairoQuest('foodTrail','Matvandringen')]
