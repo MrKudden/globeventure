@@ -94,3 +94,20 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 .btray{background:#b49875 url(assets/trayParis.webp) center/100% 100% no-repeat;background-size:100% 100%;border-color:#9c7248}
 .btray button{background:#f8e6cbda}
 .paintboard{width:min(78%,320px)}
+
+/* Pocket Atlas home: landscape layout with separate setup screen. */
+@media (orientation:landscape) and (max-height:550px){
+#home{min-height:calc(100dvh - env(safe-area-inset-bottom));padding:8px 14px;place-items:center end;background-position:center 45%}
+#home .menu{width:min(340px,46vw);padding:10px 16px;gap:6px;max-height:calc(100dvh - env(safe-area-inset-bottom) - 16px);overflow:auto;background:#f5ebd7ed}
+#home .menu>img{max-height:clamp(60px,28dvh,125px);object-fit:contain;display:block}
+#home .menu>button{min-height:44px;padding:7px 12px}
+#home .menu>small{font-size:11px}
+#home .menu:has(#setup:not([hidden])){width:min(580px,88vw);justify-self:center;grid-template-columns: minmax(100px,1fr) minmax(0,2fr);align-items:center;gap:6px 16px}
+#home .menu:has(#setup:not([hidden]))>img{grid-column:1;grid-row:1;max-height:100px}
+#home .menu:has(#setup:not([hidden]))>small{grid-column:1}
+#home .menu:has(#setup:not([hidden]))>button{display:none}
+#home #setup:not([hidden]){grid-column:2;grid-row:1/span 3;display:grid;gap:5px;text-align:left}
+#home #setup label{display:grid;gap:2px;font-size:12px}
+#home #setup input,#home #setup select{padding:5px 8px;min-height:36px;font-size:16px}
+#home #setup button{min-height:44px}
+}
