@@ -416,7 +416,7 @@ function pizzaShift13(){
  const patience=()=>s.difficulty===10000?18000:14000;
  function next(now){let max=served<3?5:pizzaRecipes13.length;let n=Math.floor(Math.random()*max);if(n===last)n=(n+1)%max;last=n;order=pizzaRecipes13[n];deadline=now+patience();chosen.clear();$('p13order').textContent=order[0];$('p13recipe').textContent=order[1].map(i=>pizzaIngredients13[i]).join(' · ');draw()}
  function draw(){for(let b of $('p13ingredients').children){let on=chosen.has(+b.dataset.i);b.setAttribute('aria-pressed',String(on));b.style.background=on?'#c5a267':'';b.style.color=on?'#243c36':''}let pie=$('p13pie');pie.style.background=chosen.has(0)?'#bd4934':'#f4d494';pie.replaceChildren();for(let i of chosen){if(i===0)continue;for(let j=0;j<5;j++){let d=document.createElement('span'),a=(j*72+i*29)*Math.PI/180,rad=24+(i%3)*5;Object.assign(d.style,{position:'absolute',left:(50+Math.cos(a)*rad)+'%',top:(50+Math.sin(a)*rad)+'%',width:'13%',height:'13%',borderRadius:i===2?'25% 80%':'50%',background:colors[i],transform:'translate(-50%,-50%)'});pie.append(d)}}$('p13score').textContent=served+' pizzor · '+points+' poäng'}
- function end(){if(done)return;done=true;let wage=100+served*65+tip,xp=20+served*5;s.records??={};let record=points>(s.records['Pizzabagare']||0);s.records['Pizzabagare']=Math.max(points,s.records['Pizzabagare']||0);s.cash+=wage;s.earned+=wage;s.xp+=xp;s.career.Restaurang=(s.career.Restaurang||0)+served*8;s.used.push('Pizzabagare');tick(3,20);finish('Pizzapasset är klart.',{title:'Grazie!',message:'Marco: Tack för hjälpen vid pizzaugnen!',rows:[['Serverade pizzor',served],['Felbeställningar',wrong],['Missade beställningar',missed],['Poäng',points+(record?' · Nytt rekord!':'')],['Dricks','+'+tip+' kr'],['Lön','+'+wage+' kr'],['Resenärs-XP','+'+xp],['Arbetstid','3 timmar']]})}
+ function end(){if(done)return;done=true;let wage=100+served*65+tip,xp=20+served*5;s.records??={};let record=points>(s.records['Pizzabagare']||0);s.records['Pizzabagare']=Math.max(points,s.records['Pizzabagare']||0);s.cash+=wage;s.earned+=wage;s.xp+=xp;s.career.Restaurang=(s.career.Restaurang||0)+served*8;s.used.push('Trattoria Roma');s.jobs['Pizzabagare'+Math.floor(s.time/24)]=true;tick(3,20);finish('Pizzapasset är klart.',{title:'Grazie!',message:'Marco: Tack för hjälpen vid pizzaugnen!',rows:[['Serverade pizzor',served],['Felbeställningar',wrong],['Missade beställningar',missed],['Poäng',points+(record?' · Nytt rekord!':'')],['Dricks','+'+tip+' kr'],['Lön','+'+wage+' kr'],['Resenärs-XP','+'+xp],['Arbetstid','3 timmar']]})}
  $('p13ingredients').innerHTML=pizzaIngredients13.map((name,i)=>'<button data-i="'+i+'" style="font-size:clamp(10px,2.6dvh,15px);padding:5px 2px;min-height:36px"><span style="display:block;margin:auto;width:12px;height:12px;border-radius:50%;background:'+colors[i]+'"></span>'+name+'</button>').join('');
  $('p13ingredients').onclick=e=>{let b=e.target.closest('button');if(!b||done)return;let i=+b.dataset.i;if(chosen.has(i))chosen.delete(i);else chosen.add(i);draw()};
  $('p13clear').onclick=()=>{chosen.clear();draw()};
@@ -425,3 +425,29 @@ function pizzaShift13(){
  function frame(now){if(done||!modal.open||$('pizza13')!==root)return;if(now-start>=limit){end();return}if(now>=deadline){missed++;streak=0;$('p13notice').textContent='Beställningen hann gå ut.';next(now)}$('p13time').textContent=Math.ceil((limit-now+start)/1000)+' s';$('p13patience').value=Math.max(0,(deadline-now)/patience());requestAnimationFrame(frame)}
  requestAnimationFrame(frame)
 }
+
+
+/* Rome integration module, loaded only when assets are available. */
+const romeConvert13=rows=>rows.map(([t,a,b,c,explanation])=>({t,a:[a,b,c],c:0,...(explanation?{explanation}:{})}));
+function initRome13(){
+ Object.assign(A,Object.fromEntries(['rome','arrivalRome','stampRome','marco','giulia','vittorio','sofia'].map(n=>[n,'assets/'+n+'.webp'])));
+ for(const [k,v] of Object.entries(romeBanks13))banks[k]=romeConvert13(v);
+ interview11.trattoria=romeConvert13(romeInterview13);
+ cityKnowledge11.Rom=romeConvert13(romeCityKnowledge13);
+ const pins=[
+ ['Peterskyrkan',19,28,0,()=>sight('Peterskyrkan','peters')],
+ ['Pantheon',51,23,0,()=>sight('Pantheon','pantheon')],
+ ['Piazza Navona',76,23,0,()=>sight('Piazza Navona','navona')],
+ ['Fontana di Trevi',53,43,0,()=>sight('Fontana di Trevi','trevi')],
+ ['Colosseum',83,48,0,()=>sight('Colosseum','colosseum')],
+ ['Forum Romanum',70,70,0,()=>sight('Forum Romanum','forum')],
+ ['Trattoria Roma',25,53,0,romeTrattoria13],
+ ['Giulias utgrävning',44,76,0,romeQuest13],
+ ['Vittorios stadsvandring',62,12,0,()=>show('Vittorio Ricci',pic('vittorio')+'<p>Rom byggdes inte på en dag. Vill du upptäcka stadens historia?</p>',[['Stadsquiz',cityKnowledgeMenu11]])],
+ ['Sofias gelateria',88,82,0,()=>show('Sofia Romano',pic('sofia')+'<p>En glasspaus i solen?</p>',[['Gelato · 35 kr',()=>buy('Gelato',35,18,0,1)]])],
+ ['Rom vandrarhem',10,72,0,sleep],
+ ['Roma Termini',91,16,0,world]];
+ for(const [n,x,y,i,fn] of pins){let b=document.createElement('button');b.className='pin';b.dataset.place=n;b.dataset.city='Rom';b.style.left=x+'%';b.style.top=y+'%';b.style.display='none';b.innerHTML='<img src="'+A['i'+i]+'" alt=""><span>'+n+'</span>';b.onclick=()=>{if(s.ended){passport();return}if(!s.seen.includes(n))s.seen.push(n);updatePins();save();fn()};$('map').append(b)}
+}
+function romeTrattoria13(){show('Marco Bellini',pic('marco')+'<p>Välkommen till min trattoria! Vi behöver hjälp i köket.</p>',[['Restaurangjobb',()=>job('Trattoriabiträde','trattoria','marco',650,'Restaurang')],['Baka pizza',()=>{let k='Pizzabagare'+Math.floor(s.time/24);if(s.jobs[k]){show('Pizzabagare','<p>Dagens pass är tillsatt.</p>',[]);return}if(!can(0,23))return;quiz('Arbetsintervju',interview11.trattoria,2,r=>{tick(1,3);if(r<1){finish('Försök igen senare.');return}show('Du fick jobbet!','<p>Välj rätt ingredienser och servera så många pizzor du kan på 60 sekunder.</p>',[['Börja arbetspasset',pizzaShift13]])})}],['Ät pizza · 95 kr',()=>buy('Pizza',95,55,0,1)]])}
+function romeQuest13(){show('Giulia Conti',pic('giulia')+'<p>Jag behöver hjälp att katalogisera fynd från utgrävningen.</p>',s.romeQuest?[['Redan slutfört',()=>modal.close()]]:[['Hjälp Giulia',()=>{if(!can(0,8))return;quiz('Arkeologens uppdrag',banks.romeQuest,3,r=>{tick(2,8);if(r>=2){s.romeQuest=true;s.cash+=350;s.xp+=70;finish('Uppdrag slutfört!',{title:'Fynden är katalogiserade!',message:'Giulia: Tack för din hjälp!',rows:[['Rätta svar',r+'/3'],['Belöning','+350 kr'],['Resenärs-XP','+70']]})}else finish('Försök igen senare.',{title:'Fler ledtrådar behövs',ok:false,message:'Giulia: Vi behöver undersöka fynden lite närmare.',rows:[['Rätta svar',r+'/3']]})})}]])}
