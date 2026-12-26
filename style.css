@@ -124,3 +124,34 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 }
 
 .soundsettings{display:grid;gap:8px;margin:8px 0}.soundsettings label{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:8px}.soundsettings input{padding:0;accent-color:#244e49}.soundsettings output{text-align:right;font-size:12px}
+
+/* Cairo development navigation without a map asset. */
+#map.cairoList {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));
+  gap:10px; padding:12px; overflow:auto; align-content:start;
+  width:100%; max-height:65dvh; box-sizing:border-box;
+}
+#map.cairoList > img {display:none}
+.cairoList .pin[data-city="Kairo"] {
+  position:static; transform:none; width:auto; height:auto; min-height:54px;
+  border-radius:10px; display:flex; align-items:center; gap:8px;
+  padding:7px; color:#244e49; text-align:left;
+}
+.cairoList .pin img {width:28px;height:28px}
+.cairoList .pin span {
+  position:static; display:block; white-space:normal; transform:none; padding:0;
+  color:inherit; background:none; font:600 13px/1.3 system-ui;
+}
+.cairoList .pin[data-status]::after {display:none}
+#fragments {display:grid; grid-template-columns:1fr 1fr; gap:3px; max-width:210px; margin:auto}
+#fragments button {
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+  place-items:center; padding:3px; border-radius:4px; background:#805025;
+  color:#fff6e2; font:bold 16px system-ui; min-height:66px;
+}
+#fragments span:nth-child(1) {grid-area:1/2}
+#fragments span:nth-child(2) {grid-area:2/3}
+#fragments span:nth-child(3) {grid-area:3/2}
+#fragments span:nth-child(4) {grid-area:2/1}
+.order14 {width:100%;text-align:center;border-collapse:collapse}
+.order14 th,.order14 td {padding:4px;border-bottom:1px solid #b1843d}
