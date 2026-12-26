@@ -1,0 +1,185 @@
+"""From repo root, run python tests/newyork.py with Playwright and Chromium."""
+import functools
+import shutil
+import subprocess
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
+    p.set_default_timeout(4000)
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
+    ev = p.evaluate
+
+    def old(route):
+        path = route.request.url.split('?')[0].removeprefix(url) or 'index.html'
+        if path.endswith(('.html','.js','.css')):
+            data = subprocess.check_output(['git','show',revision+':'+path])
+            mime={'html':'text/html','css':'text/css','js':'text/javascript'}[path.split('.')[-1]]
+            route.fulfill(body=data,content_type=mime+'; charset=utf-8')
+        else:
+            route.continue_()
+    p.route('**/*',old)
+    revision='2e49c84'
+    p.goto(url)
+    assert '0.17.1' in p.title()
+    ev("setup();$('startcity').value='Sydney';start();s.records.Strandbevakning=4;s.career.Restaurang=70;save()")
+    previous=ev('JSON.stringify(s)')
+    ev("async()=>{const c=await caches.open('globeventure-0171');await c.add('./sydney-games.js?v=0171')}")
+    p.unroute('**/*',old)
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==previous
+    assert '0.18.0' in p.title()
+    p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
+    ev("""checkCity('New York',{sights:nySights,places:nyPlaces,jobs:nyJobs,startShift:nyShift,
+      mission1:'cohenQuest',mission2:'riveraQuest',work1:'nyTaxi',work2:'nyLight',guide:'Arthurs bokhandel',
+      shops:['Isabellas deli','Brooklyn Pizza','Manhattan vandrarhem'],cost:385,
+      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney'],page:4,seal:'svg[aria-label="New York, USA"]'})""")
+    print('v0.17.1 save, 570 questions, 9 cities, 16 routes, stamp, icons, jobs, quests and economy OK')
+
+    # Independently enumerate legal simple paths and compare with the minimum in the game.
+    for i in range(5):
+        for mirror in (True,False):
+            m=ev('([i,mirror])=>nyStreetMap(i,mirror)',[i,mirror])
+            def paths(at,seen,cost):
+                if at==m['goal']:
+                    yield cost
+                    return
+                for e in m['links']:
+                    a,b=e['a'],e['b']
+                    if not e['rule'] and at==b:
+                        a,b=b,a
+                    if a==at and e['rule']!='x' and b not in seen:
+                        yield from paths(b,seen+[b],cost+e['time'])
+            for n in m['nodes']:
+                possible=list(paths(n,[n],0))
+                if possible:
+                    assert min(possible)==m['dist'][n]
+            assert m['dist'][m['start']]==[2,3,3,4,5][i]
+    def tap(selector):
+        p.locator(selector).first.tap()
+    def choose(i=0):
+        tap(f'#choices button:nth-child({i+1})')
+    def shift(taxi):
+        name='Marcus taxistation' if taxi else 'Evelyns teater'
+        tap(f'[data-place="{name}"]')
+        choose(1)
+        choose()
+    def fit():
+        return ev("""() => [...document.querySelectorAll('.task18 button,#choices button')].every(b=>{
+            const r=b.getBoundingClientRect();
+            return r.height>=44 && r.width>=44 && r.top>=0 && r.bottom<=innerHeight &&
+              b.scrollWidth<=b.clientWidth && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        })""")
+    def taxi():
+        for _ in range(10):
+            if p.locator('#choices button').last.is_enabled():
+                choose(2)
+                return
+            choose(1)
+            hint=p.locator('.brief18 strong').inner_text()
+            assert hint.startswith('Kör till '),hint
+            tap('[data-stop="'+hint.split()[2]+'"]')
+        raise AssertionError('No arrival')
+    def light():
+        for cue in p.locator('.sheet18 div').all_inner_texts():
+            for value in cue.split(' · '):
+                assert fit(),value
+                if len(p.locator('.sheet18 div').all_inner_texts())==3 and value.endswith('%'):
+                    p.screenshot(path=f"/tmp/ny-stage-{p.viewport_size['width']}.png")
+                p.get_by_role('button',name=value,exact=True).tap()
+        choose(1)
+    ev("passport('pass',4)")
+    p.screenshot(path='/tmp/ny-pass.png')
+    ev("modal.close()")
+    earned=ev('s.earned')
+    for drive in [True,False]:
+        shift(drive)
+        for level in range(5):
+            if not level:
+                tap('[data-stop]:enabled' if drive else '[data-light]')
+                choose()
+                assert p.locator('#choices button').first.is_disabled()
+            if drive:
+                taxi()
+            else:
+                light()
+            assert ev("$('title').textContent==='Rätt!'")
+            choose()
+        ev('modal.close()')
+    assert ev('s.earned')==earned+1200
+    assert ev("s.records['New York Taxi']===5 && s.records.Broadway===5 && s.career.Industri===100 && s.career.Kultur===100")
+    ev("nyShift('nyLight')")
+    assert 'Dagens pass' in p.locator('#body').inner_text()
+    ev("modal.close();s.time+=24;s.energy=s.food=100;render();save()")
+    shift(True)
+    start=p.locator('.cab18').get_attribute('data-stop')
+    tap('[data-stop]:enabled')
+    tap(f'[data-stop="{start}"]')
+    assert 'Ångra' in p.locator('.brief18 strong').inner_text()
+    tap('[data-stop]:enabled')
+    tap('.end18')
+    choose(2)
+    assert 'Försök igen' in p.locator('.brief18 strong').inner_text()
+    taxi()
+    ev('modal.close()')
+    shift(False)
+    for _ in range(2):
+        lamp,color,power=p.locator('.sheet18 div').inner_text().split(' · ')
+        p.locator('[data-light]').filter(has_not_text=lamp).first.tap()
+        tap('[data-light]')
+        tap('[data-light]')
+        choose(1)
+    assert 'Nästa gång' in p.locator('#title').inner_text()
+    ev('modal.close()')
+    assert ev('s.earned')==earned+1200
+    # Both equally fast first-level alternatives must earn full credit.
+    for side in ['B','D']:
+        ev("window.passed=false;nyTaxiRound(0,ok=>window.passed=ok)")
+        start=p.locator('.cab18').get_attribute('data-stop')
+        stop=side if start=='A' or side=='B' else 'F'
+        tap(f'[data-stop="{stop}"]')
+        tap('.end18')
+        choose(2)
+        assert ev('window.passed')
+        ev('modal.close()')
+    print('Both shifts, legal routes, instructions, undo, pay, records, retry, cancellation and daily limit OK')
+    ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+    p.wait_for_function('navigator.serviceWorker.controller!==null')
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0180') && !keys.includes('globeventure-0171')}""")
+    p.context.set_offline(True)
+    p.reload()
+    p.click('#resume')
+    assert ev("s.city==='New York' && s.cohenQuest && s.riveraQuest && s.records.Broadway===5")
+    for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.nyList .pin[data-city=\"New York\"]').length===14")
+        p.screenshot(path=f'/tmp/ny-{w}.png')
+        for game in ['nyTaxiRound','nyLightRound']:
+            ev(f'{game}(4,()=>true)')
+            p.screenshot(path=f'/tmp/{game}-{w}.png')
+            assert fit(),(w,game)
+            if game=='nyTaxiRound':
+                taxi()
+            else:
+                light()
+            ev('modal.close()')
+    ev("localStorage.removeItem(key);home();setup();$('startcity').value='New York';start()")
+    assert ev("s.city==='New York' && s.cities.length===1")
+    assert not errors,errors
+    print('Offline upgrade, resume, five touch layouts and new game OK')
+    browser.close()
+server.shutdown()

@@ -1,0 +1,71 @@
+/* Development directory, removed when the original map is available. */
+#map.nyList {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  gap:10px;padding:12px;overflow:auto;align-content:start;width:100%;max-height:62dvh;max-width:980px;
+  box-sizing:border-box;scroll-padding:8px;
+}
+#map.nyList>img {display:none}
+#map.nyList .pin[data-city="New York"] {
+  position:static;transform:none;width:auto;height:auto;min-height:56px;display:flex;
+  align-items:center;gap:6px;padding:6px;color:#244e49;text-align:left;border-radius:10px;
+  background:#fff7dc;border:1px solid #b69158
+}
+#map.nyList .pin[data-city="New York"]:is(:focus,:hover,:active) {background:#ffe5af}
+#map.nyList .pin img {width:27px;height:27px}
+#map.nyList .pin span {
+  position:static;display:block;white-space:normal;transform:none;padding:0;overflow-wrap:anywhere;
+  color:inherit;background:none;font:600 13px/1.3 system-ui
+}
+#map.nyList .pin[data-status]::after {display:none}
+@media (max-width:540px) and (orientation:portrait) {
+  #map.nyList {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+  #map.nyList .pin span {font-size:12px}
+  #map.nyList ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #map.nyList ~ nav button {min-height:46px}
+}
+.task18 {display:grid;align-items:center;text-align:center;gap:8px;font:600 14px/1.3 system-ui;color:#173962}
+.task18 button,#modal:has(.task18) #choices button {touch-action:manipulation;min-height:44px;min-width:44px;font:600 14px system-ui;padding:4px}
+#modal:has(.task18) #choices {display:flex;gap:5px;margin-top:8px}
+#modal:has(.task18) #choices button {flex:1;text-align:center}
+#modal:has(.task18) #choices button:disabled,.keys18 button:disabled {opacity:.5}
+.grid18 {position:relative;width:min(100%,360px);height:calc(var(--height)*min(3px, .75vw));min-height:calc(var(--height)*2.1px);margin:auto;border-radius:12px;background:#d6e4cc}
+.grid18>* {position:absolute;transform:translate(-50%,-50%)}
+.road18 {width:40%;height:8px;background:#405165;display:grid;place-items:center}
+.road18.vert18 {width:8px;height:calc(4000% / var(--height))}
+.road18 b {position:absolute;border-radius:5px;background:white;min-width:21px;border:1px solid #405165;font-size:14px}
+.slow18,.slow18 b {background:#ffc36f;color:#642b09}
+.grid18 button {width:44px;height:44px;border-radius:11px;background:#086958;color:white;padding:0}
+.grid18 small {display:block;font:700 10px system-ui}
+.grid18 button:disabled {opacity:1;background:#e6e8df;color:#475864}
+.grid18 button.cab18 {background:#ffd450;color:#172e47}
+.grid18 button.end18 {border:3px solid #922452}
+.grid18 button.end18:disabled {color:#922452;background:#fce0e9}
+.brief18 p {margin:5px 0;font-weight:400}
+.stage18 {display:flex;justify-content:center;background:linear-gradient(90deg,#862244,#16213b 12% 88%,#862244);color:white;border-radius:10px;padding:8px}
+.stage18 div {width:31%}
+.stage18 span {display:block;height:74px;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.stage18 small {font-size:12px}
+.sheet18 {margin-top:5px;display:grid;gap:3px}
+.sheet18 div {border-radius:8px;padding:4px;background:#fff9ee}
+.sheet18 .cue18 {background:#ffdf8a;box-shadow:inset 4px 0 #ad531b}
+.task18 i {display:inline-block;width:13px;height:13px;border:1px solid #493c56;border-radius:50%;vertical-align:middle;margin-right:4px}
+.keys18 {display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:6px}
+.keys18 button {flex:1 1 70px}
+@media (max-height:620px){
+  #modal:open:has(.task18) {padding:6px;width:min(940px,97vw);max-width:97vw}
+  .task18,.task18 button,#modal:has(.task18) #choices button {font-size:12px}
+  .stage18 span {height:43px}
+}
+@media (orientation:landscape) and (max-height:620px){
+  .task18 {grid-template-columns:1fr 1fr}
+  .grid18 {height:calc(var(--height)*2.1px)}
+  .sheet18 div {padding:2px}
+}
+@media (orientation:landscape) and (max-height:380px){
+  #modal:open:has(.task18) {max-height:99dvh;gap:2px;padding:4px}
+  #modal:open:has(.task18) #choices {margin:0}
+  #modal:open:has(.task18) #title {font-size:18px;padding:2px}
+  .grid18 {height:calc(var(--height)*1.75px);min-height:0;margin:6px auto}
+  .stage18 span {height:36px}
+}
+.stage18 small {color:white}
