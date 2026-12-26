@@ -167,7 +167,7 @@ with sync_playwright() as pw:
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0161') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0171') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
