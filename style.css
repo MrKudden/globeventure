@@ -111,3 +111,14 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 #home #setup input,#home #setup select{padding:5px 8px;min-height:36px;font-size:16px}
 #home #setup button{min-height:44px}
 }
+
+/* Centered full-bleed home on short landscape screens. */
+@media (orientation:landscape) and (max-height:550px){
+#home:not([hidden]){position:fixed;inset:0;min-height:0;width:100%;height:100dvh;background-size:cover;background-position:center;place-items:center;padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));overflow:hidden}
+#home .menu{width:min(290px,42vw);justify-self:center;padding:8px 14px;gap:5px;max-height:100%;overflow:auto}
+#home .menu>img{max-height:min(22dvh,95px);width:100%;object-fit:contain}
+#home .menu>button{min-height:44px;padding:5px 10px;font-size:15px}
+#home .menu>small{font-size:10px;line-height:1.2}
+#home .menu:has(#setup:not([hidden])){width:min(580px,88vw);max-height:100%;overflow:auto}
+#home .menu:has(#setup:not([hidden]))>img{max-height:min(22dvh,95px)}
+}
