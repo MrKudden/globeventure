@@ -1,20 +1,19 @@
-/* Development directory until the illustrated city map is installed. */
-#map.tokyoList {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));
-  gap:10px;padding:12px;overflow:auto;align-content:start;width:100%;max-height:64dvh;
-  box-sizing:border-box;scroll-padding:8px;
+#map.tokyoMap {container-type:inline-size}
+.tokyoMap .pin {
+  width:clamp(34px,10.8cqw,56px);height:clamp(34px,10.8cqw,56px);min-height:0;
 }
-#map.tokyoList>img {display:none}
-#map.tokyoList .pin[data-city=Tokyo] {
-  position:static;transform:none;width:auto;height:auto;min-height:56px;display:flex;
-  align-items:center;gap:8px;padding:7px;color:#244e49;text-align:left;border-radius:10px
+.tokyoMap .pin span {width:max-content;max-width:min(165px,40cqw);white-space:normal;pointer-events:none}
+.tokyoMap .pin[data-side=left] span {left:0;transform:none}
+.tokyoMap .pin[data-side=right] span {left:auto;right:0;transform:none}
+.tokyoMap .pin[data-above] span {top:auto;bottom:100%}
+@container (max-width:480px) {
+  .tokyoMap .pin[data-status]:not([data-status="new"])::after {
+    width:15px;height:15px;right:-4px;top:-4px;font-size:10px
+  }
 }
-#map.tokyoList .pin img {width:28px;height:28px}
-#map.tokyoList .pin span {
-  position:static;display:block;white-space:normal;transform:none;padding:0;
-  color:inherit;background:none;font:600 13px/1.3 system-ui
+@media (orientation:landscape) and (max-height:550px) {
+  .tokyoMap .pin {width:clamp(34px,12dvh,48px);height:clamp(34px,12dvh,48px)}
 }
-#map.tokyoList .pin[data-status]::after {display:none}
 .task15 {display:grid;gap:12px;text-align:center;font:600 14px/1.3 system-ui;color:#244e49}
 .task15 svg {width:100%;height:34px;display:block}
 .order15 {padding:10px;background:#fff9eb;border:1px solid #bf9c65;border-radius:12px}
@@ -37,11 +36,8 @@
 #modal:has(.task15) #choices button {min-height:44px;text-align:center;touch-action:manipulation}
 #modal:has(.task15) button:disabled {opacity:.55}
 @media (max-width:540px) and (orientation:portrait) {
-  #map.tokyoList ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  #map.tokyoList ~ nav button {min-height:46px}
-  #map.tokyoList {grid-template-columns:1fr 1fr}
-  #map.tokyoList .pin[data-city=Tokyo] {gap:4px;padding:5px}
-  #map.tokyoList .pin span {overflow-wrap:anywhere;font-size:12px}
+  #map.tokyoMap ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #map.tokyoMap ~ nav button {min-height:46px}
 }
 @media (orientation:landscape) and (max-height:550px) {
   #modal:open:has(.task15) {width:min(850px,96vw);max-width:96vw;padding:6px}
@@ -55,7 +51,6 @@
   .task15 .note15 {padding:3px}
   .task15 .keys15,.task15 .bins15 {gap:4px}
 }
-#map.tokyoList .pin[data-city=Tokyo]:is(:focus,:hover,:active) {background:#ffe5af;color:#183934}
 #modal:has(.task15) #choices {display:flex;gap:8px;margin-top:8px}
 #modal:has(.task15) #choices:empty {display:none}
 #modal:has(.task15) #choices button {flex:1}
@@ -67,4 +62,9 @@
   .task15 svg {height:24px}
   .task15 .tray15 span {min-height:40px}
   .task15 .keys15 button {padding:3px}
+}
+/* Keep the dark seaweed sheet visible against the green ingredient button. */
+.keys15 [data-food="Nori"] svg {filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #ffe2aa)}
+@media (max-width:360px) {
+  .recipe15 span {display:flex;flex-direction:column;align-items:center}
 }

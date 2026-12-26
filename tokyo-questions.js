@@ -40,12 +40,12 @@ Vad krävde systemet sankin-kōtai av många länsherrar?|Växelvis vistelse i E
 Vilken bro var utgångspunkt för Edos fem huvudvägar?|Nihonbashi|Rainbow Bridge|Azumabashi
 Vilken historisk väg förband Edo med Kyoto längs Stillahavskusten?|Tōkaidō|Nakasendō|Nikkō Kaidō
 Vilken katastrof drabbade Tokyo den 1 september 1923?|Stora Kantōjordbävningen|Fujis senaste utbrott|En lavin
-Vilket år skadades stora delar av Tokyo vid brandbombningarna i mars?|1945|1918|1964
+Vilket år inträffade den stora brandbombningen av Tokyo natten till den 10 mars?|1945|1918|1964
 Vilket år höll Tokyo sommar-OS för första gången?|1964|1972|1988
 Vilket kalenderår genomfördes Tokyo 2020?|2021|2020|2022
 Vilken tåglinje invigdes inför OS 1964?|Tōkaidō Shinkansen|Hokkaidō Shinkansen|Kyūshū Shinkansen
 Mellan vilka stationer öppnade Tokyos första tunnelbanesträcka 1927?|Asakusa och Ueno|Tokyo och Shinagawa|Shibuya och Shinjuku
-Vilken tunnelbanelinje omfattar den ursprungliga sträckan från 1927?|Ginzasen|Hanzōmonsen|Fukutoshinsen
+Vilken tunnelbanelinje omfattar den ursprungliga sträckan från 1927?|Ginza-linjen|Hanzōmon-linjen|Fukutoshin-linjen
 Vilken färg har Ginza-linjen på tunnelbanekartan?|Orange|Lila|Silver
 Vilken JR-linje går i en ring genom centrala Tokyo?|Yamanote|Chūō|Keiyō
 Vilken färg förknippas med Yamanotelinjen?|Ljusgrön|Mörkröd|Brun
@@ -105,7 +105,7 @@ Vad betyder origami i praktiken?|Pappersvikning|Blomsterarrangemang|Bågskytte
 Vad kallas japansk konst att arrangera blommor?|Ikebana|Karaoke|Haiku
 Vad är en haiku?|En kort diktform|En trädgårdsbro|En sorts trumma
 Vad är ett sentō?|Ett offentligt badhus|Ett höghus|En begravningsplats
-Vad är en ryokan?|Ett traditionellt japanskt värdshus|En tågbiljett|En tempelgård
+Vad är ett ryokan?|Ett traditionellt japanskt värdshus|En tågbiljett|En tempelgård
 Vad kallas den stora fyrverkerifestivalen vid floden nära Asakusa?|Sumidagawa Hanabi Taikai|Gion Matsuri|Sapporos snöfestival
 `);
 
@@ -139,7 +139,7 @@ Vilken festival i Asakusa hör till helgedomen bredvid templet?|Sanja Matsuri|Ao
 `),
   skytree: tokyoRows(`
 I vilken specialstadsdel står Tokyo Skytree?|Sumida|Chūō|Shinjuku
-Vilket område förknippas med stationen under Skytree och dess östra entré?|Oshiage|Harajuku|Kanda
+I vilket område i Sumida ligger Tokyo Skytree?|Oshiage|Harajuku|Kanda
 Vilket år öppnade Tokyo Skytree för allmänheten?|2012|1958|1999
 Hur hög är Tokyo Skytree inklusive antennen?|634 meter|333 meter|828 meter
 Vilket historiskt provinsnamn anspelar talet 634 på i japansk ordlek?|Musashi|Yamato|Satsuma
@@ -180,10 +180,10 @@ Vilket år restes den första Hachikōstatyn medan hunden levde?|1934|1948|1989
 Vad hände med den första bronsstatyn under andra världskriget?|Den togs till vara för metallen|Den skickades till Paris|Den flyttades till Fuji
 Vilken station ligger direkt norr om Shibuya på Yamanotelinjen mot Shinjuku?|Harajuku|Ebisu|Meguro
 Vilken station kommer direkt efter Shibuya på Yamanotelinjen mot Shinagawa?|Ebisu|Shinjuku|Ueno
-Vilken ringlinje kan du ta från Shibuya till Akihabara utan byte?|Yamanote|Ginza|Tōzai
-Vilken tunnelbanelinje går direkt från Shibuya till Asakusa via Ginza?|Ginzasen|Marunouchisen|Hibiyasen
+Vilken byggnad vid Shibuya Crossing har en välkänd cylindrisk fasad med siffror på toppen?|Shibuya 109|Tokyo Dome|Tokyo station
+Vilken tunnelbanelinje går direkt från Shibuya till Asakusa via Ginza?|Ginza-linjen|Marunouchi-linjen|Hibiya-linjen
 Vad heter utsiktsplatsen på taket av Shibuya Scramble Square?|Shibuya Sky|Tembo Deck|Tokyo Dome
-Vad är Shibuya 109 nära korsningen?|Ett köpcentrum för mode|En tåglinje|En park
+Vad syftar det engelska ordet crossing på i platsens namn?|En korsning|En tågperrong|Ett köpcentrum
 Vilken livlig shoppinggata börjar nära korsningen och leder in bland butikerna?|Center-gai|Nakamise|Ameyoko
 Vad lyser upp husfasaderna runt korsningen på kvällen?|Stora videoskärmar och ljusskyltar|Enbart stearinljus|Ljus från fiskebåtar
 Var kan du se övergångsställenas mönster bäst?|Från en tillåten utsiktsplats ovanför gatan|I en tunnelbanevagn under marken|Från en källare utan fönster
@@ -255,7 +255,7 @@ Vilken sorts butik lockade datorbyggare till området under persondatorernas gen
 Vilket engelskt namn står på JR-utgången mot elektronikområdet?|Electric Town Gate|Marunouchi South Gate|Hachiko Gate
 Vad heter huvudgatan genom elektronikdistriktet?|Chūō-dōri|Nakamise-dōri|Omotesandō
 Vad innebär ett hokōsha tengoku på huvudgatan?|Gatan stängs tillfälligt för biltrafik|Alla tåg gör uppehåll|Alla köp blir skattefria
-Vilken JR-ringlinje går genom Akihabara?|Yamanote|Ginza|Keiō
+Vilken typ av vara förknippas med Akihabaras små butiker under järnvägsspåren?|Elektroniska komponenter|Färsk fisk från auktion|Handvävda kimonobälten
 Vilken JR-linje går västerut från Akihabara till Ochanomizu med lokaltåg?|Chūō–Sōbu|Yokosuka|Keiyō
 Vilken tunnelbanelinje har en station med namnet Akihabara?|Hibiya|Ginza|Marunouchi
 Vilken snabbjärnväg utgår från Akihabara mot en vetenskapsstad i Ibaraki?|Tsukuba Express|Narita Express|Tōkaidō Shinkansen

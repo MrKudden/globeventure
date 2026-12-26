@@ -30,6 +30,7 @@ function checkTokyo() {
     const dest=[...$('choices').children].find(x=>x.textContent.startsWith(city+' ·'));
     check(dest,'Route to '+city);
     dest.click();click(index);click(0);click(0);
+    if(city==='Tokyo') check($('body').querySelector('img[src$="arrivalTokyo.webp"]'),'Arrival');
     check(s.city===city && s.cash===fare-s.trips.at(-1).cost,'Journey');
     modal.close();
   }
@@ -37,12 +38,12 @@ function checkTokyo() {
   travel('Tokyo',1);
   for(const city of ['Stockholm','London','Paris','Rom','Kairo']){
     travel(city,0);
-    check($('city').getAttribute('src') && !$('map').classList.contains('tokyoList'),'City art');
+    check($('city').getAttribute('src') && !$('map').classList.contains('tokyoMap'),'City art');
     travel('Tokyo',1);
   }
   check(s.cities.length===6 && s.trips.length===11,'Travel history');
   passport('pass',2);
-  check($('body').innerHTML.includes('#bc2034'),'Red stamp');
+  check($('body').querySelector('img[src$="stampTokyo.webp"]'),'Red stamp');
   modal.close();
   s.energy=s.food=100;
   const icons=[0,0,0,0,0,0,1,1,2,2,3,3,4,6];

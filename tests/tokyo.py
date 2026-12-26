@@ -26,18 +26,31 @@ with sync_playwright() as pw:
     def old(route):
         path = route.request.url.split('?')[0].removeprefix(url) or 'index.html'
         if path.endswith(('.html','.js','.css')):
-            data = subprocess.check_output(['git','show','3168c0b:'+path])
+            data = subprocess.check_output(['git','show',revision+':'+path])
             mime={'html':'text/html','css':'text/css','js':'text/javascript'}[path.split('.')[-1]]
             route.fulfill(body=data,content_type=mime+'; charset=utf-8')
         else:
             route.continue_()
     p.route('**/*',old)
+    revision='90730cc'
     p.goto(url)
+    assert '0.15.0' in p.title()
+    ev("setup();$('startcity').value='Tokyo';start();s.aikoQuest=true;s.career.Restaurang=70;save()")
+    previous=ev('JSON.stringify(s)')
+    p.unroute('**/*',old)
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==previous
+    ev("localStorage.removeItem(key)")
+    revision='3168c0b'
+    p.route('**/*',old)
+    p.reload()
     assert '0.14.2' in p.title()
     ev("setup();$('startcity').value='Kairo';start();s.career.Handel=30;s.records.Fyndrestaurering=4;save()")
     saved=ev('JSON.stringify(s)')
-    ev("async()=>{const c=await caches.open('globeventure-0142');await c.add('./cairo-games.js?v=0142')}")
     p.unroute('**/*',old)
+    ev("async()=>{const c=await caches.open('globeventure-0150');await c.add('./tokyo-games.js?v=0150')}")
+    ev("async()=>{const c=await caches.open('globeventure-0142');await c.add('./cairo-games.js?v=0142')}")
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==saved
@@ -59,7 +72,55 @@ with sync_playwright() as pw:
             tap(f'[data-food="{x}"]')
         choose(1)
 
-    p.screenshot(path='/tmp/tokyo-list.png')
+    def inspect_tokyo(w,h):
+        p.set_viewport_size(dict(width=w,height=h))
+        ev("modal.close(); $('log').textContent='';document.activeElement.blur()")
+        ev("async()=>await $('city').decode()")
+        assert ev("""() => {
+          const map=$('city').getBoundingClientRect();
+          const buttons=[...document.querySelectorAll('.tokyoMap .pin[data-city=Tokyo]')];
+          const points=buttons.map(b=>b.getBoundingClientRect());
+          return $('city').src.endsWith('/tokyo.webp') && points.length===14 &&
+            points.every((a,i)=>a.left>=map.left && a.right<=map.right && a.top>=map.top && a.bottom<=map.bottom &&
+            a.width>=34 && points.slice(i+1).every(b=>Math.hypot(a.x-b.x,a.y-b.y)>=a.width));
+        }"""), (w,h)
+        p.screenshot(path=f'/tmp/map-{w}.png')
+        pins=p.locator('.pin[data-city=Tokyo]:visible')
+        titles=['Sensō-ji','Tokyo Skytree','Shibuya Crossing','Meiji Jingū','Kejserliga palatset',
+                'Akihabara','Kenji Tanaka','Yuki Nakamura','Haruto Sato','Aiko Mori',
+                'Tsukijis matstånd','Harajukus tehus','Vandrarhem','Världsatlas']
+        for i,title in enumerate(titles):
+            b=pins.nth(i)
+            if w<=844:
+                b.tap()
+            else:
+                b.click()
+            assert ev("$('title').textContent")==title,(w,h,title)
+            if 6<=i<=9:
+                art=['kenji','yuki','haruto','aiko'][i-6]
+                assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/'+art+'.webp')
+                p.screenshot(path=f'/tmp/{art}-{w}.png')
+            ev('modal.close()')
+        ev("passport('pass',2)")
+        ev("""async()=>await document.querySelector('img[src$="stampTokyo.webp"]').decode()""")
+        p.screenshot(path=f'/tmp/stampTokyo-{w}.png')
+        ev("""() => {
+          const saveState=JSON.stringify(s);
+          s.cash+=6000;
+          for(const city of ['Kairo','Tokyo']){
+            modal.close();routes(city);
+            for(let step=0;step<3;step++) $('choices').firstChild.click();
+          }
+          s=JSON.parse(saveState);render();
+        }""")
+        assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/arrivalTokyo.webp')
+        p.screenshot(path=f'/tmp/arrivalTokyo-{w}.png')
+        ev("modal.close()")
+
+    for dims in [(320,568),(568,320),(844,390),(1440,900),(390,844)]:
+        inspect_tokyo(*dims)
+    print('v0.15.0 save, 14 markers and seven images OK')
+    p.screenshot(path='/tmp/tokyo-map.png')
     earned=ev('s.earned')
     shift('Kenjis sushikök')
     tap('[data-food="Gurka"]')
@@ -105,7 +166,7 @@ with sync_playwright() as pw:
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0151') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
@@ -114,11 +175,26 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Tokyo' && s.aikoQuest && s.harutoQuest && s.records.Sushiservice===5")
+    assert ev("async()=> (await Promise.all(tokyoAssets.map(id=>caches.match('./'+A[id])))).every(r=>r?.ok)")
+    inspect_tokyo(375,812)
+    inspect_tokyo(1280,800)
+    for w,h in [(320,568),(568,320)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        for game,index in [('tokyoSushi',4),('tokyoBags',5)]:
+            ev(f'{game}({index},()=>true)')
+            assert ev('''() => [...document.querySelectorAll('.task15 button,#choices button')].every(b=>{
+                const r=b.getBoundingClientRect();
+                return r.height>=44 && r.width>=44 && r.top>=0 && r.bottom<=innerHeight &&
+                  b.scrollWidth<=b.clientWidth && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+            })'''), (w,game)
+            p.screenshot(path=f'/tmp/{game}-final-{w}.png')
+            ev('modal.close()')
     for w,h in [(320,568),(390,844),(568,320),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.tokyoList .pin[data-city=Tokyo]').length===14")
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.tokyoMap .pin[data-city=Tokyo]').length===14")
         shift('Kenjis sushikök')
         assert ev("$('body').scrollWidth<=$('body').clientWidth")
+        p.screenshot(path=f'/tmp/sushi-{w}.png')
         fill_sushi()
         ev('modal.close()')
     ev("s.city='Kairo';render();restoreCairo(0,()=>{})")

@@ -11,7 +11,7 @@ Vad gör du om tonfisken tar slut mitt under lunchrusningen?|Meddelar serveringe
 Hur förbereder du en arbetsstation för rå fisk och grönsaker?|Planerar separata rena ytor och redskap|Använder samma otvättade bräda|Lägger allt i en skål
 Varför vill Kenji att alla upprepar specialbeställningar?|För att fånga missförstånd före tillagning|För att förlänga kön|För att undvika skriftliga order
 Vad är viktigt vid mottagning av fisk för rå servering?|Godkänd leverantör och dokumenterade säkerhetskrav|Enbart blankt skinn|Lägsta pris oavsett hantering
-Du upptäcker att du glömt tiden på en riskärlsetikett. Vad gör du?|Kontrollerar dokumenterad tid och frågar ansvarig om den saknas|Skriver nuvarande tid som starttid|Gissar för att spara riset
+Du upptäcker att du glömt tiden på etiketten för en sats ris. Vad gör du?|Kontrollerar dokumenterad tid och frågar ansvarig om den saknas|Skriver nuvarande tid som starttid|Gissar för att spara riset
 Vad gör du när ett glas går sönder vid uppläggningen?|Stoppar arbetet och säkrar området och utsatt mat|Tar bort de största bitarna och fortsätter|Täcker maten med en duk
 Hur hanterar du ett sår på handen innan köksarbete?|Meddelar ansvarig och följer hygienrutinen för sårskydd|Döljer det under ett armband|Sköljer enbart med risvatten
 Vilken inställning passar vid kritik av en rulle du gjort?|Ber om konkret återkoppling och övar|Döljer alla fel med sås|Ignorerar handledaren
@@ -182,7 +182,7 @@ En gäst vill ha en rulle med nori på insidan. Vilket utförande väljer du?|Ur
 Beställningen anger endast tillagade pålägg. Vilket alternativ uppfyller kravet?|Genomlagad omelett|Rå tonfisk|Rå lax
 Vilken är rätt grundordning för att göra en enkel maki?|Nori på mattan, ris, fyllning och rullning|Rulla torrt ris och koka hela rullen|Skär nori i bitar innan du lagt på ris
 Hur många bitar får du om tre rullar delas i sex lika delar var?|18|16|24
-En låda ska rymma tio bitar. Fyra lax och tre gurka ligger i den. Hur många saknas?|3|2|4
+En låda ska rymma tio bitar. Den innehåller fyra laxnigiri och tre gurkbitar. Hur många saknas?|3|2|4
 Hur mycket ris behövs till åtta bitar om varje bit använder 20 gram?|160 gram|120 gram|180 gram
 Fyra gäster delar lika på 24 nigiri. Hur många får var och en?|6|4|8
 `);
@@ -206,26 +206,26 @@ Vad är en prioriterad sittplats avsedd för?|Resenärer med särskilt behov av 
 Hur hjälper en teleslinga vid en informationsdisk?|Förmedlar ljud till kompatibla hörhjälpmedel|Förstorar tryckta biljetter|Översätter alltid alla språk
 Vad är viktigt på en tillgänglig linjekarta utöver färg?|Läsbara namn och linjekoder|Enbart fler färgnyanser|Text i samma färg som bakgrunden
 Varför anges ibland utgångsnummer i vägbeskrivningar i Tokyo?|Stora stationer har utgångar långt från varandra|Varje utgång är ett eget tåg|Numret anger entréavgiften
-En gäst ska till Tokyo stations röda tegelfasad. Vilken sida visar du?|Marunouchi|Yaesu|Oshiage
-Vilken sida av Tokyo station vetter österut mot Yaesu-distriktet?|Yaesusidan|Marunouchisidan|Hachikōsidan
+En gäst har tågbiljett till Tokyo men hotell vid Shinjuku. Vad bör du förklara?|Tokyo och Shinjuku är olika stationer|Båda namnen avser samma perrong|Shinjuku är en utgång på Tokyo station
+En gäst går från Marunouchisidan till motsatt sida av Tokyo station. Vilket namn ska gästen följa?|Yaesu|Oshiage|Harajuku
 Vilken JR-utgång passar den som ska möta vänner vid hundstatyn i Shibuya?|Hachikō|Electric Town|Marunouchi North
-Vilken JR-station ligger närmast Meiji Jingūs södra entré?|Harajuku|Kanda|Tōkyō
-Vilken tunnelbanestation ligger nära Kaminarimon och Sensō-ji?|Asakusa|Shinagawa|Ebisu
-Vilken station under Tokyo Skytree nås med Hanzōmonlinjen?|Oshiage|Ueno|Ginza
-Vilken tunnelbanelinje går till Akihabara station från Ueno utan byte?|Hibiya|Ginza|Fukutoshin
-Vilken JR-linje tar resenärer i en slinga via Ueno, Tokyo och Shibuya?|Yamanote|Chūō Rapid|Narita Express
+Två tåg avgår från samma spår med fyra minuters mellanrum. Hur skiljer du dem åt?|Jämför avgångstid, tågnummer och destination|Välj tåget med flest lediga platser|Gå enbart efter spårnumret
+En resenär vill nå Skytree med barnvagn. Vilken väg bör du prioritera vid Oshiage?|Skyltad hissväg till rätt utgång|Kortaste vägen oavsett trappor|En stängd personalpassage
+På Hibiya-linjen börjar stationskoderna med H. Vad identifierar siffrorna efter H?|Stationen på linjen|Tiden för sista tåget|Antalet lediga platser
+En gäst vid Tokyo station ska till Ueno via Kanda. Vilken riktning på Yamanotelinjen väljer du?|Mot Ueno och Ikebukuro|Mot Shinagawa och Shibuya|Mot Yokohama via Kawasaki
+En resenär åker åt fel håll på ringlinjen. Var är det säkert att byta riktning?|Vid en station via skyltad gångväg|Över spåren vid första stoppet|Mellan vagnar under färd
 Vilken station följer direkt efter Tokyo på Yamanotelinjen mot Ueno?|Kanda|Yūrakuchō|Shinbashi
 Vilken station ligger mellan Kanda och Okachimachi på Yamanotelinjen?|Akihabara|Ueno|Harajuku
-Vilken JR-station ligger mellan Shibuya och Yoyogi på Yamanotelinjen?|Harajuku|Takadanobaba|Meguro
+Vilken av dessa hållplatser ligger på Yamanotelinjen mellan Shinjuku och Ikebukuro?|Takadanobaba|Akihabara|Shinagawa
 Vilken station följer direkt efter Yoyogi på väg med Yamanotelinjen mot Ikebukuro via Shinjuku?|Shinjuku|Ueno|Tamachi
 Vilken JR-linje erbjuder snabbtåg mellan Tokyo station och Shinjuku via Ochanomizu?|Chūō Rapid|Keiyō|Tsurumi
-Vilken järnväg går från Akihabara till Tsukuba?|Tsukuba Express|Hokuriku Shinkansen|Rinkai
+En kund åker med Tsukuba Express hela vägen från Tsukuba till Tokyo. Var slutar linjen?|Akihabara|Ueno|Tokyo station
 Vilket tåg går direkt från Tokyo station till Narita flygplats via JR-nätet?|Narita Express|Tokyo Monorail|Yurikamome
 Vid vilken station byter många från JR till Tokyo Monorail mot Haneda?|Hamamatsuchō|Ikebukuro|Asakusa
 Vilken privat järnväg går från Shinagawa till Haneda flygplats?|Keikyū|Hankyū|Hanshin
 Vilket flygplatsnamn motsvarar NRT på kundens resplan?|Narita|Haneda|Kansai
 Varför måste du kontrollera terminal före avresa till flyget?|Terminalerna kan ha olika hållplatser|Alla flyg går alltid från samma byggnad|Tågbiljetten anger aldrig flygplatsen
-Vilken linje tar gästen från Shimbashi över Rainbow Bridge till Odaiba?|Yurikamome|Yamanote|Chūō
+En gäst ska vidare från Odaiba till flyget. Vilken uppgift behöver du innan du väljer resväg?|Flygplats och terminal|Biljettens inköpsdatum|Resväskans tillverkare
 Till vilken station i Osaka går Tōkaidō Shinkansen från Tokyo?|Shin-Osaka|Osaka-Umeda|Namba
 Vilken station ligger först efter Tokyo på Tōkaidō Shinkansen mot Kyoto?|Shinagawa|Sendai|Ōmiya
 Vilket av dessa tåg stannar vid alla stationer på sin sträcka på Tōkaidō Shinkansen?|Kodama|Nozomi|Hikari
