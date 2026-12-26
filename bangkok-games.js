@@ -47,7 +47,7 @@ function garlandRound(round,submit) {
     show('Blomsterkrans · '+(round+1)+'/5',`<section class="task16 garland16">
       <div class="rings16">${wreath(pattern,pattern,'Kund')}${wreath(pattern,made,'Din')}</div>
       <div class="tools16"><p role="status">${hint||(made.length===pattern.length?'Kontrollera kransen och lämna över.':
-        'Medurs från 1 ↻ · Nästa plats '+(made.length+1)+' av '+pattern.length)}</p>
+        'Plats '+(made.length+1)+' av '+pattern.length+' ↻ · Välj '+blooms[pattern[made.length]][0])}</p>
       <div class="flowers16">${palette.map(i=>`<button data-flower="${i}" aria-label="${blooms[i][0]}">${flowerIcon(i)}${blooms[i][0]}</button>`).join('')}</div></div></section>`,
       [['Ångra',()=>{made.pop();hint='';draw()}],['Lämna över',()=>{
         const wrong=pattern.findIndex((v,i)=>made[i]!==v);
@@ -82,18 +82,25 @@ function canalMap(round,reverse) {
   const [start,goal]=reverse?[...level.ends].reverse():level.ends;
   const links=level.links.map(code=>({a:parseInt(code[0],16),b:parseInt(code[1],16),closed:level.closed.includes(code)}));
   const neighbors=id=>links.filter(e=>!e.closed&&(e.a===id||e.b===id)).map(e=>e.a===id?e.b:e.a);
-  // Breadth-first search accepts every equally short solution.
-  const queue=[[start]],seen=new Set([start]);
-  for(const path of queue) {
-    const last=path.at(-1);
-    if(last===goal) return {start,goal,links,neighbors,solution:path};
-    for(const n of neighbors(last)) if(!seen.has(n)) {seen.add(n);queue.push([...path,n])}
+  // Distances from the goal let the guide handle any equally short route.
+  const queue=[goal],distance=new Map([[goal,0]]);
+  for(const id of queue) {
+    for(const n of neighbors(id)) if(!distance.has(n)) {
+      distance.set(n,distance.get(id)+1);
+      queue.push(n);
+    }
+  }
+  const next=id=>neighbors(id).find(n=>distance.get(n)===distance.get(id)-1);
+  if(distance.has(start)) {
+    const solution=[start];
+    while(solution.at(-1)!==goal) solution.push(next(solution.at(-1)));
+    return {start,goal,links,neighbors,solution,distance,next};
   }
   throw Error('Kanalkartan saknar farbar väg');
 }
 
 function canalRound(round,submit) {
-  const {start,goal,links,neighbors,solution}=canalMap(round,Math.random()<.5);
+  const {start,goal,links,neighbors,solution,distance,next}=canalMap(round,Math.random()<.5);
   const nodes=[...new Set(links.flatMap(e=>[e.a,e.b]))].sort((a,b)=>a-b);
   const rows=round<3?2:3;
   const x=id=>id%4*100+50,y=id=>Math.floor(id/4)*100+50;
@@ -101,7 +108,8 @@ function canalRound(round,submit) {
   function draw() {
     const current=path.at(-1),moves=solution.length-path.length;
     const near=neighbors(current);
-    const instruction=near.includes(goal)
+    const offRoute=distance.get(current)>moves;
+    const instruction=offRoute ? 'Vägen är för lång. Tryck på Ångra steg.' : near.includes(goal)
       ? 'Tryck på lila '+docks16[goal]+' för att släppa av passagerarna.'
       : 'Tryck på en turkos brygga. Följ kanalerna till lila mål.';
     const line=({a,b,closed})=>{
@@ -120,7 +128,8 @@ function canalRound(round,submit) {
       <div class="guide16" aria-live="polite"><strong>Till ${docks16[goal]} · ${moves} steg kvar</strong>
       <p>${hint||instruction}</p>
       ${round>=2?'<small>Rött kryss = stängd kanal</small>':''}</div></section>`,
-      [['Ångra steg',()=>{path.pop();hint='';draw()}]]);
+      [['Ångra steg',()=>{path.pop();hint='';draw()}],
+       ['Visa nästa',()=>{hint=offRoute?instruction:'Tryck på '+docks16[next(current)]+'.';draw()}]]);
     $('choices').firstChild.disabled=path.length===1;
     for(const b of document.querySelectorAll('[data-dock]:enabled')) b.onclick=()=>{
       path.push(+b.dataset.dock);

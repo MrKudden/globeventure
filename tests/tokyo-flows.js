@@ -30,7 +30,7 @@ function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,w
     const dest=[...$('choices').children].find(x=>x.textContent.startsWith(city+' ·'));
     check(dest,'Route to '+city);
     dest.click();click(index);click(0);click(0);
-    if(city==='Tokyo') check($('body').querySelector('img[src$="arrivalTokyo.webp"]'),'Arrival');
+    if(['Tokyo','Bangkok'].includes(city)) check($('body').querySelector(`img[src$="arrival${city}.webp"]`),'Arrival');
     check(s.city===city && s.cash===fare-s.trips.at(-1).cost,'Journey');
     modal.close();
   }
@@ -38,7 +38,7 @@ function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,w
   travel(city,1);
   for(const other of oldCities){
     travel(other,0);
-    check($('city').getAttribute('src') && !$('map').classList.contains('bangkokList'),'City art');
+    check($('city').getAttribute('src'),'City art');
     travel(city,1);
   }
   check(s.cities.length===oldCities.length+1 && s.trips.length===2*oldCities.length+1,'Travel history');
@@ -101,5 +101,5 @@ function checkBangkok() {
   checkCity('Bangkok',{sights:bangkokSights,places:bangkokPlaces,jobs:bangkokJobs,startShift:bangkokShift,
     mission1:'niranQuest',mission2:'pimQuest',work1:'florist',work2:'boat',guide:'Pims kulturvandring',
     shops:['Nirans gatukök','Kafé vid kanalen','Bangkok vandrarhem'],cost:310,
-    oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo'],page:3,seal:'svg[aria-label="Bangkok, Thailand"]'});
+    oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo'],page:3,seal:'img[src$="stampBangkok.webp"]'});
 }

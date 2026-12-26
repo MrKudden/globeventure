@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     assert '0.15.2' in p.title()
     ev("setup();$('startcity').value='Tokyo';start();s.records.Bagagesortering=6;s.career.Restaurang=70;save()")
     previous=ev('JSON.stringify(s)')
-    ev("async()=>{const c=await caches.open('globeventure-0152');await c.add('./tokyo-games.js?v=0152')}")
+    ev("async()=>{await caches.open('globeventure-0160');const c=await caches.open('globeventure-0152');await c.add('./tokyo-games.js?v=0152')}")
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
@@ -46,6 +46,52 @@ with sync_playwright() as pw:
     ev('checkBangkok()')
     print('v0.15.2 save, 570 questions, 7 cities, 12 routes, icons, quests, jobs, purchases OK')
 
+    def inspect_bangkok(w,h):
+        p.set_viewport_size(dict(width=w,height=h))
+        ev("modal.close(); $('log').textContent='';document.activeElement.blur()")
+        ev("async()=>await $('city').decode()")
+        assert ev("""() => {
+          const map=$('city').getBoundingClientRect();
+          const buttons=[...document.querySelectorAll('.bangkokMap .pin[data-city=Bangkok]')];
+          const points=buttons.map(b=>b.getBoundingClientRect());
+          return $('city').src.endsWith('/bangkok.webp') && points.length===14 &&
+            points.every((a,i)=>a.left>=map.left && a.right<=map.right && a.top>=map.top && a.bottom<=map.bottom &&
+            a.width>=34 && points.slice(i+1).every(b=>Math.hypot(a.x-b.x,a.y-b.y)>=a.width));
+        }"""), (w,h)
+        p.screenshot(path=f'/tmp/bangkok-map-{w}.png')
+        pins=p.locator('.pin[data-city=Bangkok]:visible')
+        titles=['Grand Palace','Wat Arun','Wat Pho','Chatuchakmarknaden','Jim Thompson House',
+                'Lumphiniparken','Mali','Somchai','Niran','Pim',
+                'Nirans gatukök','Kafé vid kanalen','Vandrarhem','Världsatlas']
+        for i,title in enumerate(titles):
+            b=pins.nth(i)
+            if w<=844:
+                b.tap()
+            else:
+                b.click()
+            assert ev("$('title').textContent")==title,(w,h,title)
+            if 6<=i<=9:
+                art=['mali','somchai','niran','pim'][i-6]
+                assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/'+art+'.webp')
+                p.screenshot(path=f'/tmp/{art}-{w}.png')
+            ev('modal.close()')
+        ev("passport('pass',3)")
+        ev("""async()=>await document.querySelector('img[src$="stampBangkok.webp"]').decode()""")
+        p.screenshot(path=f'/tmp/stampBangkok-{w}.png')
+        ev("""() => {
+          const saveState=JSON.stringify(s);
+          s.cash+=6000;
+          for(const city of ['Kairo','Bangkok']){
+            modal.close();routes(city);
+            for(let step=0;step<3;step++) $('choices').firstChild.click();
+          }
+          s=JSON.parse(saveState);render();
+        }""")
+        assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/arrivalBangkok.webp')
+        p.screenshot(path=f'/tmp/arrivalBangkok-{w}.png')
+        ev("modal.close()")
+
+    inspect_bangkok(390,844)
     def tap(selector):
         p.locator(selector).first.tap()
     def choose(i):
@@ -85,6 +131,7 @@ with sync_playwright() as pw:
         if i==4:
             p.screenshot(path='/tmp/bangkok-flowers.png')
         for n in seq:
+            assert ev("blooms["+n+"][0]") in p.locator('.tools16 p').inner_text()
             flower(n)
         choose(1)
         assert ev("$('title').textContent==='Rätt!'")
@@ -124,6 +171,12 @@ with sync_playwright() as pw:
         for n in steps:
             if n==steps[-1]:
                 assert 'släppa av' in p.locator('.guide16').inner_text()
+            choose(1)
+            assert ev('''() => {
+                const id=+document.querySelector('.here16').dataset.dock;
+                const m=canalMap(+$('title').textContent.split(' · ')[1][0]-1,false);
+                return m.neighbors(id).some(n=>document.querySelector('.guide16 p').textContent==='Tryck på '+docks16[n]+'.');
+            }''')
             sail(n)
         assert ev("$('title').textContent==='Rätt!'")
         choose(0)
@@ -149,7 +202,7 @@ with sync_playwright() as pw:
     print('Both shifts, wages, careers, records, daily limit, undo, retries and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0160') && !keys.includes('globeventure-0152')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0161') && !keys.includes('globeventure-0160') && !keys.includes('globeventure-0152')}")
     assert ev('''async()=>{
         const files=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
         return (await Promise.all(files.map(url=>caches.match(url)))).every(r=>r?.ok);
@@ -160,7 +213,8 @@ with sync_playwright() as pw:
     assert ev("s.city==='Bangkok' && s.pimQuest && s.niranQuest && s.records.Kransverkstad===5")
     for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.bangkokList .pin[data-city=Bangkok]').length===14")
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.bangkokMap .pin[data-city=Bangkok]').length===14")
+        inspect_bangkok(w,h)
         for game in ['garlandRound','canalRound']:
             ev(f'{game}(4,()=>true)')
             p.screenshot(path=f'/tmp/{game}-{w}.png')

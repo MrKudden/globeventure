@@ -112,7 +112,7 @@ Vilket slags anläggning är Grand Palace?|Ett komplex av salar, gårdar och hel
 Vad användes Grand Palace ursprungligen till?|Kungligt residens och förvaltning|Järnvägsdepå|Marknad för silke
 Vad används palatset fortfarande bland annat till?|Kungliga ceremonier|Daglig grossisthandel|Flygutbildning
 Vilket berömt tempel ligger innanför palatsmurarna?|Wat Phra Kaew|Wat Arun|Wat Saket
-Vilken bild är central i Wat Phra Kaew?|Smaragdbuddhan|Den liggande Buddhan i Wat Pho|Guldbuddhan i Wat Traimit
+Vilken staty står i huvudhelgedomen i Wat Phra Kaew?|Smaragdbuddhan|Den liggande Buddhan i Wat Pho|Guldbuddhan i Wat Traimit
 Vad syftar ordet smaragd i statyns namn främst på?|Figurens gröna färg|Vikten i karat|Staden där den höggs
 I vilken ställning avbildas Smaragdbuddhan?|Sittande i meditation|Liggande på höger sida|Gående med stav
 Hur många uppsättningar årstidsdräkter har Smaragdbuddhan?|Tre|Två|Tolv
@@ -133,7 +133,7 @@ watArun:quizRows(`
 Vilket svenskt namn används ofta för Wat Arun?|Gryningstemplet|Marmortemplet|Smaragdtemplet
 Vilken hinduisk gestalt förknippad med gryningen har gett Wat Arun dess namn?|Aruna|Ganesha|Kubera
 På vilken strand av Chao Phraya står Wat Arun?|Västra|Östra|Norra sidan av en sjö
-I vilken äldre stadsdel ligger Wat Arun?|Thonburi|Yaowarat|Chatuchak
+Vad kallas den historiska delen av Bangkok väster om floden där Wat Arun ligger?|Thonburi|Yaowarat|Chatuchak
 Vilket tempel på motsatta stranden har en berömd liggande Buddha?|Wat Pho|Wat Saket|Wat Traimit
 Vilken brygga på den östra stranden är traditionellt förknippad med färjan till Wat Arun?|Tha Tien|Sathorn|Nonthaburi
 Vad kallas det höga centrala tornet i Wat Arun?|Prang|Torii|Minaret
@@ -186,13 +186,13 @@ Vad bör du tänka på när du sitter framför en Buddhafigur i Wat Pho?|Rikta i
 chatuchak:quizRows(`
 Vilken sorts marknad är Chatuchak mest känd som?|Helgmarknad|Flytande marknad|Nattlig fiskauktion
 Vilka dagar är huvudutbudet på Chatuchak normalt som störst?|Lördag och söndag|Måndag och tisdag|Bara onsdag
-Vilken förkortning används ofta om Chatuchakmarknaden?|JJ Market|BKK Airport|MRT Blue
+Vilket kortnamn används ofta om Chatuchakmarknaden?|JJ Market|BKK Airport|MRT Blue
 I vilken del av Bangkok ligger Chatuchak jämfört med gamla stan?|Norrut|Långt söderut vid havet|På västra sidan av floden
-Vilket distrikt har gett marknaden dess namn?|Chatuchak|Bang Rak|Pathum Wan
+I vilket distrikt ligger helgmarknaden?|Chatuchak|Bang Rak|Pathum Wan
 Vilken BTS-station ligger på gångavstånd från marknaden vid Chatuchakparken?|Mo Chit|Siam|Saphan Taksin
 Vilken MRT-station har en utgång direkt vid marknadsområdet?|Kamphaeng Phet|Wat Mangkon|Sanam Chai
 Vilken MRT-linje tar dig till Kamphaeng Phet?|Blå linjen|Lila linjen|Gula linjen
-Vilken annan MRT-station ligger vid parken nära Mo Chit?|Chatuchak Park|Hua Lamphong|Silom
+Vilken MRT-station ligger vid Chatuchakparken nära BTS-stationen Mo Chit?|Chatuchak Park|Hua Lamphong|Silom
 Vilken park delar namn med helgmarknaden?|Chatuchakparken|Lumphiniparken|Benjakittiparken
 Vilken grannmarknad erbjuder bland annat noga utvald frukt och färdig mat?|Or Tor Kor|Damnoen Saduak|Wang Lang
 Vilken vara förknippas med Chatuchaks särskilda marknad mitt i veckan?|Växter|Begagnade båtmotorer enbart|Fjärrtågsbiljetter
