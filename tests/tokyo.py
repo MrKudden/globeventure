@@ -1,0 +1,131 @@
+"""From repo root, run python tests/tokyo.py with Playwright and Chromium."""
+import functools
+import shutil
+import subprocess
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
+    p.set_default_timeout(4000)
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
+    ev = p.evaluate
+
+    def old(route):
+        path = route.request.url.split('?')[0].removeprefix(url) or 'index.html'
+        if path.endswith(('.html','.js','.css')):
+            data = subprocess.check_output(['git','show','3168c0b:'+path])
+            mime={'html':'text/html','css':'text/css','js':'text/javascript'}[path.split('.')[-1]]
+            route.fulfill(body=data,content_type=mime+'; charset=utf-8')
+        else:
+            route.continue_()
+    p.route('**/*',old)
+    p.goto(url)
+    assert '0.14.2' in p.title()
+    ev("setup();$('startcity').value='Kairo';start();s.career.Handel=30;s.records.Fyndrestaurering=4;save()")
+    saved=ev('JSON.stringify(s)')
+    ev("async()=>{const c=await caches.open('globeventure-0142');await c.add('./cairo-games.js?v=0142')}")
+    p.unroute('**/*',old)
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==saved
+    p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
+    ev('checkTokyo()')
+    print('v0.14.2 save, 570 questions, 6 cities, routes, icons, quests, jobs, purchases OK')
+
+    def tap(selector):
+        p.locator(selector).first.tap()
+    def choose(i):
+        tap(f'#choices button:nth-child({i+1})')
+    def shift(name):
+        tap(f'[data-place="{name}"]')
+        choose(1)
+        choose(0)
+    def fill_sushi():
+        parts=p.locator('[data-ingredient]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.ingredient)')
+        for x in parts:
+            tap(f'[data-food="{x}"]')
+        choose(1)
+
+    p.screenshot(path='/tmp/tokyo-list.png')
+    earned=ev('s.earned')
+    shift('Kenjis sushikök')
+    tap('[data-food="Gurka"]')
+    choose(0)
+    assert p.locator('#choices button').first.is_disabled()
+    for i in range(5):
+        if i==3:
+            p.screenshot(path='/tmp/tokyo-sushi.png')
+        fill_sushi()
+        assert ev("$('title').textContent==='Rätt!' && !!document.querySelector('.plate15')")
+        if i==4:
+            p.screenshot(path='/tmp/tokyo-plate.png')
+        choose(0)
+    assert ev('s.earned')==earned+600
+    assert ev('s.career.Restaurang===100 && s.records.Sushiservice===5')
+    ev("modal.close();tokyoShift('sushi')")
+    assert 'Dagens pass' in p.locator('#body').inner_text()
+    ev('modal.close()')
+    p.set_viewport_size(dict(width=844,height=390))
+    shift('Yukis bagageservice')
+    for i in range(6):
+        label=p.locator('#tag15').inner_text()
+        target='Kontroll' if '?' in label else label
+        if i==0:
+            tap(f'[data-bin]:not([data-bin="{target}"])')
+            assert 'Försök igen' in p.locator('.note15').inner_text()
+        if i==3:
+            p.screenshot(path='/tmp/tokyo-bag.png')
+        tap(f'[data-bin="{target}"]')
+        choose(0)
+    assert ev('s.earned')==earned+1200
+    assert ev('s.career.Industri===110 && s.records.Bagagesortering===6')
+    ev('modal.close();s.time+=24;s.food=s.energy=100;render()')
+    p.set_viewport_size(dict(width=320,height=568))
+    shift('Kenjis sushikök')
+    for _ in range(2):
+        tap('[data-food="Gurka"]')
+        tap('[data-food="Ris"]')
+        choose(1)
+    assert 'Nästa gång' in p.locator('#title').inner_text()
+    ev('modal.close()')
+    assert ev('s.earned')==earned+1200
+    print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
+    ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+    p.wait_for_function('navigator.serviceWorker.controller!==null')
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
+    assert ev("""async()=>{
+      const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
+      return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
+    }""")
+    p.context.set_offline(True)
+    p.reload()
+    p.click('#resume')
+    assert ev("s.city==='Tokyo' && s.aikoQuest && s.harutoQuest && s.records.Sushiservice===5")
+    for w,h in [(320,568),(390,844),(568,320),(1440,900)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.tokyoList .pin[data-city=Tokyo]').length===14")
+        shift('Kenjis sushikök')
+        assert ev("$('body').scrollWidth<=$('body').clientWidth")
+        fill_sushi()
+        ev('modal.close()')
+    ev("s.city='Kairo';render();restoreCairo(0,()=>{})")
+    assert p.locator('#fragments button div').count()==4
+    ev("modal.close();localStorage.removeItem(key);home();setup();$('startcity').value='Tokyo';start()")
+    assert ev("s.city==='Tokyo' && s.cities.length===1")
+    assert not errors,errors
+    print('Offline upgrade, Tokyo and visual Cairo puzzle, resume and new game OK')
+    browser.close()
+server.shutdown()
