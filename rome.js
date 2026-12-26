@@ -207,3 +207,186 @@ const romeLocations13=[
     "bank": "romeQuest"
   }
 ];
+
+const romeCityKnowledge13=[
+  [
+    "Vilket italienskt namn har Rom?",
+    "Roma",
+    "Rimini",
+    "Ravenna"
+  ],
+  [
+    "Vilken region ligger Rom i?",
+    "Lazio",
+    "Toscana",
+    "Lombardiet"
+  ],
+  [
+    "Vilket hav ligger närmast Rom?",
+    "Tyrrenska havet",
+    "Adriatiska havet",
+    "Joniska havet"
+  ],
+  [
+    "Vad betyder SPQR?",
+    "Senaten och det romerska folket",
+    "Roms heliga palats",
+    "Kejsarens romerska armé"
+  ],
+  [
+    "Vilka tvillingar förknippas med Roms grundande?",
+    "Romulus och Remus",
+    "Castor och Pollux",
+    "Apollo och Artemis"
+  ],
+  [
+    "Vilket djur sägs ha diat grundartvillingarna?",
+    "Varginna",
+    "Lejoninna",
+    "Get"
+  ],
+  [
+    "Vilket år grundades Rom enligt traditionen?",
+    "753 f.Kr.",
+    "509 f.Kr.",
+    "44 f.Kr."
+  ],
+  [
+    "Vilken väg kallas ofta vägarnas drottning?",
+    "Via Appia",
+    "Via Veneto",
+    "Via del Corso"
+  ],
+  [
+    "Vad heter Roms stora centralstation?",
+    "Termini",
+    "Centrale",
+    "Santa Lucia"
+  ],
+  [
+    "Vilken flygplats är uppkallad efter Leonardo da Vinci?",
+    "Fiumicino",
+    "Ciampino",
+    "Malpensa"
+  ],
+  [
+    "Vilken stadsdel ligger på andra sidan Tibern från den historiska stadskärnan?",
+    "Trastevere",
+    "Monti",
+    "Esquilino"
+  ],
+  [
+    "Vilken borg var ursprungligen Hadrianus mausoleum?",
+    "Castel Sant’Angelo",
+    "Castel Nuovo",
+    "Castel dell’Ovo"
+  ],
+  [
+    "Vilken trädgårdspark rymmer Galleria Borghese?",
+    "Villa Borghese",
+    "Villa d’Este",
+    "Villa Adriana"
+  ],
+  [
+    "Vilken trappa leder upp till Trinità dei Monti?",
+    "Spanska trappan",
+    "Kapitolinska trappan",
+    "Scala Santa"
+  ],
+  [
+    "Vilket torg ligger vid foten av Spanska trappan?",
+    "Piazza di Spagna",
+    "Piazza del Popolo",
+    "Piazza Venezia"
+  ],
+  [
+    "Vilken romersk maträtt innehåller ägg, ost och guanciale?",
+    "Carbonara",
+    "Pesto alla genovese",
+    "Risotto alla milanese"
+  ],
+  [
+    "Vad är supplì?",
+    "Friterad risboll",
+    "Söt mandelkaka",
+    "Grillad fisk"
+  ],
+  [
+    "Vilken grönsak är central i carciofi alla romana?",
+    "Kronärtskocka",
+    "Aubergine",
+    "Sparris"
+  ],
+  [
+    "Vad heter Roms antika kapplöpningsarena?",
+    "Circus Maximus",
+    "Forum Boarium",
+    "Ara Pacis"
+  ],
+  [
+    "Vilken kulle ligger Kapitolinska museerna på?",
+    "Kapitolium",
+    "Palatinen",
+    "Celio"
+  ],
+  [
+    "Vilken kejsare förknippas med ett stort badkomplex söder om centrum?",
+    "Caracalla",
+    "Caligula",
+    "Claudius"
+  ],
+  [
+    "Vilken romersk triumfbåge står nära Colosseum?",
+    "Konstantinbågen",
+    "Augustusbågen i Rimini",
+    "Trajanusbågen i Benevento"
+  ],
+  [
+    "Vad kallas underjordiska antika begravningsgångar?",
+    "Katakomber",
+    "Akvedukter",
+    "Basilikor"
+  ],
+  [
+    "Vilken italiensk film från 1960 har en berömd scen vid Trevifontänen?",
+    "La dolce vita",
+    "Cinema Paradiso",
+    "Il postino"
+  ],
+  [
+    "Vilken regissör gjorde La dolce vita?",
+    "Federico Fellini",
+    "Sergio Leone",
+    "Roberto Rossellini"
+  ],
+  [
+    "Vilket område är känt för Roms stora filmstudio?",
+    "Cinecittà",
+    "Testaccio",
+    "Prati"
+  ],
+  [
+    "Vad heter ön i Tibern nära Trastevere?",
+    "Isola Tiberina",
+    "Isola Bella",
+    "Isola Madre"
+  ],
+  [
+    "Vilket monument är tillägnat Viktor Emanuel II?",
+    "Vittoriano",
+    "Ara Pacis",
+    "Pantheon"
+  ],
+  [
+    "Vilken gata är känd för modebutiker nära Spanska trappan?",
+    "Via dei Condotti",
+    "Via Appia Antica",
+    "Via Ostiense"
+  ],
+  [
+    "Vilken antik hamnstad kan besökas utanför Rom?",
+    "Ostia Antica",
+    "Pompeji",
+    "Paestum"
+  ]
+];
