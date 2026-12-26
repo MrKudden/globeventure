@@ -7,7 +7,7 @@ function tokyoShift(id) {
   const rounds=kitchen?5:6;
   const intro=kitchen
     ? 'Tryck på ingredienserna i receptets ordning, från vänster till höger. Ångra tar bort det senaste valet. Servera när brickan är klar.'
-    : 'Läs etiketten på väskan. Tryck på ett fack med samma stad och kod. Om en uppgift saknas ska väskan till Kontroll.';
+    : 'Läs etiketten på väskan. Tryck på ett fack med samma stad och kod. Om stad eller kod saknas ska väskan alltid till Manuell kontroll. Du ska aldrig gissa.';
   show(shift,`<p>${intro}</p><p>${rounds} uppgifter · 4 timmar · 20 energi</p>
     <p>100 kr per löst uppgift och 100 kr extra för ett felfritt pass. Du får två försök per uppgift. Avbrutet pass ger ingen lön.</p>`,
     [['Börja passet',startShift]]);
@@ -147,26 +147,26 @@ function tokyoBags(round,submit) {
   const code='A'+num,similar='A'+(num+1);
   const target=city+' · '+code;
   const damaged=round===3||(round===5&&Math.random()<.5);
-  const tag=damaged?(round===3?city+' · ?':'? · '+code):target;
-  const answer=damaged?'Kontroll':target;
+  const tag=damaged?(round===3?city+' · Kod saknas':'Stad saknas · '+code):target;
+  const answer=damaged?'Manuell kontroll':target;
   const bins=[target,other+' · B'+num];
   if(round>=1) bins.push(city+' · '+similar);
   if(round>=2) bins.push(third+' · '+code);
   if(round>=4) bins[1]=other+' · '+similar;
   const options=tokyoShuffle(bins);
-  if(round>=3) options.push('Kontroll');
+  if(round>=3) options.push('Manuell kontroll');
   function draw(hint) {
     show('Bagage · '+(round+1)+'/6',`<section class="task15">
       <div class="order15"><small>BAGAGEETIKETT</small>
       <div class="case15"><strong id="tag15">${tag}</strong></div></div>
       <div class="work15"><div class="note15" aria-live="polite">${hint}</div>
-      <div class="bins15">${options.map(x=>`<button data-bin="${x}">${x}</button>`).join('')}</div></div></section>`,[]);
+      <div class="bins15">${options.map(x=>`<button data-bin="${x}" ${round===3&&x!==answer?'disabled':''}>${x}</button>`).join('')}</div></div></section>`,[]);
     for(const b of document.querySelectorAll('[data-bin]')) {
       b.onclick=()=>{
-        if(submit(b.dataset.bin===answer,tag+' → '+(damaged?'Kontroll, eftersom etiketten är ofullständig.':'Fack '+target))) return;
-        draw(damaged?'En uppgift saknas. Välj Kontroll.':'Försök igen. Kontrollera både '+city+' och '+code+'.');
+        if(submit(b.dataset.bin===answer,tag+' → '+(damaged?'Manuell kontroll, eftersom etiketten är ofullständig.':'Fack '+target))) return;
+        draw(damaged?'En uppgift saknas. Välj Manuell kontroll.':'Försök igen. Kontrollera både '+city+' och '+code+'.');
       };
     }
   }
-  draw(round<3?'Välj fack med samma stad och kod.':'Matcha stad och kod. Välj Kontroll om något saknas (?).');
+  draw(round===3?'Övning: koden saknas. Tryck på Manuell kontroll. Gissa aldrig.':round<3?'Välj fack med samma stad och kod.':'Matcha stad och kod. Saknas en uppgift? Välj Manuell kontroll.');
 }

@@ -1,6 +1,6 @@
-# Globeventure v0.15.1 – Tokyo
+# Globeventure v0.15.2 – Tokyo
 
-Utvecklingsgrenen `dev/tokyo-v0.15` utgår från `3168c0b` på main. Den versionen innehåller Kairos visuella restaureringspussel och de rättade kartikonerna. Originalgrafiken är aktiverad i v0.15.1.
+Utvecklingsgrenen `dev/tokyo-v0.15` utgår från `3168c0b` på main. Den versionen innehåller Kairos visuella restaureringspussel och de rättade kartikonerna. Originalgrafiken är aktiverad i v0.15.2.
 
 Starta en lokal utvecklingsserver med `python -m http.server 8000`. Välj Tokyo som startstad eller res dit via världsatlasen. Använd en separat testadress för att skydda en pågående resa.
 
@@ -38,7 +38,7 @@ Koordinaterna i `tokyoSights` och `tokyoPlaces` anges i procent av kartbildens b
 - `tokyo-games.js` innehåller fem sushiorder och sex sorteringsuppgifter per pass. Spelaren får två försök per uppgift. Fel i köket behåller rätt del av receptet. I stationens övning delar flera väskfack stad eller kod och ofullständiga etiketter går till Kontroll. Koderna är lokala för övningen.
 - Varje minispel kan slutföras en gång per speldag, oberoende av intervjujobbet. Ett pass tar fyra timmar och 20 energi med spelets vanliga hungerregler. Varje löst uppgift ger 100 kr och 10 XP i både karriär och resenärsnivå. Ett felfritt pass ger 100 kr extra. Avbrutna pass betalas inte.
 - Sparnyckeln är oförändrad. De valfria fälten `harutoQuest` och `aikoQuest` sätts först när uppdragen klaras. Resor, rekord och arbete använder befintliga sparfält.
-- `globeventure-0151` omfattar även `cairo-games.js?v=0151`. Höj cacheversionen och resursversionerna i `sw.js` och `index.html` samtidigt vid nästa uppdatering.
+- `globeventure-0152` omfattar även `cairo-games.js?v=0152`. Höj cacheversionen och resursversionerna i `sw.js` och `index.html` samtidigt vid nästa uppdatering.
 
 ## Test
 
@@ -50,3 +50,6 @@ Kör `python tests/tokyo.py` och `python tests/cairo.py` från projektroten med 
 - Låt rätt placerade skärvor fogas ihop visuellt så att motivet blir sammanhängande.
 - Ersätt det återanvända motivet med separata illustrationer av skål, kakelplatta, relief och krus.
 - Lägg till en kort interaktiv introduktion där spelaren provar att markera, byta plats, vrida och sammanfoga skärvor.
+
+## Bagagesortering v0.15.2
+Saknad stad eller kod anges uttryckligen. Manuell kontroll är rätt val vid ofullständig etikett. Fjärde uppgiften är en guidad övning med övriga fack avstängda. Ingen gissning krävs.
