@@ -7,15 +7,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
+from browser235 import engine, Quiet as QuietHandler, offline
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
@@ -113,7 +110,8 @@ with sync_playwright() as pw:
     assert ev('s.earned===0 && Object.keys(s.jobs).length===0')
     print('Mobile, landscape, desktop, new game and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
-    p.context.set_offline(True)
+    p.wait_for_function('navigator.serviceWorker.controller!==null')
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Kairo' && banks.cairoMuseum.length===100")

@@ -6,17 +6,29 @@ Fem nivåer med två alternativa motiv per nivå. Fjälltopp eller timglas, ispo
 
 Ett färdigt motiv ger 100 kr och 10 XP i Kultur. Kvalitetsbonusen börjar på 20 kr per motiv. Varje hugg i is som ska vara kvar minskar bonusen med 5 kr, som lägst till noll, även efter ångra. Att ångra ett korrekt hugg kostar inget. Totalt 500–600 kr för hela passet. Avbrutna pass betalas inte. Gränsen ett pass per speldag gäller i ordinarie spel.
 
-### Originalgrafik inför publicering
+### Originalgrafik · bygge 2
 
 | Fil | Mått | Transparens | Motiv |
 |---|---|---|---|
 | `assets/ice-studio.webp` | 1920 × 960 px | Nej, heltäckande WebP | Blåskymning i en välvd ateljé av is i Jukkasjärvi. Kallt sidoljus, diskreta isväggar vid kanterna, mörk lugn mitt och lågt ispodium i nederkant. Inga figurer, verktyg, skulpturer, texter eller rutnät. |
 
-En enda ny bild behövs. Håll viktiga detaljer i mitten för proportionell beskärning. Tills bilden finns används en lokal toning i .ice20 och .reveal235. Lägg originalet under toningen i kiruna.css och i befintliga FILES i sw.js vid leverans. Byt cacheversion och kontrollera båda vyerna offline. Motiven, frosten, reflektionerna, isflisorna och de polerade konturerna ritas i SVG och CSS. Separata bilder per nivå behövs inte. Inga nya sorteringsbilder behövs.
+Originalbilden används i arbetsvyn och slutvyn med proportionell beskärning kring podiet, cirka 83 % från överkanten. Bilden ingår i offline-cachen. Motiven, frosten, reflektionerna, isflisorna och de polerade konturerna ritas i SVG och CSS. Separata bilder per nivå behövs inte. Inga nya sorteringsbilder behövs.
 
 ## Gemensam sortering
 
 Alla tre pass pågår i 45 sekunder. Hastigheten ökar från 0,19 till 0,62 bandbredder per sekund. Grundintervallet går från 1 250 till 370 ms med slumpvariation på ±15 procent. Nästa föremål släpps först när det finns plats för hela träffytan. De sista 1,2 sekunderna används till föremål som redan är i rörelse. Skärmstorlek, slump och omförsök påverkar antalet. Gamla rekord och kombobonus finns kvar.
+
+### Lönegranskning
+
+Beräknad lön per felfritt pass inklusive prestationsbonus och 5 kr per fem rätt i följd.
+
+| Rätt | Stockholm och London | Tokyo |
+|---|---:|---:|
+| 10 | 310 kr | 1 110 kr |
+| 38 | 1 035 kr | 3 935 kr |
+| 58 | 1 555 kr | 5 955 kr |
+
+Den högre takten förstärker skillnaden i kronor. Tokyo ger 100 kr och 10 XP per väska jämfört med 25 kr och 5 XP på de andra banden. Lönereglerna är oförändrade. För närmare balans kan Tokyos grundlön sänkas till 25 kr med bibehållen startbonus och XP. Det ger 1 085 kr vid 38 felfria sorteringar.
 
 ## London och Tokyo
 
@@ -28,7 +40,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0235`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0235b`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -70,7 +82,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0235`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0235b`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|

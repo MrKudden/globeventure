@@ -43,11 +43,15 @@ function iceSurface(rows,id,guide=false,motif=''){
   if(motif)rim=blocks;
   const frost=Array.from({length:44},(_,i)=>
     `<circle cx="${(i*137)% (100*w)}" cy="${(i*i*31+29)%(100*h)}" r="${i%4+1}" fill="#f3ffff" opacity=".58"/>`).join('');
-  return `<svg aria-hidden="true" viewBox="0 0 ${100*w} ${100*h}">
+  return `<svg aria-hidden="true" preserveAspectRatio="xMidYMax meet" viewBox="0 0 ${100*w} ${100*h}">
     <defs><linearGradient id="${id}" x2=".45" y2="1">
     <stop stop-color="#ecffff"/><stop offset=".45" stop-color="#68d5ec"/>
     <stop offset=".7" stop-color="#a3e9f4"/><stop offset="1" stop-color="#4288cb"/></linearGradient>
     <clipPath id="${id}Shape"><path clip-rule="evenodd" d="${blocks}"/></clipPath></defs>
+    ${motif?`<defs>
+      <linearGradient id="reflection235" x2="0" y1="1" y2="0"><stop stop-color="#cdfaff" stop-opacity=".48"/><stop offset="1" stop-color="#458ac4" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="${blocks}" fill-rule="evenodd" transform="translate(0 ${100*h*1.17}) scale(1 -.17)" fill="url(#reflection235)" opacity=".55"/>`:''}
     <path fill-rule="evenodd" d="${blocks}" fill="url(#${id})"/>
     <g clip-path="url(#${id}Shape)">${guide?'':facets+frost}</g>
     ${motif==='Fjällräv'?'<path fill="#164164" d="M92 250L190 284L151 300Z M408 250L310 284L349 300Z M212 424H288L250 470Z"/>':''}

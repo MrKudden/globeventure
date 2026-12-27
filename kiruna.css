@@ -25,13 +25,21 @@
 
 /* Ice Studio: the illustration and the touch grid share a single coordinate system. */
 .ice20,.reveal235{
- background:radial-gradient(ellipse at 68% 96%,#418fa8 0%,transparent 55%),
- linear-gradient(145deg,#193050,#135475 48%,#112245);border-radius:12px;
+ --studio:url(assets/ice-studio.webp);
+ --plan:clamp(110px,25vw,220px);
+ background:#123357;isolation:isolate;position:relative;border-radius:12px;
  color:#f1fcff;overflow:hidden;padding:5px;
  --cell:clamp(44px,min(11vw,12dvh),62px)
 }
 #modal:has(.ice20) #body{margin:0;padding:0}
-.ice20 .plan235{width:clamp(110px,25vw,220px);display:grid;justify-items:center;gap:6px}
+/* The painted podium is centred at (50%, 83%) even when the sides crop. */
+.ice20::before,.reveal235::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:var(--studio) center 83%/cover no-repeat
+}
+.ice20::before{right:calc(-1 * var(--plan) - 6px)}
+.ice20{padding-bottom:calc(var(--rows) * var(--cell) * .17)}
+.ice20 .plan235{width:var(--plan);background:#051f3ae6;border:1px solid #b2ebff99;border-radius:10px;padding:7px 3px;display:grid;justify-items:center;gap:6px}
 .ice20 strong{color:#fff3ca;font:bold clamp(15px,2.4vw,25px) Georgia}
 .ice20 small{font-size:12px;max-width:16ch}
 .ice20 .model20,.ice20 .block20{
@@ -43,27 +51,35 @@
 .ice20 svg,.surface235,.reveal235 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ice20 .model20 span,.ice20 .block20 button{
  position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;
- background:none;color:inherit;padding:0;border:1px solid #16395742;
+ background:none;color:inherit;padding:0;border:1px solid #17395877;
  border-radius:0;box-shadow:none;margin:0;opacity:1;transform:none
 }
-.ice20 .model20 span,.ice20 .block20 button:disabled{border-color:#d6fbff33}
+.ice20 .model20 span,.ice20 .block20 button:disabled{border-color:#d6fbff66}
 .ice20 .block20 button:enabled:active{background:#ffffff55}
 .ice20 .block20 button:disabled{overflow:visible}
 .ice20 .block20{filter:drop-shadow(0 0 6px #9decff55)}
 .block20 i{position:absolute;top:50%;left:50%;width:7px;height:11px;background:#d9ffff;
  clip-path:polygon(10% 0,100% 80%,0 100%);pointer-events:none;animation:chips235 .42s ease-out forwards}
 @keyframes chips235{45%{transform:translate(var(--dx),var(--dy)) rotate(90deg)}100%{transform:translate(var(--dx),16px) rotate(200deg);opacity:0}}
-.reveal235{display:grid;place-items:center;height:min(60dvh,470px)}
-.reveal235>div{position:relative;width:min(78%,60dvh);height:83%;filter:drop-shadow(0 8px 8px #082a51) drop-shadow(0 0 14px #b4faffaa)}
+.reveal235{height:min(60dvh,470px);padding:0}
+.reveal235>div{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);
+ height:74%;width:90%;filter:drop-shadow(0 3px 4px #041e4e88) drop-shadow(0 0 8px #8df2ff66)}
+.reveal235::after{content:"";position:absolute;inset:81.8% 30% 14.8%;z-index:-1;
+ background:radial-gradient(ellipse,#0e4675ae,transparent 72%)}
+.reveal235 svg{overflow:visible}
 .glint235{animation:glint235 6s ease infinite}
 @keyframes glint235{0%{transform:translateX(-100px)}55%,100%{transform:translateX(800px)}}
 .motionoff .glint235{animation:none}
 @media(prefers-reduced-motion:reduce){.glint235{animation:none}}
 @media(orientation:portrait){
- .ice20{flex-direction:column;--cell:clamp(44px,13vw,68px);padding:3px 0}
+ .ice20::before{right:0}
+ .ice20{flex-direction:column;--cell:clamp(44px,13vw,68px);padding:3px 0 26px}
  .ice20 .plan235{width:100%;grid-template-columns:auto auto;justify-content:center;align-items:center}
  .ice20 .model20{grid-row:1/3;grid-column:1}
 }
 @media(orientation:landscape) and (max-height:460px){
- .ice20{--cell:clamp(44px,calc((100dvh - 120px)/5),62px)}
+ .ice20{--cell:clamp(44px,calc((100dvh - 118px)/5.9),62px)}
+}
+@media(orientation:landscape) and (max-height:360px){
+ .ice20{padding-bottom:25px}
 }

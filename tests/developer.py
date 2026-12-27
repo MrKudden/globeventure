@@ -124,6 +124,21 @@ with sync_playwright() as pw:
                           $('choices').children[0].click();
                         }""")
                     assert ev('s.earned')==earned+600
+                if city=='Kiruna' and i==1:
+                    assert ev("""async()=>{
+                      const src='assets/ice-studio.webp';
+                      const studio=selector=>getComputedStyle(document.querySelector(selector),'::before').backgroundImage.includes(src);
+                      if(!studio('.ice20') || !await (await caches.open('globeventure-0235b')).match(src))return false;
+                      const img=new Image();
+                      img.src=src;
+                      await img.decode();
+                      const cells=document.querySelectorAll('.block20 button');
+                      document.querySelectorAll('.model20 span').forEach((el,j)=>{
+                        if(el.ariaLabel!=='is')cells[j].click();
+                      });
+                      $('choices').lastChild.click();
+                      return studio('.reveal235') && img.naturalWidth===1920 && img.naturalHeight===960;
+                    }""")
                 p.wait_for_timeout(120)
                 assert ev("modal.open && $('body').childElementCount>0")
                 ev('modal.close()')

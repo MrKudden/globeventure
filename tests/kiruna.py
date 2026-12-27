@@ -177,7 +177,7 @@ with sync_playwright() as pw:
     print('Mine and ice shifts, invalid route, undo, records, career, pay and daily limits OK')
     ev("async()=>{save();await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235')&&keys.includes('globeventure-0191')&&keys.includes('globeventure-0200')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235b')&&keys.includes('globeventure-0191')&&keys.includes('globeventure-0200')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')
