@@ -170,3 +170,14 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
   .result:has(:is(img[src$="arrivalCairo.webp"],img[src$="arrivalTokyo.webp"])) :is(blockquote,dl) {margin:0;padding:2px}
   .result:has(:is(img[src$="arrivalCairo.webp"],img[src$="arrivalTokyo.webp"])) dl div {padding:2px}
 }
+
+/* Hide the source sheet margins without resampling the Paris originals.
+   Keep the image box at the source ratio even in short landscape dialogs. */
+dialog:open #body>img:first-child:is([src$="/marcel.webp"],[src$="/thomas.webp"]){
+  max-width:calc((100dvh - 135px) * 540 / 403);
+  aspect-ratio:540/403;
+  clip-path:inset(4.5% 0 0 0 round 8px);
+}
+dialog:open #body>img:first-child[src$="/thomas.webp"]{
+  clip-path:inset(3.5% 0 0 1.4% round 8px);
+}
