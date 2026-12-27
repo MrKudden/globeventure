@@ -8,7 +8,7 @@
 #modal:has(.atlas21)>.close{position:absolute;z-index:5;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 7px);width:40px;height:40px;border:1px solid #f6da9d60;border-radius:50%;background:#163f39;color:#fff4db}
 .atlas21{height:100%;display:flex;flex-direction:column;font:14px/1.3 system-ui;color:var(--pine);text-align:left}
 .atlas21 svg:not(.rose21){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.atlas21 header{background:linear-gradient(180deg,#20534a,#123c38);color:var(--sheet);display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) calc(60px + env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));border-bottom:2px solid var(--gold);box-shadow:0 3px 9px #102e3544;z-index:2}
+.atlas21 header{overflow:clip;background:linear-gradient(180deg,#20534a,#123c38);color:var(--sheet);display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) calc(60px + env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));border-bottom:2px solid var(--gold);box-shadow:0 3px 9px #102e3544;z-index:2}
 .atlas21 header b,.atlas21 label,.modes21 button{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .atlas21 header b{font: bold 22px Georgia;color:#f0d496}
 .atlas21 header b svg{width:26px;height:26px}
@@ -17,7 +17,7 @@
 .modes21 button[aria-pressed=true]{background:linear-gradient(#f7dda3,#dfb872);border-color:#f6dfa8;color:#173c36;box-shadow:0 2px 6px #0002}
 .modes21 button:hover:not([aria-pressed=true]),.atlas21 label:hover{background:#ffffff17}
 .atlas21 label{position:relative;cursor:pointer;border-color:#f1d59d55;border-radius:9px}
-.atlasPicker{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.atlasPicker{min-width:0;padding:0;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
 .atlas21 label:focus-within,.atlas21 button:focus-visible{outline:3px solid #f75;outline-offset:1px}
 .stage21{min-height:0;flex:1;position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-3px}
 .stage21:active{cursor:grabbing}
@@ -65,8 +65,7 @@
  .atlas21 label{width:40px;flex:none}
 }
 @media(max-width:505px){
- .atlas21 header{padding-right:53px;display:grid;grid-template-columns:minmax(0,1fr) 40px;overflow:clip}
- .atlasPicker{min-width:0;padding:0}
+ .atlas21 header{padding-right:53px;display:grid;grid-template-columns:minmax(0,1fr) 40px;}
  .atlas21 header b{display:flex;justify-content:start;font-size:19px}
  .modes21{grid-column:1/-1;grid-row:2;margin-right:-46px}
  .modes21 button{flex:1;font-size:12px;padding:0 3px}
