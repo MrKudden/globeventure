@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="256" viewBox="0 0 64 128" preserveAspectRatio="none">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#284244"/><stop offset=".13" stop-color="#77918d"/><stop offset=".5" stop-color="#9bb0a6"/><stop offset=".88" stop-color="#69847e"/><stop offset="1" stop-color="#2a4747"/></linearGradient>
+<pattern id="rib" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H8" stroke="#173735" opacity=".22" stroke-width="2"/></pattern>
+</defs>
+<rect width="64" height="128" fill="url(#metal)"/><rect width="64" height="128" fill="url(#rib)"/>
+<path d="M2 0V128" stroke="#314d4c" stroke-width="4"/><path d="M5 0V128" stroke="#d4d7b6" opacity=".67" stroke-width="2"/>
+<path d="M25 14L37 21L25 28M25 100L37 107L25 114" stroke="#e6dab0" stroke-width="3" opacity=".72" fill="none"/></svg>

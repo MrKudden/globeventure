@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 280 140" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wood" x2=".1" y2="1"><stop stop-color="#ffda91"/><stop offset=".6" stop-color="#d59145"/><stop offset="1" stop-color="#a96234"/></linearGradient>
+<pattern id="grain" width="134" height="32" patternUnits="userSpaceOnUse"><path d="M0 6C20 7 28 1 61 5S92 8 134 6M0 15C49 11 60 19 89 15S115 13 134 15M0 25Q35 21 56 25T96 25T134 25" stroke="#7d451f" opacity=".34" fill="none"/><ellipse cx="93" cy="23" rx="9" ry="3" fill="none" stroke="#94532a" opacity=".38"/></pattern>
+</defs>
+<g stroke="#603616" stroke-width="3" stroke-linejoin="round">
+<path fill="url(#wood)" d="M3 42L24 5H256L277 42L272 135H8Z"/>
+<path fill="#4a281b" d="M13 40L29 13H251L267 40Z"/>
+<path fill="#945329" d="M29 13H251V30H29Z"/>
+<path fill="url(#grain)" d="M4 43H276L272 135H8Z"/>
+<path stroke="#ffda8b" d="M7 46H273M7 77H273M8 108H272"/>
+<path d="M4 42H276M6 74H274M7 105H273"/>
+<path fill="url(#wood)" d="M6 43H25L28 134H9ZM255 43H274L271 134H252Z"/>
+<path stroke-linecap="round" stroke-width="6" d="M16 54h.1M19 123h.1M264 54h.1M261 123h.1"/>
+</g></svg>
