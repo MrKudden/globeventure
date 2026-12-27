@@ -67,7 +67,7 @@ function terminalShift(rail,key,record){
       if(event==='start'||event==='clock')return;
       const correct=event==='good',reward=correct&&score.streak%5===0;
       if(reward)combo+=5;
-      if(rail&&score.good===6&&score.streak===6)firstSix=true;
+      if(rail&&score.good===6&&score.streak===6&&!score.bad&&!score.miss)firstSix=true;
       if(bin)sound12.effect(correct?'sort':'wrong');
       output.className=correct?'good':'bad';
       output.textContent=reward?'★ Kombobonus +5 kr':correct?(rail?'✓ +100 kr':'✓ +25 kr'):

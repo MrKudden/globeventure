@@ -38,7 +38,7 @@ class Gestures:
                 for(const pt of pts.length?pts:[{id:0},{id:1}]){
                   stage.querySelector('canvas').dispatchEvent(new PointerEvent(
                     {touchStart:'pointerdown',touchMove:'pointermove',touchEnd:'pointerup'}[kind],
-                    {pointerId:pt.id+10,pointerType:'touch',clientX:pt.x,clientY:pt.y,bubbles:true}));
+                    {pointerId:pt.id+10,button:0,pointerType:'touch',clientX:pt.x,clientY:pt.y,bubbles:true}));
                 }
               }finally{delete stage.setPointerCapture}
             }""",[kind,pts])

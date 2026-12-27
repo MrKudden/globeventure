@@ -189,7 +189,11 @@ with sync_playwright() as pw:
         for game in ['oreRound','iceRound']:
             ev(f'{game}(4,()=>true)')
             p.screenshot(path=f'/tmp/k-{game}-{w}.png')
-            assert fit(),(w,game)
+            assert fit(),(w,game,ev("""[...document.querySelectorAll('.task20 button,#choices button')].map(b=>{
+              const r=b.getBoundingClientRect();
+              return [r.width,r.height,r.y,r.x,b.scrollWidth,b.clientWidth,
+                      b.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4))];
+            })"""))
             ev('modal.close()')
     for w,h in [(390,844),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))

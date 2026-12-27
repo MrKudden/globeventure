@@ -7,7 +7,21 @@ const iceModels=[
   [['Renhorn','100001','101101','111111','001100','001100'],['Snölykta','001100','011110','110011','110011','011110']]
 ];
 
-function iceSurface(rows,id,guide=false){
+// Hand-polished outlines in the same 100-unit grid as each completed carving.
+const polishedIce={
+  'Fjälltopp':'M5 294L38 146 99 114 157 6 214 115 260 155 295 294Z',
+  'Timglas':'M17 8H283L279 42Q250 92 174 119V181Q250 208 279 258L283 292H17L21 258Q50 208 126 181V119Q50 92 21 42Z',
+  'Isport':'M8 396V169Q200 -145 392 169V396H306V229Q200 84 94 229V396Z',
+  'Bägare':'M8 6H392Q390 153 240 193V292L378 348V392H22V348L160 292V193Q10 153 8 6Z',
+  'Gran':'M250 5L392 197H291L482 388H290V495H210V388H18L209 197H108Z',
+  'Hjärta':'M250 490L30 248C-65 76 129 -92 250 83C371 -92 565 76 470 248Z',
+  'Fjällräv':'M10 6L180 159 250 194 320 159 490 6 461 268 250 491 39 268Z',
+  'Norrskensstjärna':'M250 4L309 166 496 250 309 334 250 496 191 334 4 250 191 166Z',
+  'Renhorn':'M7 6L77 44 87 195 193 232 155 98 213 132 300 266 387 132 445 98 407 232 513 195 523 44 593 6 574 254 378 319 362 493H238L222 319 26 254Z',
+  'Snölykta':'M7 401L30 212 222 72 240 9H360L378 72 570 212 593 401 480 490H120Z M181 380H419V263Q300 112 181 263Z'
+};
+
+function iceSurface(rows,id,guide=false,motif=''){
   const w=rows[0].length,h=rows.length;
   let facets='',rim='';
   rows.forEach((row,y)=>[...row].forEach((value,x)=>{
@@ -25,14 +39,19 @@ function iceSurface(rows,id,guide=false){
     if(row[x-1]!=='1')rim+=`M${a+2} ${b}v100`;
     if(row[x+1]!=='1')rim+=`M${a+98} ${b}v100`;
   }));
-  const blocks=rows.map((row,y)=>[...row].map((v,x)=>v==='1'?`M${x*100} ${y*100}h100v100h-100Z`:'').join('')).join('');
+  const blocks=polishedIce[motif]||rows.map((row,y)=>[...row].map((v,x)=>v==='1'?`M${x*100} ${y*100}h100v100h-100Z`:'').join('')).join('');
+  if(motif)rim=blocks;
+  const frost=Array.from({length:44},(_,i)=>
+    `<circle cx="${(i*137)% (100*w)}" cy="${(i*i*31+29)%(100*h)}" r="${i%4+1}" fill="#f3ffff" opacity=".58"/>`).join('');
   return `<svg aria-hidden="true" viewBox="0 0 ${100*w} ${100*h}">
     <defs><linearGradient id="${id}" x2=".45" y2="1">
     <stop stop-color="#ecffff"/><stop offset=".45" stop-color="#68d5ec"/>
     <stop offset=".7" stop-color="#a3e9f4"/><stop offset="1" stop-color="#4288cb"/></linearGradient>
-    <clipPath id="${id}Shape"><path d="${blocks}"/></clipPath></defs>
-    <path d="${blocks}" fill="url(#${id})"/>
-    ${guide?'':facets}<path d="${rim}" stroke="#eeffff" stroke-width="4" fill="none"/>
+    <clipPath id="${id}Shape"><path clip-rule="evenodd" d="${blocks}"/></clipPath></defs>
+    <path fill-rule="evenodd" d="${blocks}" fill="url(#${id})"/>
+    <g clip-path="url(#${id}Shape)">${guide?'':facets+frost}</g>
+    ${motif==='Fjällräv'?'<path fill="#164164" d="M92 250L190 284L151 300Z M408 250L310 284L349 300Z M212 424H288L250 470Z"/>':''}
+    <path d="${rim}" stroke="#eeffff" stroke-width="4" fill="none"/>
     <g clip-path="url(#${id}Shape)"><path class="glint235" d="M-150 600L80 -50" stroke="white" opacity=".25" stroke-width="48"/></g></svg>`;
 }
 
@@ -77,7 +96,7 @@ function iceRound(round,submit,award=()=>{}){
       return;
     }
     const points=Math.max(0,20-5*errors);
-    show(name,`<div class="reveal235" style="${dimensions}"><div>${iceSurface(rows,'final235')}</div></div>`,
+    show(name,`<div class="reveal235" style="${dimensions}"><div>${iceSurface(rows,'final235',false,name)}</div></div>`,
       [['Visa resultat',()=>{
         if(done)return;
         done=true;award(points);

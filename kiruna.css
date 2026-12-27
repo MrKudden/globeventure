@@ -28,7 +28,7 @@
  background:radial-gradient(ellipse at 68% 96%,#418fa8 0%,transparent 55%),
  linear-gradient(145deg,#193050,#135475 48%,#112245);border-radius:12px;
  color:#f1fcff;overflow:hidden;padding:5px;
- --cell:clamp(44px,min(11vw,12dvh),78px)
+ --cell:clamp(44px,min(11vw,12dvh),62px)
 }
 #modal:has(.ice20) #body{margin:0;padding:0}
 .ice20 .plan235{width:clamp(110px,25vw,220px);display:grid;justify-items:center;gap:6px}

@@ -81,7 +81,7 @@ with sync_playwright() as pw:
         p.screenshot(path='/tmp/atlas-'+key+'.png')
     def resize(w,h):
         p.set_viewport_size(dict(width=w,height=h))
-        p.wait_for_timeout(250)
+        p.wait_for_timeout(500)
     def tap(sel):
         p.locator(sel).first.tap()
     def overview():
@@ -103,7 +103,12 @@ with sync_playwright() as pw:
               const r=b.getBoundingClientRect();
               return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
             });
-        }"""),w
+        }"""),(w,ev("""()=>[innerWidth,document.querySelector('.atlas21').scrollWidth,
+            [...document.querySelectorAll('.mark21')].map(b=>b.dataset.cities),
+            [...document.querySelectorAll('.atlas21 header button,.tools21 button')].map(b=>{
+              const r=b.getBoundingClientRect();
+              return [b.textContent,r.width,r.x,r.y,b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))]
+            })]"""))
     resize(844,390)
     tap('.group21')
     p.wait_for_timeout(550)
@@ -112,7 +117,7 @@ with sync_playwright() as pw:
     assert p.locator('[data-cities="Stockholm"]').count()
     x=p.locator('.here21').bounding_box()['x']
     p.mouse.move(350,220);p.mouse.down();p.mouse.move(420,220,steps=6);p.mouse.up()
-    assert p.locator('.here21').bounding_box()['x']>x+55
+    p.wait_for_function("x=>document.querySelector('.here21').getBoundingClientRect().x>x+55",arg=x)
     overview()
     assert zoom()==1
     cdp=Gestures(p)
