@@ -10,7 +10,7 @@ Ett färdigt motiv ger 100 kr och 10 XP i Kultur. Kvalitetsbonusen börjar på 2
 
 | Fil | Mått | Transparens | Motiv |
 |---|---|---|---|
-| `assets/ice-studio.webp` | 1920 × 960 px | Nej, heltäckande WebP | Blåskymning i en välvd ateljé av is i Jukkasjärvi. Kallt sidoljus, diskreta isväggar vid kanterna, mörk lugn mitt och låg ispodie i nederkant. Inga figurer, verktyg, skulpturer, texter eller rutnät. |
+| `assets/ice-studio.webp` | 1920 × 960 px | Nej, heltäckande WebP | Blåskymning i en välvd ateljé av is i Jukkasjärvi. Kallt sidoljus, diskreta isväggar vid kanterna, mörk lugn mitt och lågt ispodium i nederkant. Inga figurer, verktyg, skulpturer, texter eller rutnät. |
 
 En enda ny bild behövs. Håll viktiga detaljer i mitten för proportionell beskärning. Tills bilden finns används en lokal toning i .ice20 och .reveal235. Lägg originalet under toningen i kiruna.css och i befintliga FILES i sw.js vid leverans. Byt cacheversion och kontrollera båda vyerna offline. Motiven, frosten, reflektionerna, isflisorna och de polerade konturerna ritas i SVG och CSS. Separata bilder per nivå behövs inte. Inga nya sorteringsbilder behövs.
 
@@ -28,7 +28,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0232b`. Utgåvan heter v0.23.2. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0235`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -70,7 +70,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0231`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0235`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Fiskbilder med namn visas före start. Under passet har lådorna bara artnamn. S
 
 ## Tester
 
-Kör med ENGINE=chromium eller ENGINE=webkit. tests/balance.py simulerar hela bandpass och mäter antal ankomster, takt, samtidiga föremål och överlapp. Alla tio motiv kontrolleras inklusive felhugg, ångra och resultatvy. tests/kiruna.py provar hela arbetspasset. CI testar även äldre versioners sparfiler och testlägets isolering. WebKit använder muspekare för drag samt syntetiska pekhändelser för nypzoom. Chromium använder pekhändelser via CDP.
+Kör med ENGINE=chromium eller ENGINE=webkit. För tests/developer.py väljs motorn med första argumentet. tests/balance.py simulerar hela bandpass och mäter antal ankomster, takt, samtidiga föremål och överlapp. Alla tio motiv kontrolleras inklusive felhugg, ångra och resultatvy. tests/kiruna.py provar hela arbetspasset. CI testar även äldre versioners sparfiler och testlägets isolering. WebKit använder muspekare för drag samt syntetiska pekhändelser för nypzoom. Chromium använder pekhändelser via CDP.
 
 Kör `python tests/sorting.py` från projektroten med Playwright, Chromium och Git-historik för b30270e. Testet laddar en sparfil från v0.22, använder pekhändelser och spelar ett helt pass i realtid. Kör även `python tests/atlas.py` och `python tests/characters.py` för regressioner.
 

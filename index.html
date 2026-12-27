@@ -65,7 +65,8 @@
  .atlas21 label{width:40px;flex:none}
 }
 @media(max-width:505px){
- .atlas21 header{padding-right:53px;display:grid;grid-template-columns:1fr 40px}
+ .atlas21 header{padding-right:53px;display:grid;grid-template-columns:minmax(0,1fr) 40px;overflow:clip}
+ .atlasPicker{min-width:0;padding:0}
  .atlas21 header b{display:flex;justify-content:start;font-size:19px}
  .modes21{grid-column:1/-1;grid-row:2;margin-right:-46px}
  .modes21 button{flex:1;font-size:12px;padding:0 3px}

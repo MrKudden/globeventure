@@ -84,6 +84,34 @@ with sync_playwright() as pw:
         print(start,counts)
         total,early,late,peak,variation=counts
         assert total>42 and late>early and peak>=3 and variation>=5
+    # Compare identical arrivals at two reaction times. Real pointer drags
+    # are covered separately in collection.py and sorting.py.
+    scores=ev("""()=>{
+      const random=Math.random;
+      function simulate(reaction){
+        let seed=23,ready=0;
+        Math.random=()=>((seed=seed*16807%2147483647)/2147483647);
+        modal.close();frames235=[];t235=0;
+        const before=s.xp;
+        fishShift();
+        for(;t235<=45000;t235+=20){
+          frames235.splice(0).forEach(f=>f(t235));
+          if(t235<ready)continue;
+          const el=document.querySelector('.cargo[data-type]');
+          if(!el||el.getBoundingClientRect().left<5)continue;
+          const bin=document.querySelector('[data-bin="'+el.dataset.type+'"]').getBoundingClientRect();
+          el.setPointerCapture=()=>{};
+          const point={pointerId:12,button:0,clientX:bin.x+bin.width/2,clientY:bin.y+bin.height/2,preventDefault(){}};
+          el.onpointerdown(point);
+          el.onpointerup(point);
+          ready=t235+reaction;
+        }
+        return (s.xp-before)/5;
+      }
+      try{return [simulate(1150),simulate(500)]}finally{Math.random=random}
+    }""")
+    print('Correct at 1150 ms and 500 ms',scores)
+    assert 0<scores[0]<scores[1] and scores[1]>38
     assert not errors,errors[:3]
     browser.close()
 server.shutdown()

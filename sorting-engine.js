@@ -10,7 +10,7 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
   const items=new Set();
   const start=performance.now(),end=start+duration*1000;
   let previous=start,last=-Infinity,frameId,drag,closed=false,travel=0;
-  let spawned=0,delay=0;
+  let spawned=0,delay=0,lastWidth=0;
   const score={good:0,bad:0,miss:0,streak:0,best:0};
   const active=()=>root.isConnected&&root.closest('dialog')?.open!==false;
   function notify(event,bin){
@@ -112,6 +112,15 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
     const dt=Math.max(0,Math.min(50,now-previous));
     previous=now;
     if(width){
+      if(width!==lastWidth){
+        // Re-space existing labels when rotating into a narrower viewport.
+        let edge=Infinity;
+        for(const o of [...items].sort((a,b)=>b.x-a.x)){
+          o.x=Math.min(o.x,edge-o.el.offsetWidth/width-.012);
+          edge=o.x;
+        }
+        lastWidth=width;
+      }
       // Only dispatch with room for a full hit box, even after rotation.
       if(t<duration-1.2 && now-last>=delay && [...items].every(o=>o.x>=.012)){
         spawn(width);
