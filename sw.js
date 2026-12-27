@@ -4,13 +4,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- // Retire only old numbered caches after a successful install.
- const names=await caches.keys();
- await Promise.all(names.filter(n=>/^globeventure-\d{4}[a-z]?$/.test(n)&&n<CACHE)
-   .map(n=>caches.delete(n)));
- await self.clients.claim();
-})()));
+// Older open tabs may still need versioned scripts from their installed cache.
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==location.origin)return;
@@ -23,16 +18,22 @@ self.addEventListener('fetch',e=>{
      cached=await cache.match(navigation?'./index.html':req);
    }catch{}
    if(!navigation&&cached?.ok)return cached;
+   async function fallback(){
+     if(cached?.ok)return cached;
+     if(!navigation){
+       try{return await caches.match(req)}catch{}
+     }
+   }
    try{
      const response=await fetch(req,{cache:'no-cache'});
-     if(!response.ok)return cached||response;
+     if(!response.ok)return (await fallback())||response;
      // Keep the installed shell paired with its scripts for offline use.
      if(!navigation&&cache&&response.status===200){
        try{await cache.put(req,response.clone())}catch{}
      }
      return response;
    }catch{
-     return cached||Response.error();
+     return (await fallback())||Response.error();
    }
  })());
 });

@@ -11,7 +11,7 @@
 
 ## Bildladdning och cache
 
-Kartan får bara ny bildadress när den faktiskt ändras. Service workern förbereder cache 0234 innan äldre numrerade versioner tas bort. Navigation använder nätverket först och den installerade startsidan offline, även med testparametern. Bilder läses i första hand från aktuell cache. Om webbläsaren nekar åtkomst försöker spelet hämta dem via nätet. Offline kräver att installationen slutförts och att webbläsaren behållit webbplatsdata.
+Kartan får bara ny bildadress när den faktiskt ändras. Service workern förbereder cache 0234 och bevarar tidigare cacheversioner för redan öppna flikar. Äldre resurser används som reserv först när aktuell cache och nätverk inte kan leverera. Navigation använder nätverket först och den installerade startsidan offline, även med testparametern. Bilder läses i första hand från aktuell cache. Om webbläsaren nekar åtkomst försöker spelet hämta dem via nätet. Offline kräver att installationen slutförts och att webbläsaren behållit webbplatsdata.
 
 ## Kontroll på iPhone
 

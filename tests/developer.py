@@ -43,6 +43,11 @@ with sync_playwright() as pw:
     for i in range(3):
         p.locator('#testResources button').nth(i).click()
     assert ev("[s.energy,s.food,s.cash]")==[100,100,10000]
+    ev("""async()=>{
+      const old=await caches.open('globeventure-0232d');
+      await old.put('./game.js?v=0232c',new Response('old tab'));
+      await old.put(A.map,new Response('stale image'));
+    }""")
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function("navigator.serviceWorker.controller!==null",timeout=60000)
     def check(selector):
@@ -81,6 +86,7 @@ with sync_playwright() as pw:
             p.reload()
             p.wait_for_selector('#testTravel')
             assert ev("s.city==='Kiruna'")
+            assert ev("async()=>await (await fetch('./game.js?v=0232c')).text()")== 'old tab'
         for city in cities:
             ev("modal.close();developerMenu()")
             before=ev('[s.cash,s.energy,s.food,s.time]')

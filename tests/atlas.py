@@ -183,7 +183,7 @@ with sync_playwright() as pw:
     print('Three modes, 11 cards, train booking, animation, reduced motion and low balance OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234')&&!keys.includes('globeventure-0210')&&!keys.includes('globeventure-0201')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234')&&keys.includes('globeventure-0210')&&keys.includes('globeventure-0201')}""")
     p.context.set_offline(True)
     p.reload();p.click('#resume');ev("world()")
     p.select_option('.atlasPicker','London');tap('.atlasGo');tap('.fare21');tap('#choices button')
