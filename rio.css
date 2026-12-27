@@ -1,0 +1,38 @@
+.task19 {display:grid;align-items:center;text-align:center;gap:12px;color:#16473e;font:600 15px/1.35 system-ui}
+.task19 p {margin:8px 0}
+.task19 button,#modal:has(.task19) #choices button {touch-action:manipulation;min-width:44px;min-height:44px;padding:6px 3px;font:600 14px/1.25 system-ui}
+#modal:has(.task19) #choices {display:flex;gap:5px;margin-top:8px}
+#modal:has(.task19) #choices button {flex:1;text-align:center}
+#modal:has(.task19) button:disabled {opacity:.55}
+.score19 {display:flex;gap:4px;justify-content:center}
+.score19 span {flex:1;max-width:57px;border-radius:8px;padding:7px 0;font-size:21px;border:2px solid transparent}
+.score19 small {display:block;color:inherit;font:600 12px system-ui}
+.task19 [data-note="0"],.task19 [data-drum="0"] {background:#155687;color:white}
+.task19 [data-note="1"],.task19 [data-drum="1"] {background:#ffd264;color:#503005}
+.task19 [data-note="2"],.task19 [data-drum="2"] {background:#993259;color:white}
+.score19 .past19 {opacity:.45}
+.score19 .now19 {outline:3px solid #163a2d;border-color:white;transform:translateY(-3px)}
+.pads19 {display:flex;gap:6px;flex-wrap:wrap}
+.task19 .pads19 button {flex:1 1 82px;min-height:76px;border-radius:14px;box-shadow:inset 0 -6px #0002}
+.task19 button:active {transform:translateY(2px)}
+.cabin19 {background:#fff8df;border:1px solid #b39762;border-radius:14px;padding:9px}
+.cabin19 strong {font:700 21px Georgia}
+.cabin19 div {color:#006848;font-size:18px}
+.groups19 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.groups19 button[aria-pressed=true] {background:#ffdf8a;color:#153a32;box-shadow:inset 0 0 0 2px #006848}
+@media (max-width:370px),(max-height:540px){
+  .task19,.task19 button,#modal:has(.task19) #choices button {font-size:12px}
+  .task19 {gap:6px}
+  .groups19 {gap:4px}
+  .score19 span {font-size:16px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #modal:open:has(.task19) {width:min(940px,97vw);max-width:97vw;max-height:99dvh;padding:5px;gap:2px}
+  #modal:open:has(.task19) #choices {margin:0}
+  .task19 {grid-template-columns:1fr 1fr}
+  .task19 .pads19 button {min-height:65px}
+  .cabin19 {padding:4px}
+}
+.beatMeter19 {margin:9px auto 0;height:6px;border-radius:4px;background:#d1c5a6;overflow:hidden}
+.beatMeter19 div {height:100%;background:#006848;transform-origin:left}
+.score19 [data-note="-"] {background:#fffaf0;color:#153a32;border-color:#968465}

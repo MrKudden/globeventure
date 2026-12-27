@@ -1,18 +1,18 @@
-#map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) {container-type:inline-size}
-:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin {
+#map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) {container-type:inline-size}
+:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin {
   width:clamp(34px,10.8cqw,56px);height:clamp(34px,10.8cqw,56px);min-height:0;
 }
-:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin span {width:max-content;max-width:min(165px,40cqw);white-space:normal;pointer-events:none}
-:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin[data-side=left] span {left:0;transform:none}
-:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin[data-side=right] span {left:auto;right:0;transform:none}
-:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin[data-above] span {top:auto;bottom:100%}
+:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin span {width:max-content;max-width:min(165px,40cqw);white-space:normal;pointer-events:none}
+:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin[data-side=left] span {left:0;transform:none}
+:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin[data-side=right] span {left:auto;right:0;transform:none}
+:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin[data-above] span {top:auto;bottom:100%}
 @container (max-width:480px) {
-  :is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin[data-status]:not([data-status="new"])::after {
+  :is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin[data-status]:not([data-status="new"])::after {
     width:15px;height:15px;right:-4px;top:-4px;font-size:10px
   }
 }
 @media (orientation:landscape) and (max-height:550px) {
-  :is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) .pin {width:clamp(34px,12dvh,48px);height:clamp(34px,12dvh,48px)}
+  :is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) .pin {width:clamp(34px,12dvh,48px);height:clamp(34px,12dvh,48px)}
 }
 .task15 {display:grid;gap:12px;text-align:center;font:600 14px/1.3 system-ui;color:#244e49}
 .task15 svg {width:100%;height:34px;display:block}
@@ -36,8 +36,8 @@
 #modal:has(.task15) #choices button {min-height:44px;text-align:center;touch-action:manipulation}
 #modal:has(.task15) button:disabled {opacity:.55}
 @media (max-width:540px) and (orientation:portrait) {
-  #map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  #map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap) ~ nav button {min-height:46px}
+  #map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap) ~ nav button {min-height:46px}
 }
 @media (orientation:landscape) and (max-height:550px) {
   #modal:open:has(.task15) {width:min(850px,96vw);max-width:96vw;padding:6px}

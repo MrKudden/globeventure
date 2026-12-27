@@ -202,7 +202,7 @@ with sync_playwright() as pw:
     print('Both shifts, wages, careers, records, daily limit, undo, retries and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0181') && !keys.includes('globeventure-0160') && !keys.includes('globeventure-0152')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0191') && !keys.includes('globeventure-0160') && !keys.includes('globeventure-0152')}")
     assert ev('''async()=>{
         const files=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
         return (await Promise.all(files.map(url=>caches.match(url)))).every(r=>r?.ok);
