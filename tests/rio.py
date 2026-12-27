@@ -1,0 +1,197 @@
+"""From repo root, run python tests/rio.py with Playwright and Chromium."""
+import functools
+import shutil
+import subprocess
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
+    p.set_default_timeout(4000)
+    errors = []
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
+    ev = p.evaluate
+
+    def old(route):
+        path = route.request.url.split('?')[0].removeprefix(url) or 'index.html'
+        if path.endswith(('.html','.js','.css')):
+            data = subprocess.check_output(['git','show',revision+':'+path])
+            mime={'html':'text/html','css':'text/css','js':'text/javascript'}[path.split('.')[-1]]
+            route.fulfill(body=data,content_type=mime+'; charset=utf-8')
+        else:
+            route.continue_()
+    p.route('**/*',old)
+    revision='cb3f0c3'
+    p.goto(url)
+    assert '0.18.1' in p.title()
+    ev("setup();$('startcity').value='New York';start();s.records.Broadway=4;s.career.Restaurang=70;save()")
+    previous=ev('JSON.stringify(s)')
+    ev("async()=>{const c=await caches.open('globeventure-0181');await c.add('./newyork-games.js?v=0181')}")
+    p.unroute('**/*',old)
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==previous
+    assert '0.19.0' in p.title()
+    p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
+    ev("""checkCity('Rio',{sights:rioSights,places:rioPlaces,jobs:rioJobs,startShift:rioShift,
+      mission1:'antonioQuest',mission2:'camilaQuest',work1:'rioSamba',work2:'rioLift',guide:'Antônios stadsarkiv',
+      shops:['Camilas gatukök','Strandkiosken i Rio','Rio vandrarhem'],cost:335,
+      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney','New York'],page:4,seal:'svg[aria-label="Rio de Janeiro, Brasilien"]'})""")
+    print('v0.18.1 save, 570 questions, 10 cities, 18 routes, stamp, icons, jobs, quests and economy OK')
+
+    def tap(selector):
+        p.locator(selector).first.tap()
+    def choose(i=0):
+        tap(f'#choices button:nth-child({i+1})')
+    def shift(samba):
+        name='Rafaels sambaskola' if samba else 'Beatriz linbanestation'
+        tap(f'[data-place="{name}"]')
+        choose(1)
+        choose()
+    def fit():
+        return ev("""() => [...document.querySelectorAll('.task19 button,#choices button')].every(b=>{
+            const r=b.getBoundingClientRect();
+            return r.height>=44 && r.width>=44 && r.top>=0 && r.bottom<=innerHeight &&
+              b.scrollWidth<=b.clientWidth && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        })""")
+    def samba_free():
+        choose(1)
+        # Match the visible symbols to the pads, ignoring rests.
+        score=p.locator('.score19 span').all_inner_texts()
+        for cell in score:
+            symbol=cell[-1]
+            if symbol!='–':
+                p.locator('.pads19 button').filter(has_text=symbol).tap()
+    def cabin():
+        for _ in range(10):
+            if p.locator('#choices button').last.is_enabled():
+                choose(2)
+                return
+            choose(1)
+            hint=p.locator('.cabin19 [role=status]').inner_text()
+            tap('[data-group="'+hint[-2]+'"]')
+        raise AssertionError('No plan')
+    ev("passport('pass',4)")
+    p.screenshot(path='/tmp/rio-pass.png')
+    ev('modal.close()')
+    earned=ev('s.earned')
+    shift(True)
+    # Intercept audio generation, leaving the actual Web Audio nodes connected.
+    ev("""() => {
+      window.hits=[];
+      const original=AudioContext.prototype.createOscillator;
+      AudioContext.prototype.createOscillator=function(){
+        const o=original.call(this),start=o.start.bind(o);
+        o.start=t=>{hits.push(o.frequency.value);start(t)};
+        return o;
+      };
+    }""")
+    choose()
+    assert p.locator('[data-drum]').first.is_disabled()
+    p.wait_for_function("!document.querySelector('[data-drum]').disabled",timeout=6000)
+    assert ev("hits.length>=8")
+    ev("sound12.set('muted',true);hits.length=0;[0,1,2].forEach(sound12.percussion)")
+    assert ev('hits.length===0')
+    for _ in range(5):
+        samba_free()
+        assert ev("$('title').textContent==='Rätt!'")
+        choose()
+    ev("modal.close();sound12.set('muted',false)")
+    shift(False)
+    for i in range(5):
+        if not i:
+            p.locator('[data-group]').filter(has_text='Praia').tap()
+            assert 'Fel mål' in p.locator('.cabin19 [role=status]').inner_text()
+            assert p.locator('#choices button').last.is_disabled()
+        if i==2:
+            for n in ['177','156']:
+                p.locator('[data-group]').filter(has_text=n).tap()
+            assert 'tungt' in p.locator('.cabin19 [role=status]').inner_text()
+            assert p.locator('#choices button').last.is_disabled()
+            choose()
+        cabin()
+        assert ev("$('title').textContent==='Rätt!'")
+        choose()
+    assert ev('s.earned')==earned+1200
+    assert ev("s.records.Sambaskolan===5 && s.records.Linbanan===5 && s.career.Kultur===100 && s.career.Industri===100")
+    ev("modal.close();rioShift('rioLift')")
+    assert 'Dagens pass' in p.locator('#body').inner_text()
+    ev("modal.close();s.time+=24;s.energy=s.food=100;render();save()")
+    shift(True)
+    first=ev("document.querySelector('[data-note]').dataset.note")
+    for _ in range(2):
+        tap(f'[data-drum="{1-int(first)}"]')
+    assert 'Nästa gång' in p.locator('#title').inner_text()
+    ev('modal.close()')
+    assert ev('s.earned')==earned+1200
+    # Drive a deterministic monotonic clock through both variants and all rests.
+    ev("""() => {
+      const now=performance.now;
+      let t=1000;
+      performance.now=()=>t;
+      const random=Math.random;
+      try{
+        for(let i=0;i<5;i++)for(const r of [0,.99]){
+          Math.random=()=>r;
+          let passed=false;
+          rioBeatRound(i,ok=>passed=ok);
+          for(const cell of document.querySelectorAll('[data-note]')){
+            const v=cell.dataset.note;
+            if(v!=='-')document.querySelector('[data-drum="'+v+'"]').click();
+            t+=[880,820,760,690,620][i];
+          }
+          if(!passed)throw Error('Timing '+i);
+        }
+      }finally{performance.now=now;Math.random=random;modal.close()}
+    }""")
+    # Enumerate independently and submit every valid plan, including both level-five solutions.
+    from itertools import combinations
+    for level,(goal,places,limit,groups) in enumerate(ev('rioLoads')):
+        plans=[plan for n in range(1,len(groups)+1) for plan in combinations(groups,n)
+               if all(g[0]==goal for g in plan) and sum(g[1] for g in plan)==places and sum(g[2] for g in plan)<=limit]
+        assert len(plans)==[1,1,1,1,2][level]
+        for plan in plans:
+            ev(f'window.ok=false;rioCabinRound({level},v=>window.ok=v)')
+            for _,_,kg in plan:
+                p.locator('[data-group]').filter(has_text=str(kg)+' kg').tap()
+            choose(2)
+            assert ev('window.ok')
+            ev('modal.close()')
+    print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
+    ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+    p.wait_for_function('navigator.serviceWorker.controller!==null')
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0190') && !keys.includes('globeventure-0181')}""")
+    p.context.set_offline(True)
+    p.reload()
+    p.click('#resume')
+    assert ev("s.city==='Rio' && s.antonioQuest && s.camilaQuest && s.records.Linbanan===5")
+    for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.rioList .pin[data-city=Rio]').length===14")
+        p.screenshot(path=f'/tmp/rio-{w}.png')
+        for game in ['rioBeatRound','rioCabinRound']:
+            ev(f'{game}(4,()=>true)')
+            p.screenshot(path=f'/tmp/{game}-{w}.png')
+            assert fit(),(w,game)
+            if game=='rioBeatRound':
+                samba_free()
+            else:
+                cabin()
+            ev('modal.close()')
+    ev("localStorage.removeItem(key);home();setup();$('startcity').value='Rio';start()")
+    assert ev("s.city==='Rio' && s.cities.length===1")
+    assert not errors,errors
+    print('Offline upgrade, resume, five touch layouts and new game OK')
+    browser.close()
+server.shutdown()
