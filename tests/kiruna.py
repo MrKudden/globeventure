@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.20.1' in p.title()
+    assert '0.21.0' in p.title()
     assert not errors,errors
     ev("""() => {
       const old=s.cities;
@@ -177,7 +177,7 @@ with sync_playwright() as pw:
     print('Mine and ice shifts, invalid route, undo, records, career, pay and daily limits OK')
     ev("async()=>{save();await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0201')&&!keys.includes('globeventure-0191')&&!keys.includes('globeventure-0200')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0210')&&!keys.includes('globeventure-0191')&&!keys.includes('globeventure-0200')}""")
     p.context.set_offline(True)
     p.reload()
     p.click('#resume')
