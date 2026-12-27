@@ -1,28 +1,3 @@
-/* Development directory, removed when the original map is available. */
-#map.rioList {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
-  gap:10px;padding:12px;overflow:auto;align-content:start;width:100%;max-height:62dvh;max-width:980px;
-  box-sizing:border-box;scroll-padding:8px;
-}
-#map.rioList>img {display:none}
-#map.rioList .pin[data-city="Rio"] {
-  position:static;transform:none;width:auto;height:auto;min-height:56px;display:flex;
-  align-items:center;gap:6px;padding:6px;color:#244e49;text-align:left;border-radius:10px;
-  background:#fff7dc;border:1px solid #b69158
-}
-#map.rioList .pin[data-city="Rio"]:is(:focus,:hover,:active) {background:#ffe5af}
-#map.rioList .pin img {width:27px;height:27px}
-#map.rioList .pin span {
-  position:static;display:block;white-space:normal;transform:none;padding:0;overflow-wrap:anywhere;
-  color:inherit;background:none;font:600 13px/1.3 system-ui
-}
-#map.rioList .pin[data-status]::after {display:none}
-@media (max-width:540px) and (orientation:portrait) {
-  #map.rioList {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
-  #map.rioList .pin span {font-size:12px}
-  #map.rioList ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  #map.rioList ~ nav button {min-height:46px}
-}
 .task19 {display:grid;align-items:center;text-align:center;gap:12px;color:#16473e;font:600 15px/1.35 system-ui}
 .task19 p {margin:8px 0}
 .task19 button,#modal:has(.task19) #choices button {touch-action:manipulation;min-width:44px;min-height:44px;padding:6px 3px;font:600 14px/1.25 system-ui}

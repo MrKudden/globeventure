@@ -37,19 +37,71 @@ with sync_playwright() as pw:
     assert '0.18.1' in p.title()
     ev("setup();$('startcity').value='New York';start();s.records.Broadway=4;s.career.Restaurang=70;save()")
     previous=ev('JSON.stringify(s)')
-    ev("async()=>{const c=await caches.open('globeventure-0181');await c.add('./newyork-games.js?v=0181')}")
+    revision='01a8e40'
+    p.reload()
+    p.click('#resume')
+    assert ev('JSON.stringify(s)')==previous
+    ev("s.city='Rio';s.cities.push('Rio');s.records.Linbanan=4;save()")
+    previous=ev('JSON.stringify(s)')
+    ev("async()=>{await caches.open('globeventure-0190');const c=await caches.open('globeventure-0181');await c.add('./newyork-games.js?v=0181')}")
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.19.0' in p.title()
+    assert '0.19.1' in p.title()
+    assert ev("$('city').src.endsWith('/rio.webp')")
+    ev("s.city='New York';s.cities=['New York'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
     ev("""checkCity('Rio',{sights:rioSights,places:rioPlaces,jobs:rioJobs,startShift:rioShift,
       mission1:'antonioQuest',mission2:'camilaQuest',work1:'rioSamba',work2:'rioLift',guide:'Antônios stadsarkiv',
       shops:['Camilas gatukök','Strandkiosken i Rio','Rio vandrarhem'],cost:335,
-      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney','New York'],page:4,seal:'svg[aria-label="Rio de Janeiro, Brasilien"]'})""")
+      oldCities:['Stockholm','London','Paris','Rom','Kairo','Tokyo','Bangkok','Sydney','New York'],page:4,seal:'img[src$="stampRio.webp"]'})""")
     print('v0.18.1 save, 570 questions, 10 cities, 18 routes, stamp, icons, jobs, quests and economy OK')
 
+    def inspect_rio(w,h):
+        p.set_viewport_size(dict(width=w,height=h))
+        ev("modal.close(); $('log').textContent='';document.activeElement.blur()")
+        ev("async()=>await $('city').decode()")
+        assert ev("""() => {
+          const map=$('city').getBoundingClientRect();
+          const buttons=[...document.querySelectorAll('.rioMap .pin[data-city="Rio"]')];
+          const points=buttons.map(b=>b.getBoundingClientRect());
+          return $('city').src.endsWith('/rio.webp') && points.length===14 &&
+            points.every((a,i)=>a.left>=map.left && a.right<=map.right && a.top>=map.top && a.bottom<=map.bottom &&
+            a.width>=34 && points.slice(i+1).every(b=>Math.hypot(a.x-b.x,a.y-b.y)>=a.width));
+        }"""), (w,h)
+        p.screenshot(path=f'/tmp/rio-map-{w}.png')
+        pins=p.locator('.pin[data-city="Rio"]:visible')
+        titles=['Kristusstatyn','Sockertoppen','Copacabana','Escadaria Selarón','Maracanãstadion','Jardim Botânico','Rafael Costa','Beatriz Almeida','Antônio Ferreira','Camila Santos','Camilas gatukök','Strandkiosken i Rio','Vandrarhem','Världsatlas']
+        for i,title in enumerate(titles):
+            b=pins.nth(i)
+            if w<=844:
+                b.tap()
+            else:
+                b.click()
+            assert ev("$('title').textContent")==title,(w,h,title)
+            if 6<=i<=9:
+                art=['rafaelCosta','beatrizAlmeida','antonioFerreira','camilaSantos'][i-6]
+                assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/'+art+'.webp')
+                p.screenshot(path=f'/tmp/{art}-{w}.png')
+            ev('modal.close()')
+        ev("passport('pass',4)")
+        ev("""async()=>await document.querySelector('img[src$="stampRio.webp"]').decode()""")
+        p.screenshot(path=f'/tmp/stampRio-{w}.png')
+        ev("""() => {
+          const saveState=JSON.stringify(s);
+          s.cash+=6000;
+          for(const city of ['Kairo','Rio']){
+            modal.close();routes(city);
+            for(let step=0;step<3;step++) $('choices').firstChild.click();
+          }
+          s=JSON.parse(saveState);render();
+        }""")
+        assert ev("async()=>{const img=$('body').querySelector('img');await img.decode();return img.src}").endswith('/arrivalRio.webp')
+        p.screenshot(path=f'/tmp/arrivalRio-{w}.png')
+        ev("modal.close()")
+
+    inspect_rio(390,844)
     def tap(selector):
         p.locator(selector).first.tap()
     def choose(i=0):
@@ -89,7 +141,13 @@ with sync_playwright() as pw:
     shift(True)
     # Intercept audio generation, leaving the actual Web Audio nodes connected.
     ev("""() => {
-      window.hits=[];
+      window.hits=[];window.sync=[];
+      const drum=sound12.percussion;
+      sound12.percussion=id=>{
+        const note=document.querySelector('.now19');
+        sync.push([performance.now(),id,Number(note?.dataset.note)]);
+        drum(id);
+      };
       const original=AudioContext.prototype.createOscillator;
       AudioContext.prototype.createOscillator=function(){
         const o=original.call(this),start=o.start.bind(o);
@@ -101,11 +159,16 @@ with sync_playwright() as pw:
     assert p.locator('[data-drum]').first.is_disabled()
     p.wait_for_function("!document.querySelector('[data-drum]').disabled",timeout=6000)
     assert ev("hits.length>=8")
+    beats=ev('sync')
+    assert len(beats)==4 and all(i==j for _,i,j in beats),beats
+    jitter=max(abs(t-beats[0][0]-880*k) for k,(t,_,_) in enumerate(beats))
+    print('Preview max deviation (ms)',jitter)
+    assert jitter<100
     ev("sound12.set('muted',true);hits.length=0;[0,1,2].forEach(sound12.percussion)")
     assert ev('hits.length===0')
     for _ in range(5):
         samba_free()
-        assert ev("$('title').textContent==='Rätt!'")
+        assert ev("$('title').textContent==='Rätt!'"),(errors,p.locator("#modal").inner_text())
         choose()
     ev("modal.close();sound12.set('muted',false)")
     shift(False)
@@ -121,7 +184,7 @@ with sync_playwright() as pw:
             assert p.locator('#choices button').last.is_disabled()
             choose()
         cabin()
-        assert ev("$('title').textContent==='Rätt!'")
+        assert ev("$('title').textContent==='Rätt!'"),(errors,p.locator("#modal").inner_text())
         choose()
     assert ev('s.earned')==earned+1200
     assert ev("s.records.Sambaskolan===5 && s.records.Linbanan===5 && s.career.Kultur===100 && s.career.Industri===100")
@@ -135,6 +198,13 @@ with sync_playwright() as pw:
     assert 'Nästa gång' in p.locator('#title').inner_text()
     ev('modal.close()')
     assert ev('s.earned')==earned+1200
+    ev("window.timed=false;rioBeatRound(0,ok=>window.timed=ok)")
+    for i in range(4):
+        if i:
+            p.wait_for_function("document.querySelector('.samba19 strong').textContent.startsWith('Slå nu')")
+        tap('[data-drum="'+ev("document.querySelector('.now19').dataset.note")+'"]')
+    assert ev('timed')
+    ev('modal.close()')
     # Drive a deterministic monotonic clock through both variants and all rests.
     ev("""() => {
       const now=performance.now;
@@ -171,15 +241,15 @@ with sync_playwright() as pw:
     print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0190') && !keys.includes('globeventure-0181')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0191') && !keys.includes('globeventure-0190') && !keys.includes('globeventure-0181')}""")
     p.context.set_offline(True)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Rio' && s.antonioQuest && s.camilaQuest && s.records.Linbanan===5")
     for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.rioList .pin[data-city=Rio]').length===14")
-        p.screenshot(path=f'/tmp/rio-{w}.png')
+        assert ev("document.body.scrollWidth<=innerWidth && document.querySelectorAll('.rioMap .pin[data-city=Rio]').length===14")
+        inspect_rio(w,h)
         for game in ['rioBeatRound','rioCabinRound']:
             ev(f'{game}(4,()=>true)')
             p.screenshot(path=f'/tmp/{game}-{w}.png')

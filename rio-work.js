@@ -275,7 +275,7 @@ Sex platser är bokade och en person avbokar. Hur många platser blir lediga om 
 
 Två grupper väger 150 och 145 kg. Hur stor är deras sammanlagda vikt?|295 kg
 Kabinens gräns är 390 kg och 230 kg är valda. Hur mycket vikt återstår?|160 kg
-Tre lika tunga bagage väger 15 kg vardera. Hur mycket väger de totalt?|45 kg
+Tre väskor väger 15 kg vardera. Hur mycket väger de totalt?|45 kg
 En grupp på 225 kg får en extra väska på 15 kg. Ny vikt?|240 kg
 Hur mycket väger två resenärer på 68 och 77 kg tillsammans?|145 kg
 
@@ -287,9 +287,9 @@ Vad väger fem väskor på 5 kg styck?|25 kg
 
 Vilken av grupperna passar exakt i två lediga platser med 150 kg kvar?|2 personer, 145 kg
 Vilken grupp fyller en ensam plats med 80 kg kvar?|1 person, 75 kg
-Vilken grupp fyller tre platser med en viktmarginal på 225 kg?|3 personer, 220 kg
+Vilken grupp fyller tre platser och väger högst 225 kg?|3 personer, 220 kg
 Fyra platser ska fyllas och 300 kg återstår. Vilken grupp kan tas med?|4 personer, 290 kg
-Vilken grupp passar exakt när fem platser och 390 kg återstår?|5 personer, 380 kg
+Vilken grupp fyller alla fem platser utan att överskrida 390 kg?|5 personer, 380 kg
 
 Vilket är bästa valet om två platser till Urca måste fyllas med högst 170 kg?|Urca, 2 personer, 150 kg
 En enda passagerare till Praia ryms med 75 kg kvar. Vem väljer du?|Praia, 1 person, 70 kg

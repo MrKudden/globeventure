@@ -47,6 +47,7 @@ function rioBeatRound(round,submit){
   }
   function tick(){
     if(!modal.open||!root.isConnected)return;
+    if(document.hidden){reset('Pausad · Börja om från ruta 1');return}
     const elapsed=performance.now()-origin;
     const position=Math.floor(elapsed/pulse);
     meter.style.transform='scaleX('+((elapsed%pulse)/pulse)+')';
@@ -61,8 +62,8 @@ function rioBeatRound(round,submit){
     }else{
       const next=beats[progress],delta=elapsed-next.i*pulse;
       if(delta>pulse*.48){miss('För sent');return}
-      const ready=delta>=-pulse*.48;
-      mark(ready?next.i:position);
+      const ready=delta>=-100;
+      mark(ready?next.i:Math.max(position,beats[progress-1].i));
       announce((ready?'Slå nu · ':pattern[position]==='-'?'Vila · sedan ':'Vänta · sedan ')+label(next.id));
     }
     frame=requestAnimationFrame(tick);
@@ -76,7 +77,15 @@ function rioBeatRound(round,submit){
     stop();
     if(!submit(false,reason+'. '+explanation)) reset(reason+'. Försök igen från ruta 1.');
   }
-  for(const pad of pads)pad.onclick=()=>{
+  for(const pad of pads){
+    // Respond on contact and suppress the synthetic click after a touch.
+    pad.addEventListener('touchstart',e=>{
+      e.preventDefault();
+      if(!pad.disabled && e.touches.length===1)strike(pad);
+    },{passive:false});
+    pad.onclick=()=>strike(pad);
+  }
+  function strike(pad){
     if(playing||progress>=beats.length)return;
     const next=beats[progress],now=performance.now();
     if(+pad.dataset.drum!==next.id){miss('Välj '+rioDrums[next.id]+' på ruta '+(next.i+1));return}
@@ -86,7 +95,7 @@ function rioBeatRound(round,submit){
     sound12.percussion(next.id);progress++;
     if(progress===beats.length){stop();submit(true,explanation);return}
     if(free){mark(beats[progress].i);status.textContent='Nästa · '+label(beats[progress].id)}
-    else if(!frame)tick();
+    else {stop();tick()}
   };
   reset();
 }

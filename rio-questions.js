@@ -30,7 +30,7 @@ Vilken månad nådde den portugisiska expeditionen Guanabarabukten 1502?|Januari
 Under vilken månad firas Rios grundande den första dagen?|Mars
 Vilken månad infaller Brasiliens nationaldag den sjunde?|September
 I vilken månad börjar den astronomiska vintern i Rio?|Juni
-Under vilken månad firas jul mitt i Rios sommar?|December
+I vilken månad firas jul i början av Rios astronomiska sommar?|December
 
 Vilket år grundades staden São Sebastião do Rio de Janeiro?|1565
 När blev Rio huvudstad i det portugisiska kolonialväldets Brasilien?|1763
@@ -227,8 +227,8 @@ Vad heter en dekorerad kakelplatta ofta på portugisiska?|Azulejo|Janela|Rua
 Vad kallas konsten att lägga bilder av små bitar?|Mosaik|Gravyr|Akvarell
 Vilken färg är särskilt framträdande längs trappans sidor?|Röd|Grå|Beige
 Vilka färger från Brasiliens flagga använde han tidigt i projektet?|Grönt, gult och blått|Rött, vitt och svart|Orange, rosa och lila
-Hur många steg brukar anges för trappan?|215|21|815
-Hur lång är trappan ungefär längs sträckningen?|125 meter|12 meter|1 250 meter
+Vad heter ett enskilt trappsteg på portugisiska?|Degrau|Praia|Ponte
+Vilken typ av väg är Escadaria Selarón i första hand?|En gångförbindelse i en sluttning|En motorväg längs kusten|En cykeltunnel under bukten
 Ungefär hur många kakelplattor brukar verket beskrivas ha?|Omkring 2 000|Omkring 20|Över en miljon
 Hur kom plattor från många länder till platsen?|Besökare bidrog med kakel|Alla plattor kom från ett enda lokalt hus|De växte fram ur berggrunden
 Varför förändrades trappans utseende under konstnärens liv?|Han bytte och lade till plattor efter hand|Hela trappan flyttades varje år|Färgen kom bara från projektioner
@@ -250,9 +250,9 @@ Vilket lag besegrade Brasilien i den avgörande VM-matchen 1950?|Uruguay|Argenti
 Vad blev resultatet för Uruguay mot Brasilien i den matchen?|2–1|1–0|4–2
 Varför var matchen 1950 formellt ingen vanlig utslagsfinal?|VM avgjordes i en slutgrupp|Det var en träningsmatch|Turneringen avbröts
 Vad kallas Brasiliens omskrivna förlust på Maracanã 1950?|Maracanazo|Fla-Flu|Mineirazo
-Vilket år spelades herrarnas VM-final åter på Maracanã efter 1950?|2014|1994|2002
+Vilket år stod Maracanã värd för herrarnas VM-final i fotboll under 2000-talet?|2014|1994|2002
 Vilken nation vann herrarnas VM-final här 2014?|Tyskland|Brasilien|Spanien
-Vilken nation mötte Tyskland i VM-finalen 2014?|Argentina|Nederländerna|Uruguay
+Vilket sydamerikanskt lag förlorade VM-finalen 2014 efter förlängning?|Argentina|Nederländerna|Uruguay
 Vem gjorde segermålet i VM-finalen 2014?|Mario Götze|Lionel Messi|Neymar
 När kom det enda målet i VM-finalen 2014?|I förlängningen|I första halvlek|I en straffläggning
 Vilka klubbar spelar derbyt Fla-Flu?|Flamengo och Fluminense|Botafogo och Vasco|Santos och Palmeiras
