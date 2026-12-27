@@ -55,6 +55,7 @@ with sync_playwright() as pw:
             return dict(x=r['x']+r['width']/2,y=r['y']+r['height']/2,id=1)
         match='[data-bin="'+fish.get_attribute('data-type')+'"]'
         target=center(p.locator('[data-bin]:not('+match+')').first if mode=='bad' else p.locator(match))
+        assert fish.bounding_box()['height']>=44
         touch('Start',center(fish))
         assert p.locator('.held').count()
         touch('Move',target)
@@ -74,6 +75,14 @@ with sync_playwright() as pw:
     ev('port()')
     p.get_by_text('Börja sortera').tap()
     start=ev('performance.now()')
+    assert not p.locator('[data-bin] img').count()
+    def travel():
+        return ev("parseFloat(document.querySelector('[data-belt]').style.getPropertyValue('--travel'))/innerWidth")
+    def speed():
+        t,x=ev('performance.now()'),travel()
+        p.wait_for_timeout(800)
+        return (travel()-x)*1000/(ev('performance.now()')-t)
+    early=speed()
     for i in range(10):
         drop('good')
         assert p.locator('[data-stat=streak]').inner_text()==str(i+1)
@@ -83,7 +92,11 @@ with sync_playwright() as pw:
         assert ev("""[...document.querySelectorAll('[data-bin],.harbour23 header')].every(e=>{
           const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})""")
     print('Ten correct, five layouts OK')
-    p.wait_for_function('s.cash>3000',timeout=46000)
+    p.wait_for_function("Number(document.querySelector('[data-stat=seconds]').textContent)<=6",timeout=42000)
+    late=speed()
+    print('Belt widths per second',early,late)
+    assert .12<early<.18 and late>early*1.35
+    p.wait_for_function('s.cash>3000',timeout=9000)
     assert 44500<ev('performance.now()')-start<46500
     result=[3310,earned+310,time+4,80,88,xp+50,85,10,10]
     assert ev(state)==result,ev(state)
@@ -94,6 +107,12 @@ with sync_playwright() as pw:
     assert ev(state)==result
     ev('fishShift()')
     p.wait_for_selector('.cargo')
+    assert ev('''async()=>Promise.all(['salmon','herring','cod','belt','belt-full','stockholm-harbour','crate'].map(async name=>{
+        const url='assets/sorting/'+name+'.webp'
+        const cache=await caches.open('globeventure-0231')
+        if(!await cache.match(url))throw Error(url)
+        const img=new Image();img.src=url;await img.decode();return img.naturalWidth
+    }))''')==[320,320,320,128,1500,1920,560]
     assert not errors,errors[:3]
     print('45 seconds, payout, career, records, offline OK')
     browser.close()

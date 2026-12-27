@@ -1,6 +1,6 @@
 .catchGuide{display:flex;gap:4px;text-align:center;margin:8px 0;font-weight:bold;color:#244e49}
 .catchGuide span{flex:1;min-width:0;background:#fffae8;border:1px solid #d6bc8b;border-radius:10px}
-#modal .catchGuide img{display:block;width:100%;height:clamp(34px,7dvh,58px)}
+#modal .catchGuide img{object-fit:contain;display:block;width:100%;height:clamp(34px,7dvh,58px)}
 #modal:open:has(.harbour23){
   --left23:max(10px,env(safe-area-inset-left));
   --right23:max(10px,env(safe-area-inset-right));
@@ -15,10 +15,10 @@
   right:var(--right23);height:44px;width:44px;border-radius:50%;background:#143c39
 }
 .harbour23{
-  --fishWidth:clamp(60px,14vw,144px);
-  height:100%;display:grid;grid-template-rows:auto 1fr clamp(78px,27dvh,152px) clamp(118px,37dvh,238px);
+  --fishWidth:clamp(68px,16vw,188px);
+  height:100%;display:grid;grid-template-rows:auto 1fr clamp(72px,24dvh,180px) clamp(102px,34dvh,246px);
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
-  color:#fff9dd;background:#193f44;font:600 clamp(13px,1.9vw,20px)/1.2 system-ui
+  color:#fff9dd;background:#193f44 url(assets/sorting/stockholm-harbour.webp) center top /100% 68% no-repeat;font:600 clamp(13px,1.9vw,20px)/1.2 system-ui
 }
 .harbour23 header{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;
   min-height:calc(var(--bar23) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(var(--right23) + 52px) 0 var(--left23);
@@ -30,38 +30,38 @@
 .combo23{color:#ffda8a}
 .quay23{
   min-height:0;display:flex;align-items:start;justify-content:space-between;
-  background:linear-gradient(#102e331a,transparent 65%,#032a3266),url(assets/arrivalStockholm.webp) center 55% /cover;
+
   padding:clamp(5px,2vh,18px) var(--right23) 0 var(--left23)
 }
 .quay23 span,.quay23 output:not(:empty){border-radius:8px;background:#123934ee;color:#fff4d6;padding:6px 12px;box-shadow:0 2px 6px #0004}
 .quay23 output.good:not(:empty){background:#215a3d;color:#ffdd85}
 .quay23 output.bad:not(:empty){background:#873a24}
-.machine23{background:linear-gradient(#f5d08a,#573e31 7%,#253835 12% 90%,#926236 94%,#f1bc72);
-  padding:clamp(7px,2.2dvh,14px) 0;min-height:0}
-.harbour23 [data-belt]{height:100%;position:relative;overflow:hidden;background:#597172 url(assets/sorting/belt.svg) repeat-x var(--travel,0px) center / 56px 100%}
-.harbour23 .cargo{position:absolute;top:50%;left:0;display:grid;place-items:center;touch-action:none;
-  width:var(--fishWidth);height:min(100%,max(52px,var(--fishWidth)*.54));background:none;border:0;
+.machine23{min-height:0;position:relative;background:#322e2b;box-shadow:0 4px 7px #24140999}
+.harbour23 [data-belt]{height:100%;position:relative;overflow:hidden;background:url(assets/sorting/belt-full.webp) round no-repeat center bottom / auto 72%}
+.harbour23 [data-belt]::before{content:"";position:absolute;inset:0 0 36%;background:url(assets/sorting/belt.webp) repeat-x var(--travel,0px) top / auto 247%}
+.harbour23 .cargo{position:absolute;top:32%;left:0;display:grid;place-items:center;touch-action:none;
+  width:var(--fishWidth);height:64%;min-height:48px;background:none;border:0;
   padding:0;box-shadow:none;cursor:grab;will-change:transform}
 .harbour23 .cargo.held{opacity:.18}
 .harbour23 .cargo.floating{position:fixed;top:0;left:0;pointer-events:none;z-index:6}
-#modal .harbour23 img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px #fff7da) drop-shadow(0 4px 3px #24190daa)}
+#modal .harbour23 img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 1px #fff7da) drop-shadow(0 4px 3px #24190daa)}
 .harbour23 .floating img{transform:translateY(-10px) scale(1.09)}
 .crates23{display:flex;align-items:center;justify-content:space-evenly;gap:2vw;min-height:0;
-  background:linear-gradient(#301a11aa,transparent 30%),repeating-linear-gradient(3deg,#724529 0 2px,#945d34 3px 6px,#b27849 8px 35px,#693b22 36px 38px);
+  background:url(assets/sorting/stockholm-harbour.webp) center bottom /100% 530% no-repeat;
   padding:3px var(--right23) max(4px,env(safe-area-inset-bottom)) var(--left23)}
 .crates23 [data-bin]{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;
-  background:url(assets/sorting/crate.svg) center/100% 100% no-repeat;height:100%;max-width:420px;min-width:0;
+  background:url(assets/sorting/crate.webp) center/100% 100% no-repeat;height:100%;max-width:480px;min-width:0;
   filter:drop-shadow(1px 4px 3px #29160299);border-radius:12px}
-#modal .crates23 img{height:55%;width:74%;max-width:185px}
-.crates23 b{background:#fff0c8;color:#412b1e;padding:2px 12%;border:2px solid #80512a;border-radius:5px;font:bold clamp(17px,3vw,30px) Georgia}
+.crates23 b{position:relative;top:17%;background:#fff0c8;color:#412b1e;padding:2px 12%;border:2px solid #80512a;border-radius:5px;font:bold clamp(17px,2.65vw,30px) Georgia}
 .crates23 .over{outline:3px solid #ffeb99;outline-offset:-4px;filter:brightness(1.18)}
 @media(max-width:750px){.harbour23 header strong{display:none}}
 @media(orientation:portrait){
   .harbour23{grid-template-rows:auto 1fr min(22dvh,130px) min(33dvh,208px);--fishWidth:clamp(54px,19vw,108px)}
   .harbour23 header{display:grid;grid-template-columns:repeat(3,auto);padding-bottom:5px;row-gap:2px}
   .harbour23 header strong{display:block;grid-column:span 2}
+  .harbour23{background-size:auto 78%}
   .crates23{gap:2px}
-  .crates23 [data-bin]{max-height:160px}
+  .crates23 [data-bin]{max-height:23vw}
 }
-@media(prefers-reduced-motion:reduce){.harbour23 [data-belt]{background-position:0 center}}
-.motionoff .harbour23 [data-belt]{background-position:0 center}
+@media(prefers-reduced-motion:reduce){.harbour23 [data-belt]::before{background-position:0 top}}
+.motionoff .harbour23 [data-belt]::before{background-position:0 top}

@@ -3,7 +3,7 @@ const fishTypes=[
   {id:'cod',label:'Torsk'},
   {id:'herring',label:'Sill'}
 ];
-const fishArt=type=>`<img draggable="false" alt="" src="assets/sorting/${type.id}.svg">`;
+const fishArt=type=>`<img draggable="false" alt="" src="assets/sorting/${type.id}.webp">`;
 function port(){
   show('Mats Sjöberg',pic('mats')+`
     <p>Dra fisken från bandet till lådan med samma fisk. Du har 45 sekunder. Bandet går allt snabbare.</p>
@@ -26,7 +26,7 @@ function fishShift(){
     </header>
     <div class="quay23"><span>Rekord · ${record}</span><output aria-live="polite"></output></div>
     <div class="machine23"><div data-belt></div></div>
-    <div class="crates23">${fishTypes.map(t=>`<div data-bin="${t.id}">${fishArt(t)}<b>${t.label}</b></div>`).join('')}</div>
+    <div class="crates23">${fishTypes.map(t=>`<div data-bin="${t.id}"><b>${t.label}</b></div>`).join('')}</div>
   </section>`,[]);
   const root=$('body').firstElementChild,output=root.querySelector('output');
   const stats=[...root.querySelectorAll('[data-stat]')];
@@ -38,7 +38,14 @@ function fishShift(){
       if(!['good','bad','miss'].includes(event))return;
       const combo=score.streak>0&&score.streak%5===0;
       if(combo)bonus+=5;
-      if(bin)sound12.effect(event==='good'?'sort':'wrong');
+      if(bin){
+        sound12.effect(event==='good'?'sort':'wrong');
+        if(!document.querySelector('.motionoff')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          const motion=event==='good'?['none','translateY(3px) scale(.98)','none']
+                                    :['none','translateX(-4px)','translateX(3px)','none'];
+          bin.animate(motion.map(transform=>({transform})),{duration:230,easing:'ease-out'});
+        }
+      }
       output.textContent=combo?'★ '+score.streak+' i rad · +5 kr':event==='good'?'✓ +25 kr':event==='bad'?'Fel låda':'Missad';
       output.className=event;
       clearTimeout(fade);

@@ -73,6 +73,7 @@ function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
       const r=el.getBoundingClientRect();
       const ghost=document.createElement('div');
       ghost.className='cargo floating';
+      ghost.style.height=r.height+'px';
       ghost.innerHTML=el.innerHTML;
       ghost.setAttribute('aria-hidden','true');
       root.append(ghost);
