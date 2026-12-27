@@ -3,7 +3,7 @@ const atlas=(()=>{
   const reduced=()=>!motionEnabled09||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const money=n=>n.toLocaleString('sv-SE')+' kr';
   const name=n=>n==='Rio'?'Rio de Janeiro':n;
-  const arrival={Stockholm:'map',London:'arrival',Paris:'arrivalParis',Rom:'arrivalRome',Kairo:'arrivalCairo',Tokyo:'arrivalTokyo',
+  const arrival={Stockholm:'arrivalStockholm',London:'arrival',Paris:'arrivalParis',Rom:'arrivalRome',Kairo:'arrivalCairo',Tokyo:'arrivalTokyo',
     Bangkok:'arrivalBangkok',Sydney:'arrivalSydney','New York':'arrivalNewYork',Rio:'arrivalRio',Kiruna:'arrivalKiruna'};
   const classic={
     Stockholm:['Stadshuset · Kungliga slottet · Vasamuseet','Museivärd · Köksbiträde · Fiskhamnen','Elias fotograf · Noras antikaffär'],
@@ -386,7 +386,7 @@ const atlas=(()=>{
       if(done||!modal.open||!root.isConnected)return;
       done=true;
       finish('Välkommen till '+to+'!',{title:'Välkommen till '+to+'!',message:'En ny plats väntar på dig.',
-        image:to==='Stockholm'?null:arrival[to],
+        image:arrival[to],
         rows:[['Resa',from+' → '+to],['Färdsätt',mode],['Kostnad',cost+' kr'],['Restid',hours+' timmar'],['Energi',s.energy],['Mättnad',s.food]]});
     }
     show('På väg till '+name(to),`<div id="travelanim" class="journey21"><canvas></canvas><img src="${A['i'+transport(mode)]}" alt="${mode}"><b>${name(from)} → ${name(to)}</b></div>`,[['Hoppa över',arrive]]);

@@ -50,12 +50,29 @@ with sync_playwright() as pw:
       }finally{show=original;confirmTrip=confirm;s.city=origin}
       return result;
     }""")
-    ev("async()=>{await caches.open('globeventure-0201')}")
+    revision='865e7ee'
+    p.reload()
+    p.click('#resume')
+    assert '0.21.0' in p.title() and ev('JSON.stringify(s)')==previous
+    ev("passport()")
+    assert p.locator('.cityseal:not(.locked) svg[aria-label="Stockholm"]').count()==1
+    ev("async()=>{await caches.open('globeventure-0201');await caches.open('globeventure-0210')}")
+
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.21.0' in p.title()
+    assert '0.21.1' in p.title()
+    def check_art(selector,key,dims):
+        img=p.locator(selector).first
+        assert img.get_attribute('src').endswith('/'+key+'.webp')
+        assert img.evaluate('async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}')==dims
+        img.wait_for(state="visible")
+    ev("passport()")
+    check_art('.cityseal .stampart','stampStockholm',[420,280])
+    p.screenshot(path='/tmp/stockholm-pass.png')
+    ev("modal.close()")
+    assert ev('JSON.stringify(s)')==previous
     offers=ev("""() => Object.fromEntries(playableCities.flatMap(a=>playableCities.filter(b=>a!==b)
       .map(b=>[a+'/'+b,travelOptions(a,b)])))""")
     assert len(offers)==110 and offers==old_offers
@@ -166,11 +183,27 @@ with sync_playwright() as pw:
     print('Three modes, 11 cards, train booking, animation, reduced motion and low balance OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0210')&&!keys.includes('globeventure-0201')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0211')&&!keys.includes('globeventure-0210')&&!keys.includes('globeventure-0201')}""")
     p.context.set_offline(True)
     p.reload();p.click('#resume');ev("world()")
     p.select_option('.atlasPicker','London');tap('.atlasGo');tap('.fare21');tap('#choices button')
     assert ev("s.city==='London'&&s.trips.length===3")
+    def to_stockholm():
+        ev('modal.close();world()')
+        p.select_option('.atlasPicker','Stockholm')
+        check_art('.hero21 img','arrivalStockholm',[1400,788])
+        p.screenshot(path='/tmp/stockholm-card.png')
+        tap('.atlasGo');tap('.fare21');tap('#choices button')
+        check_art('.result img','arrivalStockholm',[1400,788])
+        p.screenshot(path='/tmp/stockholm-arrival.png')
+        assert ev("s.city==='Stockholm' && s.cities.filter(c=>c==='Stockholm').length===1 && $('city').src.endsWith('/map.webp')")
+        ev("modal.close();passport()")
+        check_art('.cityseal .stampart','stampStockholm',[420,280])
+    to_stockholm()
+    ev("modal.close();localStorage.removeItem(key);home();setup();$('startcity').value='London';start();s.cash=5000;passport()")
+    assert not p.locator('img[src$="stampStockholm.webp"]').count()
+    to_stockholm()
+    print('Stockholm legacy stamp, locked stamp, offline card, return and first arrival OK')
     assert not errors,errors
     print('Offline atlas, cache upgrade and offline booking OK')
     browser.close()
