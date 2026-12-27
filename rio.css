@@ -27,8 +27,8 @@
   .score19 span {font-size:16px}
 }
 @media (orientation:landscape) and (max-height:540px){
-  #modal:open:has(.task19) {width:min(940px,97vw);max-width:97vw;max-height:99dvh;padding:5px;gap:2px}
-  #modal:open:has(.task19) #choices {margin:0}
+  #modal[open]:has(.task19) {width:min(940px,97vw);max-width:97vw;max-height:99dvh;padding:5px;gap:2px}
+  #modal[open]:has(.task19) #choices {margin:0}
   .task19 {grid-template-columns:1fr 1fr}
   .task19 .pads19 button {min-height:65px}
   .cabin19 {padding:4px}

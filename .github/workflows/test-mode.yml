@@ -1,0 +1,43 @@
+name: Developer mode regression
+on:
+  push:
+    branches: [dev/test-mode-v0.23.4]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [webkit, chromium, atlas, characters, collection, sorting, tokyo, bangkok, sydney, newyork, rio, kiruna]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - name: Run regression suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [ "$SUITE" = webkit ]; then
+            python -m playwright install --with-deps webkit
+            python -u tests/developer.py webkit
+          else
+            python -m playwright install --with-deps chromium
+            mkdir -p "$RUNNER_TEMP/browser"
+            ln -s "$(find "$HOME/.cache/ms-playwright/" -name chrome -type f | head -1)" "$RUNNER_TEMP/browser/chromium"
+            export PATH="$RUNNER_TEMP/browser:$PATH"
+            if [ "$SUITE" = chromium ]; then
+              python -u tests/developer.py chromium
+            else
+              python -u "tests/$SUITE.py"
+            fi
+          fi

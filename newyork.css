@@ -27,7 +27,7 @@
 .keys18 {display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:6px}
 .keys18 button {flex:1 1 70px}
 @media (max-height:620px){
-  #modal:open:has(.task18) {padding:6px;width:min(940px,97vw);max-width:97vw}
+  #modal[open]:has(.task18) {padding:6px;width:min(940px,97vw);max-width:97vw}
   .task18,.task18 button,#modal:has(.task18) #choices button {font-size:12px}
   .stage18 span {height:43px}
 }
@@ -37,9 +37,9 @@
   .sheet18 div {padding:2px}
 }
 @media (orientation:landscape) and (max-height:380px){
-  #modal:open:has(.task18) {max-height:99dvh;gap:2px;padding:4px}
-  #modal:open:has(.task18) #choices {margin:0}
-  #modal:open:has(.task18) #title {font-size:18px;padding:2px}
+  #modal[open]:has(.task18) {max-height:99dvh;gap:2px;padding:4px}
+  #modal[open]:has(.task18) #choices {margin:0}
+  #modal[open]:has(.task18) #title {font-size:18px;padding:2px}
   .grid18 {height:calc(var(--height)*1.75px);min-height:0;margin:6px auto}
   .stage18 span {height:36px}
 }

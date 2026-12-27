@@ -21,19 +21,19 @@ dialog:has(.book){width:calc(100% - 24px);max-width:900px;height:calc(100dvh - 1
 #game:not([hidden]){position:relative}
 #navigation{background:#244e49;z-index:5}
 #log{bottom:52px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:85%;background:#183a36e8;padding:4px 10px;border-radius:6px;max-height:40px}
-dialog:open:not(:has(.fishbelt)){position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px));max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);height:auto;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;overflow:hidden}
-dialog:open:not(:has(.fishbelt))>.close{grid-column:2;grid-row:1;min-height:36px;padding:4px;float:none}
-dialog:open:not(:has(.fishbelt))>#title{grid-column:1;grid-row:1;margin:0;align-self:center}
-dialog:open:not(:has(.fishbelt))>#body{grid-column:1/-1;grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain;height:auto}
-dialog:open:not(:has(.fishbelt))>#choices{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;margin:0}
-dialog:open:not(:has(.fishbelt))>#choices:empty{display:none}
-dialog:open:not(:has(.fishbelt))>#choices button{flex:1;min-height:38px;padding:5px 10px;text-align:center}
-dialog:open:has(#body>img:first-child):not(:has(.fishbelt)){grid-template-columns:minmax(0,1fr) 40px}
-dialog:open:has(#body>img:first-child) #body{display:flow-root}
-dialog:open #body>img:first-child{float:left;width:42%;max-height:calc(100dvh - 135px);margin:0 12px 4px 0;object-fit:contain}
-dialog:open #body>p{margin:5px 0}
-dialog:open:has(.book){height:calc(100dvh - 24px)}
-dialog:open:has(.book) #body{display:flex;overflow:hidden}
+dialog[open]:not(:has(.fishbelt)){position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px));max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);height:auto;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;overflow:hidden}
+dialog[open]:not(:has(.fishbelt))>.close{grid-column:2;grid-row:1;min-height:36px;padding:4px;float:none}
+dialog[open]:not(:has(.fishbelt))>#title{grid-column:1;grid-row:1;margin:0;align-self:center}
+dialog[open]:not(:has(.fishbelt))>#body{grid-column:1/-1;grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain;height:auto}
+dialog[open]:not(:has(.fishbelt))>#choices{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;margin:0}
+dialog[open]:not(:has(.fishbelt))>#choices:empty{display:none}
+dialog[open]:not(:has(.fishbelt))>#choices button{flex:1;min-height:38px;padding:5px 10px;text-align:center}
+dialog[open]:has(#body>img:first-child):not(:has(.fishbelt)){grid-template-columns:minmax(0,1fr) 40px}
+dialog[open]:has(#body>img:first-child) #body{display:flow-root}
+dialog[open] #body>img:first-child{float:left;width:42%;max-height:calc(100dvh - 135px);margin:0 12px 4px 0;object-fit:contain}
+dialog[open] #body>p{margin:5px 0}
+dialog[open]:has(.book){height:calc(100dvh - 24px)}
+dialog[open]:has(.book) #body{display:flex;overflow:hidden}
 .book{min-height:0}
 .booktabs button{min-width:0}
 }
@@ -55,8 +55,8 @@ dialog:open:has(.book) #body{display:flex;overflow:hidden}
 
 
 /* Paris minigames – compact landscape-friendly panels */
-dialog:open:has(.parisgame){width:min(980px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px));max-width:none;padding:7px 10px}
-dialog:open:has(.parisgame)>#body{overflow:auto}
+dialog[open]:has(.parisgame){width:min(980px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px));max-width:none;padding:7px 10px}
+dialog[open]:has(.parisgame)>#body{overflow:auto}
 .parisgame{display:grid;gap:5px;font:inherit;color:#392f25}
 .parisbar{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px;padding:3px 7px;background:#244e49;color:#fff4db;border-radius:5px;font-size:13px}
 .parisbar>span:last-child{flex:1;text-align:right;font-size:12px}
@@ -90,7 +90,7 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 .loosepiece:disabled{opacity:.2;cursor:default}
 #rotatepiece{min-height:30px;padding:4px;font-size:12px}
 @media(max-width:600px) and (orientation:portrait){.pastries{grid-template-columns:repeat(3,minmax(0,1fr))}.bakeryscene{height:180px}.parisbar{flex-wrap:wrap}.parisbar>span:last-child{flex:1 1 100%;text-align:left}.restorelayout{grid-template-columns:1fr}.easelscene{height:240px}.piecegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-height:460px) and (orientation:landscape){dialog:open:has(.parisgame){gap:3px}.parisgame{gap:3px}.bakeryscene{height:clamp(90px,31dvh,140px);min-height:90px}.pastries button{min-height:51px!important;font-size:10px}.pastries .pastryicon{height:30px}.btray button{height:29px}.easelscene{min-height:0;height:clamp(130px,69dvh,300px)}.loosepiece{max-height:46px}.artreference img{height:40px}.piecepanel{gap:3px}}
+@media(max-height:460px) and (orientation:landscape){dialog[open]:has(.parisgame){gap:3px}.parisgame{gap:3px}.bakeryscene{height:clamp(90px,31dvh,140px);min-height:90px}.pastries button{min-height:51px!important;font-size:10px}.pastries .pastryicon{height:30px}.btray button{height:29px}.easelscene{min-height:0;height:clamp(130px,69dvh,300px)}.loosepiece{max-height:46px}.artreference img{height:40px}.piecepanel{gap:3px}}
 .btray{background:#b49875 url(assets/trayParis.webp) center/100% 100% no-repeat;background-size:100% 100%;border-color:#9c7248}
 .btray button{background:#f8e6cbda}
 .paintboard{width:min(78%,320px)}
@@ -173,11 +173,11 @@ dialog:open:has(.parisgame)>#body{overflow:auto}
 
 /* Hide the source sheet margins without resampling the Paris originals.
    Keep the image box at the source ratio even in short landscape dialogs. */
-dialog:open #body>img:first-child:is([src$="/marcel.webp"],[src$="/thomas.webp"]){
+dialog[open] #body>img:first-child:is([src$="/marcel.webp"],[src$="/thomas.webp"]){
   max-width:calc((100dvh - 135px) * 540 / 403);
   aspect-ratio:540/403;
   clip-path:inset(4.5% 0 0 0 round 8px);
 }
-dialog:open #body>img:first-child[src$="/thomas.webp"]{
+dialog[open] #body>img:first-child[src$="/thomas.webp"]{
   clip-path:inset(3.5% 0 0 1.4% round 8px);
 }

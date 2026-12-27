@@ -202,7 +202,7 @@ with sync_playwright() as pw:
     print('Both shifts, wages, careers, records, daily limit, undo, retries and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0232b') && !keys.includes('globeventure-0160') && !keys.includes('globeventure-0152')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234') && keys.includes('globeventure-0160') && keys.includes('globeventure-0152')}")
     assert ev('''async()=>{
         const files=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
         return (await Promise.all(files.map(url=>caches.match(url)))).every(r=>r?.ok);
@@ -222,7 +222,11 @@ with sync_playwright() as pw:
                 const r=b.getBoundingClientRect();
                 return r.height>=44 && r.width>=44 && r.top>=0 && r.bottom<=innerHeight &&
                   b.scrollWidth<=b.clientWidth && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-            })"""), (w,game)
+            })"""), (w,game,ev("""[...document.querySelectorAll('.task16 button,#choices button')].map(b=>{
+              const r=b.getBoundingClientRect();
+              return [b.textContent.trim(),r.width,r.height,r.y,b.scrollWidth,b.clientWidth,
+                      b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))];
+            })"""))
             if game=='garlandRound':
                 flower(pattern()[0])
             else:
