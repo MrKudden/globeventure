@@ -26,10 +26,12 @@ function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,w
   }
   function travel(city,index) {
     world();
+    const picker=$('body').querySelector('.atlasPicker');
+    picker.value=city;
+    picker.dispatchEvent(new Event('change'));
+    $('body').querySelector('.atlasGo').click();
     const fare=s.cash;
-    const dest=[...$('choices').children].find(x=>x.textContent.startsWith(city+' ·'));
-    check(dest,'Route to '+city);
-    dest.click();click(index);click(0);click(0);
+    click(index);click(0);click(0);
     if(['Tokyo','Bangkok'].includes(city)) check($('body').querySelector(`img[src$="arrival${city}.webp"]`),'Arrival');
     check(s.city===city && s.cash===fare-s.trips.at(-1).cost,'Journey');
     modal.close();

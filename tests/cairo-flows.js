@@ -17,9 +17,10 @@ function checkCairo() {
   }
   function travel(city,option) {
     world();
-    const button=[...$('choices').children].find(b=>b.textContent.startsWith(city+' ·'));
-    assert(button,'No route '+city);
-    button.click();
+    const picker=$('body').querySelector('.atlasPicker');
+    picker.value=city;
+    picker.dispatchEvent(new Event('change'));
+    $('body').querySelector('.atlasGo').click();
     click(option);
     const cash=s.cash;
     click(0);
