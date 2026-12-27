@@ -52,6 +52,19 @@ with sync_playwright() as pw:
         }""",selector),selector
     cities=ev('playableCities')
     assert len(cities)==11
+    cast={
+      'Stockholm':{'Köksbiträde':'kerstin','Elias Berg':'elias','Mats Sjöberg':'mats','Nora Ek':'nora'},
+      'London':{'Oliver Bennett':'oliver','Chloe Morgan':'chloe','Margaret Collins':'margaret','Raj Patel':'raj'},
+      'Paris':{'Véronique Petit':'veronique','Marcel Fournier':'marcel','Lucien Moreau':'lucien','Thomas Girard':'thomas'},
+      'Rom':{'Marco Bellini':'marco','Giulia Conti':'giulia','Vittorio Ricci':'vittorio','Sofia Romano':'sofia'},
+      'Kairo':{'Nadia Hassan':'nadia','Omar Farouk':'omar','Salma Amin':'salma','Youssef Adel':'youssef'},
+      'Tokyo':{'Kenji Tanaka':'kenji','Yuki Nakamura':'yuki','Haruto Sato':'haruto','Aiko Mori':'aiko'},
+      'Bangkok':{'Mali':'mali','Somchai':'somchai','Niran':'niran','Pim':'pim'},
+      'Sydney':{'Jack Wilson':'jackWilson','Emily Foster':'emilyFoster','Oliver Hayes':'oliverHayes','Ruby Mitchell':'rubyMitchell'},
+      'New York':{'Marcus Reed':'marcusReed','Evelyn Brooks':'evelynBrooks','Arthur Cohen':'arthurCohen','Isabella Rivera':'isabellaRivera'},
+      'Rio':{'Rafael Costa':'rafaelCosta','Beatriz Almeida':'beatrizAlmeida','Antônio Ferreira':'antonioFerreira','Camila Santos':'camilaSantos'},
+      'Kiruna':{'Lennart Bergström':'lennartBergstrom','Elin Lundqvist':'elinLundqvist','Ánne':'anneKiruna','Viktor Nilsson':'viktorNilsson'}
+    }
     for offline in [False,True]:
         if offline:
             p.context.set_offline(True)
@@ -66,7 +79,10 @@ with sync_playwright() as pw:
             assert ev('s.city')==city and ev('[s.cash,s.energy,s.food,s.time]')==before
             check('#city')
             assert p.locator('.pin:visible').count()>0
-            ev("world()")
+            for portrait in cast[city].values():
+                ev("key=>show('Portrait',pic(key),[])",portrait)
+                check('#body img')
+            ev("modal.close();world()")
             dest=cities[(cities.index(city)+1)%len(cities)]
             p.select_option('.atlasPicker',dest)
             check('.hero21 img')
@@ -82,6 +98,16 @@ with sync_playwright() as pw:
                 assert not any(t in p.locator('#title').inner_text() for t in ['intervju','vila'])
                 if city not in ['Paris','Rom']:
                     p.locator('#choices button').first.click()
+                if city=='Tokyo' and i==0:
+                    earned=ev('s.earned')
+                    for _ in range(5):
+                        ev("""()=>{
+                          const order=[...document.querySelectorAll('[data-ingredient]')].map(e=>e.dataset.ingredient);
+                          for(const x of order)document.querySelector('[data-food="'+x+'"]').click();
+                          $('choices').children[1].click();
+                          $('choices').children[0].click();
+                        }""")
+                    assert ev('s.earned')==earned+600
                 p.wait_for_timeout(120)
                 assert ev("modal.open && $('body').childElementCount>0")
                 ev('modal.close()')
