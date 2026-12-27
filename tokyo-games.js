@@ -1,10 +1,6 @@
 function tokyoShift(id) {
-  const kitchen=id==='sushi';
-  const rounds=kitchen?5:6;
-  const intro=kitchen
-    ? 'Tryck på ingredienserna i receptets ordning, från vänster till höger. Ångra tar bort det senaste valet. Servera när brickan är klar.'
-    : 'Läs etiketten på väskan. Tryck på ett fack med samma stad och kod. Om stad eller kod saknas ska väskan alltid till Manuell kontroll. Du ska aldrig gissa.';
-  playShift(tokyoJobs[id],rounds,intro,kitchen?tokyoSushi:tokyoBags);
+  if(id==='rail')return baggageIntro();
+  playShift(tokyoJobs[id],5,'Tryck på ingredienserna i receptets ordning, från vänster till höger. Ångra tar bort det senaste valet. Servera när brickan är klar.',tokyoSushi);
 }
 
 const sushiPieces = {
@@ -80,34 +76,4 @@ function tokyoSushi(round,submit) {
     }
   }
   draw();
-}
-
-function tokyoBags(round,submit) {
-  const [city,other,third]=shuffleItems(['Kyoto','Osaka','Nagoya','Sendai','Niigata']);
-  const num=1+Math.floor(Math.random()*8);
-  const code='A'+num,similar='A'+(num+1);
-  const target=city+' · '+code;
-  const damaged=round===3||(round===5&&Math.random()<.5);
-  const tag=damaged?(round===3?city+' · Kod saknas':'Stad saknas · '+code):target;
-  const answer=damaged?'Manuell kontroll':target;
-  const bins=[target,other+' · B'+num];
-  if(round>=1) bins.push(city+' · '+similar);
-  if(round>=2) bins.push(third+' · '+code);
-  if(round>=4) bins[1]=other+' · '+similar;
-  const options=shuffleItems(bins);
-  if(round>=3) options.push('Manuell kontroll');
-  function draw(hint) {
-    show('Bagage · '+(round+1)+'/6',`<section class="task15">
-      <div class="order15"><small>BAGAGEETIKETT</small>
-      <div class="case15"><strong id="tag15">${tag}</strong></div></div>
-      <div class="work15"><div class="note15" aria-live="polite">${hint}</div>
-      <div class="bins15">${options.map(x=>`<button data-bin="${x}" ${round===3&&x!==answer?'disabled':''}>${x}</button>`).join('')}</div></div></section>`,[]);
-    for(const b of document.querySelectorAll('[data-bin]')) {
-      b.onclick=()=>{
-        if(submit(b.dataset.bin===answer,tag+' → '+(damaged?'Manuell kontroll, eftersom etiketten är ofullständig.':'Fack '+target))) return;
-        draw(damaged?'En uppgift saknas. Välj Manuell kontroll.':'Försök igen. Kontrollera både '+city+' och '+code+'.');
-      };
-    }
-  }
-  draw(round===3?'Övning: koden saknas. Tryck på Manuell kontroll. Gissa aldrig.':round<3?'Välj fack med samma stad och kod.':'Matcha stad och kod. Saknas en uppgift? Välj Manuell kontroll.');
 }

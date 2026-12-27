@@ -1,12 +1,13 @@
 // One belt per root. The host supplies artwork, rules, feedback and settlement.
 // Coordinates are normalized to belt width so rotation keeps items on the belt.
-function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
+function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onChange,onFinish,
                       interval=t=>1400-t*10,speed=f=>(1+.8*f**1.4)/6500}){
   const belt=root.querySelector('[data-belt]');
   const bins=[...root.querySelectorAll('[data-bin]')];
   const items=new Set();
   const start=performance.now(),end=start+duration*1000;
-  let previous=start,last=start-1500,frameId,drag,closed=false,travel=0;
+  let previous=start,last=-Infinity,frameId,drag,closed=false,travel=0;
+  let spawned=0;
   const score={good:0,bad:0,miss:0,streak:0,best:0};
   const active=()=>root.isConnected&&root.closest('dialog')?.open!==false;
   function notify(event,bin){
@@ -26,7 +27,7 @@ function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
     closed=true;
     cancelAnimationFrame(frameId);
     resetDrag();
-    if(completed)score.miss+=items.size;
+    if(completed)score.miss+=items.size+(sequence?sequence.length-spawned:0);
     for(const item of items)item.el.remove();
     items.clear();
     if(completed)onFinish({...score});
@@ -37,6 +38,14 @@ function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
     return true;
   }
   function resolve(item,bin){
+    if(bin&&bin.dataset.bin!==item.type.id&&++item.errors<attempts){
+      score.bad++;
+      score.streak=0;
+      item.x=0;
+      item.el.style.transform='translate3d(0,-50%,0)';
+      notify('retry',bin);
+      return;
+    }
     items.delete(item);
     item.el.remove();
     const event=!bin?'miss':bin.dataset.bin===item.type.id?'good':'bad';
@@ -57,15 +66,15 @@ function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
     bins.forEach(b=>b.classList.toggle('over',b===over));
   }
   function spawn(width){
-    const type=types[Math.floor(Math.random()*types.length)];
+    const type=sequence?sequence[spawned++]:types[Math.floor(Math.random()*types.length)];
     const el=document.createElement('button');
     el.type='button';
     el.className='cargo';
-    el.setAttribute('aria-label',type.label);
+    el.setAttribute('aria-label',type.ariaLabel||type.label);
     el.dataset.type=type.id;
     el.innerHTML=renderItem(type);
     belt.append(el);
-    const item={type,el,x:-el.offsetWidth/width};
+    const item={type,el,errors:0,x:-el.offsetWidth/width};
     items.add(item);
     el.onpointerdown=e=>{
       if(drag||e.button!==0||!ready())return;
@@ -99,7 +108,8 @@ function runConveyor({root,types,renderItem,duration=45,onChange,onFinish,
     const dt=Math.max(0,Math.min(50,now-previous));
     previous=now;
     if(width){
-      if(now-last>interval(t)){spawn(width);last=now}
+      if(sequence&&spawned===sequence.length&&!items.size)return stop(true);
+      if((!sequence||(!items.size&&spawned<sequence.length))&&now-last>interval(t)){spawn(width);last=now}
       const step=dt*speed(t/duration);
       travel+=step*width;
       belt.style.setProperty('--travel',travel+'px');
