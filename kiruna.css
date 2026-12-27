@@ -1,0 +1,53 @@
+/* Development directory, removed when the original map is available. */
+#map.kirunaList {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  gap:10px;padding:12px;overflow:auto;align-content:start;width:100%;max-height:62dvh;max-width:980px;
+  box-sizing:border-box;scroll-padding:8px;
+}
+#map.kirunaList>img {display:none}
+#map.kirunaList .pin[data-city="Kiruna"] {
+  position:static;transform:none;width:auto;height:auto;min-height:56px;display:flex;
+  align-items:center;gap:6px;padding:6px;color:#244e49;text-align:left;border-radius:10px;
+  background:#fff7dc;border:1px solid #b69158
+}
+#map.kirunaList .pin[data-city="Kiruna"]:is(:focus,:hover,:active) {background:#ffe5af}
+#map.kirunaList .pin img {width:27px;height:27px}
+#map.kirunaList .pin span {
+  position:static;display:block;white-space:normal;transform:none;padding:0;overflow-wrap:anywhere;
+  color:inherit;background:none;font:600 13px/1.3 system-ui
+}
+#map.kirunaList .pin[data-status]::after {display:none}
+@media (max-width:540px) and (orientation:portrait) {
+  #map.kirunaList {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+  #map.kirunaList .pin span {font-size:12px}
+  #map.kirunaList ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #map.kirunaList ~ nav button {min-height:46px}
+}
+.task20 {text-align:center;color:#143d57;font:600 15px/1.3 system-ui}
+.task20 button,#modal:has(.task20) #choices button {min-width:44px;min-height:44px;touch-action:manipulation;font:600 14px/1.2 system-ui;padding:4px}
+#modal:has(.task20) #choices {display:flex;gap:4px;margin-top:6px}
+#modal:has(.task20) #choices button {flex:1;text-align:center}
+.rails20,.ice20 {display:flex;justify-content:center;align-items:center;gap:6px}
+.rails20 {margin:6px auto}
+.rails20>div {display:grid;gap:6px;flex:1;background:linear-gradient(90deg,transparent 48%,#567 48% 52%,transparent 52%)}
+.rails20 [aria-pressed=true] {background:#ffc854;color:#123;outline:2px solid #123}
+.rails20 button:disabled {background:#d2e0eb;color:#345;opacity:1}
+.model20,.block20 {display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1px}
+.model20 {margin:4px auto;width:max-content;background:white}
+.model20 span {width:18px;height:18px;font-size:15px}
+.task20 .keep20 {background:linear-gradient(135deg,#a4edff,#428cc7);border:1px solid #32689a}
+.block20 button {width:clamp(44px,9vw,54px);height:clamp(44px,9vw,54px);border-radius:4px}
+.block20 .cut20:disabled {background:transparent;box-shadow:none;border:1px dotted #789}
+.block20 .error20:disabled,.block20 .hint20 {background:#ffd485;color:#123;opacity:1;font-size:20px}
+@media(max-width:480px) and (orientation:portrait){
+  .ice20 {flex-direction:column}
+  .ice20>div:first-child {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 8px}
+  .ice20 .model20 {grid-column:1;grid-row:1/4}
+}
+@media(max-height:460px){
+  #modal:has(.task20) {padding:4px;max-height:99dvh}
+  #modal:has(.task20) #title {font-size:15px;margin:0}
+  .task20 {font-size:13px}
+  .block20 button {width:44px;height:44px}
+  #modal:has(.ice20) #body {margin:0;padding:0}
+}
