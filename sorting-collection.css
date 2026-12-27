@@ -1,0 +1,39 @@
+/* Keep the shared conveyor and safe areas. Only the two terminals use these rules. */
+.harbour23.terminal23{
+  --fishWidth:clamp(92px,17vw,184px);
+  background:#263c41;grid-template-rows:auto 1fr clamp(90px,30dvh,190px) clamp(92px,32dvh,240px)
+}
+.post23 .quay23{background:url(assets/sorting/london-terminal.webp) center 54%/cover}
+.rail23 .quay23{background:url(assets/sorting/tokyo-terminal.webp) center 54%/cover}
+.terminal23 .cargo{color:#152f33;font:bold clamp(14px,2vw,24px)/1.07 system-ui}
+.freight23,.racks23 [data-bin]{position:relative;display:grid;place-items:center}
+.freight23{width:100%;height:100%;pointer-events:none}
+.freight23::before,.racks23 [data-bin]::before{
+  content:"";position:absolute;inset:0;background:var(--art) center/contain no-repeat;
+  filter:drop-shadow(0 3px 2px #071b2288)
+}
+.freight23>div,.sign23{
+  position:relative;display:grid;text-align:center;white-space:nowrap;line-height:1.08;
+  background:#fff7dc;color:#122f32;border:1px solid #5b4426;border-radius:4px;
+  padding:2px 6px;box-shadow:0 2px 4px #07181d88
+}
+.post23 .freight23>div{top:12%}
+.rail23 .cargo{width:clamp(142px,23vw,245px);font-size:clamp(13px,1.9vw,22px)}
+.rail23 .freight23::before{transform:translateX(-28%)}
+.rail23 .freight23>div{margin-left:27%;padding:3px 5px}
+.terminal23 .floating .freight23{transform:translateY(-28%)}
+.racks23{display:flex;justify-content:space-evenly;min-height:0;
+  padding:3px var(--right23) max(4px,env(safe-area-inset-bottom)) var(--left23);
+  background:linear-gradient(#0e2429,#52696b 12%,#344b50 85%,#223538)}
+.racks23 [data-bin]{flex:1;min-width:0;max-width:400px;border-radius:10px}
+.racks23 [data-bin]::before{filter:saturate(.55) drop-shadow(0 4px 3px #0007)}
+.sign23{font-size:clamp(14px,min(2.2vw,4dvh),27px);font-weight:700;min-width:5.7em;
+  border:2px solid #634a30;outline:1px solid #e5bf74}
+.sign23 b{font-size:1.12em}
+.rail23 .sign23{top:10%}
+.racks23 .over{outline:3px solid #fff4bb;outline-offset:-4px;filter:brightness(1.18)}
+@media(orientation:portrait){
+  .harbour23.terminal23{--fishWidth:clamp(94px,26vw,152px);grid-template-rows:auto 1fr 22dvh 31dvh}
+  .rail23 .racks23{display:grid;grid-template-columns:1fr 1fr}
+  .sign23{font-size:clamp(13px,3.8vw,22px)}
+}

@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     assert ev("$('city').src.endsWith('/sydney.webp')")
     ev("s.city='Bangkok';s.cities=['Bangkok'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
-    assert '0.23.0' in p.title()
+    assert '0.23.2' in p.title()
     ev("""checkCity('Sydney',{sights:sydneySights,places:sydneyPlaces,jobs:sydneyJobs,startShift:sydneyShift,
       mission1:'hayesQuest',mission2:'rubyQuest',work1:'lifeguard',work2:'keeper',guide:'Olivers hamnpromenad',
       shops:['Rubys kafé','Hamngrillen','Sydney vandrarhem'],cost:415,
@@ -167,7 +167,7 @@ with sync_playwright() as pw:
     print('Visible hints, both shifts, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0231') && !keys.includes('globeventure-0170') && !keys.includes('globeventure-0161')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0232b') && !keys.includes('globeventure-0170') && !keys.includes('globeventure-0161')}""")
     p.context.set_offline(True)
     p.reload()
     p.click('#resume')

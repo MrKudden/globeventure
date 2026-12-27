@@ -82,6 +82,7 @@ with sync_playwright() as pw:
         t,x=ev('performance.now()'),travel()
         p.wait_for_timeout(800)
         return (travel()-x)*1000/(ev('performance.now()')-t)
+    p.wait_for_selector(".cargo[data-type]",state="attached")
     early=speed()
     for i in range(10):
         drop('good')
@@ -109,7 +110,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('.cargo')
     assert ev('''async()=>Promise.all(['salmon','herring','cod','belt','belt-full','stockholm-harbour','crate'].map(async name=>{
         const url='assets/sorting/'+name+'.webp'
-        const cache=await caches.open('globeventure-0231')
+        const cache=await caches.open('globeventure-0232b')
         if(!await cache.match(url))throw Error(url)
         const img=new Image();img.src=url;await img.decode();return img.naturalWidth
     }))''')==[320,320,320,128,1500,1920,560]

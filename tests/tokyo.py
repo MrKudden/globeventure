@@ -142,18 +142,30 @@ with sync_playwright() as pw:
     p.set_viewport_size(dict(width=844,height=390))
     shift('Yukis bagageservice')
     for i in range(6):
-        label=p.locator('#tag15').inner_text()
-        target='Manuell kontroll' if 'saknas' in label else label
+        def move_bag(wrong=False):
+            bag=p.wait_for_function("""()=>{const el=document.querySelector('.cargo[data-type]');
+              return el&&el.getBoundingClientRect().left>12?el:null}""").as_element()
+            label=bag.inner_text().splitlines()
+            assert len(label)==2,label
+            target=['Manuell','kontroll'] if 'saknas' in ' '.join(label) else label
+            bins=p.locator('[data-bin]').all()
+            choices=[b for b in bins if b.inner_text().splitlines()==target]
+            assert len(choices)==1,target
+            dest=next(b for b in bins if b.inner_text().splitlines()!=target) if wrong else choices[0]
+            r=bag.bounding_box()
+            p.mouse.move(r['x']+r['width']/2,r['y']+r['height']/2)
+            p.mouse.down()
+            dest.hover()
+            p.mouse.up()
         if i==0:
-            tap(f'[data-bin]:not([data-bin="{target}"])')
-            assert 'Försök igen' in p.locator('.note15').inner_text()
-        if i==3:
-            assert p.locator('[data-bin]:enabled').count()==1
-            p.screenshot(path='/tmp/tokyo-bag.png')
-        tap(f'[data-bin="{target}"]')
-        choose(0)
-    assert ev('s.earned')==earned+1200
-    assert ev('s.career.Industri===110 && s.records.Bagagesortering===6')
+            move_bag(True)
+            assert 'ett försök kvar' in p.locator('.quay23 output').inner_text()
+        move_bag()
+    p.wait_for_function('s.records.Bagagesortering===6')
+    assert ev('s.earned')==earned+1205
+    assert ev('s.career.Industri===110 && s.records.BagagesorteringCombo===6')
+    ev("modal.close();tokyoShift('rail')")
+    assert 'Dagens pass' in p.locator('#body').inner_text()
     ev('modal.close();s.time+=24;s.food=s.energy=100;render()')
     p.set_viewport_size(dict(width=320,height=568))
     shift('Kenjis sushikök')
@@ -163,11 +175,11 @@ with sync_playwright() as pw:
         choose(1)
     assert 'Nästa gång' in p.locator('#title').inner_text()
     ev('modal.close()')
-    assert ev('s.earned')==earned+1200
+    assert ev('s.earned')==earned+1205
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0231') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0232b') && !keys.includes('globeventure-0150') && !keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
@@ -181,7 +193,7 @@ with sync_playwright() as pw:
     inspect_tokyo(1280,800)
     for w,h in [(320,568),(568,320)]:
         p.set_viewport_size(dict(width=w,height=h))
-        for game,index in [('tokyoSushi',4),('tokyoBags',5)]:
+        for game,index in [('tokyoSushi',4)]:
             ev(f'{game}({index},()=>true)')
             assert ev('''() => [...document.querySelectorAll('.task15 button,#choices button')].every(b=>{
                 const r=b.getBoundingClientRect();
