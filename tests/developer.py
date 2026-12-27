@@ -1,18 +1,23 @@
 """python tests/developer.py [webkit|chromium]"""
 import sys
 import functools
-import shutil
-import subprocess
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.server.disconnected:
+            self.close_connection=True
+            return
+        super().do_GET()
+
     def log_message(self, *args):
         pass
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
+server.disconnected=False
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
@@ -67,7 +72,12 @@ with sync_playwright() as pw:
     }
     for offline in [False,True]:
         if offline:
-            p.context.set_offline(True)
+            # WebKit's transport-level offline emulation can abort before the
+            # service worker receives a navigation. Cut the origin connection itself.
+            server.disconnected=True
+            if engine=='chromium':
+                p.context.set_offline(True)
+            print('Cached shell',ev("async()=>!!(await caches.match('./index.html'))"))
             p.reload()
             p.wait_for_selector('#testTravel')
             assert ev("s.city==='Kiruna'")
@@ -86,9 +96,6 @@ with sync_playwright() as pw:
             dest=cities[(cities.index(city)+1)%len(cities)]
             p.select_option('.atlasPicker',dest)
             check('.hero21 img')
-            if city=='Stockholm':
-                print('Atlas',ev("""()=>['modal','body'].map(id=>$(id).getBoundingClientRect().toJSON())
-                    .concat(document.querySelector('.atlasGo').getBoundingClientRect().toJSON())"""))
             p.click('.atlasGo')
             assert p.locator('.fare21').count()>0
             ev("modal.close();developerMenu()")
@@ -125,7 +132,9 @@ with sync_playwright() as pw:
             seals.update(ev("[...document.querySelectorAll('.stamps img')].map(img=>img.src)"))
         assert len(seals)==11,seals
         assert ev('failedImages')==[],ev('failedImages')
-    p.context.set_offline(False)
+    server.disconnected=False
+    if engine=='chromium':
+        p.context.set_offline(False)
     ev('developerMenu()')
     p.locator('#choices button').last.click()
     p.wait_for_url(url)

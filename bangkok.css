@@ -44,7 +44,7 @@
 }
 @media (max-width:360px) {
   .flowers16 button {font-size:11px;flex-basis:60px}
-  .chart16 button {font-size:10px;padding:0}
+  .chart16 button {font-size:10px;padding:0;width:max(44px,21%);min-width:max-content}
 }
 @media (orientation:landscape) and (max-height:550px) {
   #modal[open]:has(.task16) {width:min(920px,96vw);max-width:96vw;padding:6px}

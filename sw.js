@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
  const req=e.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==location.origin)return;
  e.respondWith((async()=>{
-   const navigation=req.mode==='navigate';
+   const navigation=req.mode==='navigate'||req.destination==='document';
    // If storage is unavailable, still allow network image loads.
    let cache,cached;
    try{
