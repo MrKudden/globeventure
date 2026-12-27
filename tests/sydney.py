@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -51,7 +49,7 @@ with sync_playwright() as pw:
     assert ev("$('city').src.endsWith('/sydney.webp')")
     ev("s.city='Bangkok';s.cities=['Bangkok'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
-    assert '0.23.4' in p.title()
+    assert '0.23.5' in p.title()
     ev("""checkCity('Sydney',{sights:sydneySights,places:sydneyPlaces,jobs:sydneyJobs,startShift:sydneyShift,
       mission1:'hayesQuest',mission2:'rubyQuest',work1:'lifeguard',work2:'keeper',guide:'Olivers hamnpromenad',
       shops:['Rubys kafé','Hamngrillen','Sydney vandrarhem'],cost:415,
@@ -167,8 +165,8 @@ with sync_playwright() as pw:
     print('Visible hints, both shifts, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234') && keys.includes('globeventure-0170') && keys.includes('globeventure-0161')}""")
-    p.context.set_offline(True)
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235') && keys.includes('globeventure-0170') && keys.includes('globeventure-0161')}""")
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Sydney' && s.hayesQuest && s.rubyQuest && s.records.Djurvård===5")

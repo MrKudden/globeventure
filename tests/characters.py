@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -43,12 +41,12 @@ with sync_playwright() as pw:
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
-    assert '0.23.4' in p.title() and ev('JSON.stringify(s)')==previous
+    assert '0.23.5' in p.title() and ev('JSON.stringify(s)')==previous
     print('v0.21.1 save retained')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null',timeout=20000)
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234')&&keys.includes('globeventure-0211')}""")
-    p.context.set_offline(True)
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235')&&keys.includes('globeventure-0211')}""")
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous

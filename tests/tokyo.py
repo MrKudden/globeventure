@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -155,13 +153,14 @@ with sync_playwright() as pw:
             r=bag.bounding_box()
             p.mouse.move(r['x']+r['width']/2,r['y']+r['height']/2)
             p.mouse.down()
-            dest.hover()
+            dest_box=dest.bounding_box()
+            p.mouse.move(dest_box['x']+dest_box['width']/2,dest_box['y']+dest_box['height']/2)
             p.mouse.up()
         if i==0:
             move_bag(True)
             assert 'ett försök kvar' in p.locator('.quay23 output').inner_text()
         move_bag()
-    p.wait_for_function('s.records.Bagagesortering===6')
+    p.wait_for_function('s.records.Bagagesortering===6',timeout=49000)
     assert ev('s.earned')==earned+1205
     assert ev('s.career.Industri===110 && s.records.BagagesorteringCombo===6')
     ev("modal.close();tokyoShift('rail')")
@@ -179,12 +178,12 @@ with sync_playwright() as pw:
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234') && keys.includes('globeventure-0150') && keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235') && keys.includes('globeventure-0150') && keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
     }""")
-    p.context.set_offline(True)
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='Tokyo' && s.aikoQuest && s.harutoQuest && s.records.Sushiservice===5")

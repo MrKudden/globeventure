@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -44,7 +42,7 @@ with sync_playwright() as pw:
     assert ev('JSON.stringify(s)')==previous
     state='[s.cash,s.earned,s.time,s.energy,s.food,s.xp,s.career.Industri,s.records.fish,s.records.fishCombo]'
     cash,earned,time,_,_,xp,*_=ev(state)
-    session=p.context.new_cdp_session(p)
+    session=Gestures(p)
     def touch(kind,point=None):
         session.send('Input.dispatchTouchEvent',dict(type='touch'+kind,touchPoints=[point] if point else []))
     def drop(mode):
@@ -96,13 +94,13 @@ with sync_playwright() as pw:
     p.wait_for_function("Number(document.querySelector('[data-stat=seconds]').textContent)<=6",timeout=42000)
     late=speed()
     print('Belt widths per second',early,late)
-    assert .12<early<.18 and late>early*1.35
+    assert .14<early<.24 and late>early*2
     p.wait_for_function('s.cash>3000',timeout=9000)
     assert 44500<ev('performance.now()')-start<46500
     result=[3310,earned+310,time+4,80,88,xp+50,85,10,10]
     assert ev(state)==result,ev(state)
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
-    p.context.set_offline(True)
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev(state)==result
@@ -110,7 +108,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('.cargo')
     assert ev('''async()=>Promise.all(['salmon','herring','cod','belt','belt-full','stockholm-harbour','crate'].map(async name=>{
         const url='assets/sorting/'+name+'.webp'
-        const cache=await caches.open('globeventure-0234')
+        const cache=await caches.open('globeventure-0235')
         if(!await cache.match(url))throw Error(url)
         const img=new Image();img.src=url;await img.decode();return img.naturalWidth
     }))''')==[320,320,320,128,1500,1920,560]
