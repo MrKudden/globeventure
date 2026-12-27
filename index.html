@@ -1,1 +1,130 @@
-<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Globeventure v0.23.2</title><meta name="theme-color" content="#244e49"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=0232b"><link rel="stylesheet" href="tokyo.css?v=0232b"><link rel="stylesheet" href="bangkok.css?v=0232b"><link rel="stylesheet" href="sydney.css?v=0232b"><link rel="stylesheet" href="newyork.css?v=0232b"><link rel="stylesheet" href="rio.css?v=0232b"><link rel="stylesheet" href="kiruna.css?v=0232b"><link rel="stylesheet" href="atlas.css?v=0232b"><link rel="stylesheet" href="stockholm-fish.css?v=0232b"><link rel="stylesheet" href="sorting-collection.css?v=0232b"><body><section id="home"><div class="panel menu"><img id="logo" alt="Globeventure"><small>Version 0.23.2 · Sorting Collection · Bygge 2</small><button onclick="setup()">Ny resa</button><button id="resume" onclick="resume()">Fortsätt resan</button><div id="setup" hidden><label>Resenärens namn<input id="name" maxlength="30" value="Resenär"></label><label>Svårighetsgrad<select id="difficulty"><option value="10000">Semesterresenär · 10 000 kr</option><option value="5000" selected>Äventyrare · 5 000 kr</option><option value="2500">Världsvandrare · 2 500 kr</option><option value="1000">Överlevare · 1 000 kr</option></select></label><label>Startstad<select id="startcity"><option>Stockholm</option><option>London</option><option>Paris</option><option>Rom</option><option>Kairo</option><option>Tokyo</option><option>Bangkok</option><option>Sydney</option><option>New York</option><option value="Rio">Rio de Janeiro</option><option value="Kiruna">Kiruna · bonusstad</option></select></label><button onclick="start()">Påbörja resan</button><button type="button" onclick="document.getElementById(\'setup\').hidden=true">Tillbaka</button></div><small>Världen öppnar sig</small></div></section><section id="game" hidden><header id="stats"></header><div id="map"><img id="city" alt="Illustrerad karta över Stockholm"></div><div id="legend"><span>○ Obesökt</span><span>• Besökt / ej klart</span><span>✓ Slutfört</span><span>↻ Aktivitet utförd / återbesök möjlig</span></div><nav id="navigation"><button onclick="world()" data-icon="0">Resa</button><button onclick="passport()" data-icon="1">Pass</button><button onclick="passport('stats')" data-icon="2">Statistik</button><button onclick="passport('career')" data-icon="3">Karriär</button><button onclick="phone()" data-icon="4">Ring hem</button><button onclick="save();note('Resan sparad.')" data-icon="5">Spara</button><button onclick="settings09()">⚙ Inst.</button><button onclick="save();home()" data-icon="6">Meny</button></nav><div id="log" aria-live="polite"></div></section><dialog id="modal"><button class="close" onclick="modal.close()" aria-label="Stäng">✕</button><h2 id="title"></h2><div id="body"></div><div id="choices"></div></dialog><script src="audio.js?v=0232b"></script><script src="sorting-engine.js?v=0232b"></script><script src="stockholm-fish.js?v=0232b"></script><script src="sorting-collection.js?v=0232b"></script><script src="game.js?v=0232b"></script><script src="paris.js?v=0232b"></script><script src="rome.js?v=0232b"></script><script src="cairo-questions.js?v=0232b"></script><script src="cairo-work.js?v=0232b"></script><script src="cairo-games.js?v=0232b"></script><script src="cairo.js?v=0232b"></script><script src="city-activities.js?v=0232b"></script><script src="tokyo-questions.js?v=0232b"></script><script src="tokyo-work.js?v=0232b"></script><script src="tokyo-games.js?v=0232b"></script><script src="tokyo.js?v=0232b"></script><script src="bangkok-questions.js?v=0232b"></script><script src="bangkok-work.js?v=0232b"></script><script src="bangkok-games.js?v=0232b"></script><script src="bangkok.js?v=0232b"></script><script src="sydney-questions.js?v=0232b"></script><script src="sydney-work.js?v=0232b"></script><script src="sydney-games.js?v=0232b"></script><script src="sydney.js?v=0232b"></script><script src="newyork-questions.js?v=0232b"></script><script src="newyork-work.js?v=0232b"></script><script src="newyork-games.js?v=0232b"></script><script src="newyork.js?v=0232b"></script><script src="rio-questions.js?v=0232b"></script><script src="rio-work.js?v=0232b"></script><script src="rio-games.js?v=0232b"></script><script src="rio.js?v=0232b"></script><script src="kiruna-questions.js?v=0232b"></script><script src="kiruna-work.js?v=0232b"></script><script src="kiruna-games.js?v=0232b"></script><script src="kiruna.js?v=0232b"></script><script src="assets/earth.js?v=0232b"></script><script src="atlas.js?v=0232b"></script></body></html>
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Globeventure v0.23.2</title><meta name="theme-color" content="#244e49"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=0232c"><link rel="stylesheet" href="tokyo.css?v=0232c"><link rel="stylesheet" href="bangkok.css?v=0232c"><link rel="stylesheet" href="sydney.css?v=0232c"><link rel="stylesheet" href="newyork.css?v=0232c"><link rel="stylesheet" href="rio.css?v=0232c"><link rel="stylesheet" href="kiruna.css?v=0232c"><style id="atlas-critical">#modal:open:has(.atlas21){
+  --pine:#123e39;--gold:#e4bf70;--sheet:#fff2d6;
+  inset:0;margin:auto;display:block;padding:0;border:0;border-radius:0;
+  width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:var(--pine)
+}
+#modal:has(.atlas21)>:is(#title,#choices){display:none}
+#modal:has(.atlas21)>#body {height:100%;overflow:hidden;margin:0;padding:0}
+#modal:has(.atlas21)>.close{position:absolute;z-index:5;right:max(8px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 7px);width:40px;height:40px;border:1px solid #f6da9d60;border-radius:50%;background:#163f39;color:#fff4db}
+.atlas21{height:100%;display:flex;flex-direction:column;font:14px/1.3 system-ui;color:var(--pine);text-align:left}
+.atlas21 svg:not(.rose21){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.atlas21 header{background:linear-gradient(180deg,#20534a,#123c38);color:var(--sheet);display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top)) calc(60px + env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));border-bottom:2px solid var(--gold);box-shadow:0 3px 9px #102e3544;z-index:2}
+.atlas21 header b,.atlas21 label,.modes21 button{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.atlas21 header b{font: bold 22px Georgia;color:#f0d496}
+.atlas21 header b svg{width:26px;height:26px}
+.modes21{display:flex;gap:3px;flex:1;justify-content:center}
+.modes21 button,.atlas21 label{font:600 14px system-ui;height:42px;padding:0 14px;border:1px solid transparent;background:transparent;color:inherit}
+.modes21 button[aria-pressed=true]{background:linear-gradient(#f7dda3,#dfb872);border-color:#f6dfa8;color:#173c36;box-shadow:0 2px 6px #0002}
+.modes21 button:hover:not([aria-pressed=true]),.atlas21 label:hover{background:#ffffff17}
+.atlas21 label{position:relative;cursor:pointer;border-color:#f1d59d55;border-radius:9px}
+.atlasPicker{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.atlas21 label:focus-within,.atlas21 button:focus-visible{outline:3px solid #f75;outline-offset:1px}
+.stage21{min-height:0;flex:1;position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-3px}
+.stage21:active{cursor:grabbing}
+.stage21 canvas,.journey21 canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.stage21:before{content:'';position:absolute;inset:5px;border:1px solid #f7e1a79e;outline:1px solid #15494342;outline-offset:2px;box-shadow:0 0 32px #24463636 inset;pointer-events:none;z-index:1}
+.stage21[data-note]:not([data-note=""]):after{content:attr(data-note);position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--pine);color:var(--sheet);border-radius:16px;padding:5px 13px;font-weight:600;pointer-events:none}
+.pins21{position:absolute;inset:0;pointer-events:none}
+.atlas21 .mark21{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:44px;height:44px;min-height:0;display:grid;place-items:center;background:transparent;box-shadow:none;padding:0;border:none;border-radius:50%;touch-action:none}
+.mark21 i{width:22px;height:22px;display:grid;place-items:center;font:bold 15px Georgia;border-radius:50%;border:2px solid #204640;outline:2px solid #fff4d9;background:#fff2d6;color:#193e37;box-shadow:0 3px 7px #082c3be0,inset 0 0 0 2px #fff5}
+.mark21:not(.group21,.here21) i:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark21.been21 i{background:#22724f;color:white}
+.mark21.here21 i{background:#f8bf43;width:29px;height:29px;color:#47330b}
+.mark21.group21 i{width:34px;height:34px;font:800 16px system-ui;outline-offset:1px}
+.mark21:hover i{transform:scale(1.13)}
+.tag21{position:absolute;text-align:center;white-space:nowrap;background:#fff3d8ef;color:#143e38;font: bold 14px/22px Georgia;box-shadow:0 1px 4px #26453944;border:1px solid #87653170;border-radius:6px}
+.tools21{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);box-shadow:0 2px 8px #132f353d;border-radius:12px;overflow:hidden}
+.tools21 button{display:grid;place-items:center;width:44px;height:44px;font:26px Georgia;border-radius:0;padding:0;background:#163f39f5;border:0;color:#ffe7ad}
+.tools21 button+button{border-top:1px solid #eed39b66}
+.tools21 button:hover{background:#346657}
+.rose21{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(15px,env(safe-area-inset-left));width:clamp(62px,8vw,110px);pointer-events:none;filter:drop-shadow(0 1px 1px #fff7)}
+.key21{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:16px;background:#fff2d6ed;box-shadow:0 2px 9px #153a3833;border:1px solid #9875439c;border-radius:40px;padding:7px 15px;white-space:nowrap;font:600 12px system-ui;pointer-events:none}
+.key21 span:before{display:inline-block;content:'';margin-right:5px;width:9px;height:9px;border-radius:50%;border:1.5px solid #254b42;background:#f8bf43}
+.key21 span:nth-child(2):before{background:#22724f}
+.key21 span:nth-child(3):before{background:#fff2d6}
+.stage21 aside:not([hidden]){position:absolute;right:max(12px,env(safe-area-inset-right));top:10px;bottom:max(10px,env(safe-area-inset-bottom));margin:auto 0;max-height:calc(100% - 24px - env(safe-area-inset-bottom));height:max-content;width:min(338px,calc(100% - 24px));display:flex;flex-direction:column;overflow:hidden;cursor:auto;border-radius:16px;border:3px double #c39953;background:#fff1d2;box-shadow:0 8px 36px #04232988;z-index:3;touch-action:pan-y}
+.stage21 aside .dismiss21{position:absolute;z-index:1;right:6px;top:6px;border-radius:50%;width:40px;height:40px;padding:0;font:24px Georgia;background:#123e39ed}
+.hero21{position:relative;height:clamp(100px,24dvh,184px);flex:none}
+#modal .hero21 img{height:100%;width:100%;object-fit:cover;max-height:none;border-radius:0}
+.hero21 div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:12px 15px;color:white;background:linear-gradient(transparent 25%,#082e2aef)}
+.hero21 small{font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#fff0bf}
+.hero21 h3{margin:2px 0 0;color:white;font-size:25px}
+.stage21 dl{margin:0;padding:8px 16px 13px;overflow:auto;overscroll-behavior:contain}
+.stage21 dt{color:#78501c;font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:1px;margin:6px 0 2px}
+.stage21 dd{margin:0;font-size:14px;line-height:1.4}
+.atlasGo{margin:0 12px 12px;min-height:44px;font-weight:700;flex:none}
+@media(max-width:980px){
+ .atlas21 header b{display:none}
+ .modes21 button,.atlas21 label{padding:0 10px}
+ .modes21{justify-content:start}
+}
+@media(max-width:760px){
+ .atlas21 header{gap:4px;padding-left:max(7px,env(safe-area-inset-left))}
+ .atlas21 label span,.modes21 svg:not(.rose21){display:none}
+ .modes21 button,.atlas21 label{font-size:13px;padding:0 7px}
+ .atlas21 label{width:40px;flex:none}
+}
+@media(max-width:505px){
+ .atlas21 header{padding-right:53px;display:grid;grid-template-columns:1fr 40px}
+ .atlas21 header b{display:flex;justify-content:start;font-size:19px}
+ .modes21{grid-column:1/-1;grid-row:2;margin-right:-46px}
+ .modes21 button{flex:1;font-size:12px;padding:0 3px}
+ .rose21{bottom:64px}
+ .tools21{top:auto;bottom:62px;transform:none}
+ .key21{gap:10px;padding:6px 10px}
+}
+@media(max-height:500px){
+ .hero21{height:78px}
+ .hero21 h3{font-size:21px}
+ .hero21 div{padding:7px 12px}
+ .stage21 dl{padding:2px 12px 7px}
+ .stage21 dt{margin:3px 0 0;font-size:10px}
+ .stage21 dd{font-size:12px;line-height:1.28}
+ .atlasGo{margin:0 6px 5px}
+ .key21{font-size:11px;padding:4px 10px}
+}
+.fares21,.ticket21>div,.ticket21 footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fares21{font:600 14px system-ui;color:#20514a;margin:5px 0 12px}
+#modal:has(.fares21) #choices{display:grid;grid-template-columns:1fr;gap:7px;overflow:auto;min-height:0}
+#modal .fare21{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px;text-align:left;background:#fff6e2;color:#1b4841;box-shadow:0 2px 2px #714c1415}
+#modal .fare21:hover{background:#ffebb9}
+#modal .fare21 img{width:42px}
+.fare21 span{font:16px/1.3 Georgia}
+.fare21 span:last-child{text-align:right}
+.fare21 small{display:block;font:12px system-ui;color:#5a5042}
+.fare21 span:last-child small{color:#845017;font-weight:700}
+.ticket21{border:3px double #b69158;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(45deg,#fff5de 0 5px,#faf0d9 5px 6px);color:#14443b;margin:4px 0 10px}
+.ticket21>div{background:#164940;color:#ffdfa0;padding:8px 14px;letter-spacing:1.6px;font-weight:bold}
+.ticket21 h3{display:flex;align-items:center;justify-content:center;gap:4%;font-size:clamp(17px,3vw,26px);margin:14px 6px;text-align:center}
+#modal .ticket21 img{width:56px}
+#modal .ticket21 p{text-align:center;margin:8px;font:14px system-ui}
+.ticket21 footer{border-top:2px dashed #b79459;padding:10px 16px;font:14px system-ui}
+.ticket21 strong{font:bold 23px Georgia}
+.journey21{height:clamp(145px,44dvh,320px);position:relative;overflow:hidden;border-radius:12px;border:1px solid #a68d62}
+#modal .journey21 img{width:48px;position:absolute;filter:drop-shadow(0 3px 4px #18383988)}
+.journey21 b{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#173f39;color:#fff4db;border-radius:12px;padding:3px 12px;white-space:nowrap}
+@media(orientation:landscape) and (max-height:510px){
+ #modal:has(.fares21){grid-template-rows:auto auto minmax(0,1fr)}
+ #modal:has(.fares21) #choices{display:flex;align-content:start}
+ #modal .fare21{flex:1 1 27%;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:4px}
+ #modal .fare21 span{text-align:center;font-size:14px}
+ #modal .fare21 img{width:32px;height:24px}
+ #modal:has(.fares21) #choices button:last-child{flex-basis:100%;min-height:40px}
+ .fares21{margin:0}
+ .ticket21{margin:0}
+ .ticket21 h3,#modal .ticket21 p{margin:4px}
+ .ticket21 footer,.ticket21>div{padding:4px 10px}
+}
+.near21{display:grid;gap:6px;overflow:auto;padding:52px 10px 10px}
+#modal:open:is(:has(.fares21),:has(.ticket21),:has(.journey21)){height:fit-content;max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#modal .ticket21 small{color:#ffdfa0}
+#modal .ticket21 footer strong{color:#194740}
+#modal:has(.fares21) #choices .fare21{border:1px solid #b88e4c}
+#modal:has(.ticket21) #choices button:first-child{background:#1b594b}
+#modal:has(.ticket21) #choices button:last-child{background:#f8eaca;color:#163f39}
+@media(min-height:511px){
+ #modal:has(.fares21){grid-template-rows:auto auto minmax(0,1fr)}
+ #modal .fare21{padding:14px}
+ .ticket21 h3{margin:24px 6px}
+}
+</style><link rel="stylesheet" href="stockholm-fish.css?v=0232c"><link rel="stylesheet" href="sorting-collection.css?v=0232c"><body><section id="home"><div class="panel menu"><img id="logo" alt="Globeventure"><small>Version 0.23.2 · Sorting Collection · Bygge 3</small><button onclick="setup()">Ny resa</button><button id="resume" onclick="resume()">Fortsätt resan</button><div id="setup" hidden><label>Resenärens namn<input id="name" maxlength="30" value="Resenär"></label><label>Svårighetsgrad<select id="difficulty"><option value="10000">Semesterresenär · 10 000 kr</option><option value="5000" selected>Äventyrare · 5 000 kr</option><option value="2500">Världsvandrare · 2 500 kr</option><option value="1000">Överlevare · 1 000 kr</option></select></label><label>Startstad<select id="startcity"><option>Stockholm</option><option>London</option><option>Paris</option><option>Rom</option><option>Kairo</option><option>Tokyo</option><option>Bangkok</option><option>Sydney</option><option>New York</option><option value="Rio">Rio de Janeiro</option><option value="Kiruna">Kiruna · bonusstad</option></select></label><button onclick="start()">Påbörja resan</button><button type="button" onclick="document.getElementById(\'setup\').hidden=true">Tillbaka</button></div><small>Världen öppnar sig</small></div></section><section id="game" hidden><header id="stats"></header><div id="map"><img id="city" alt="Illustrerad karta över Stockholm"></div><div id="legend"><span>○ Obesökt</span><span>• Besökt / ej klart</span><span>✓ Slutfört</span><span>↻ Aktivitet utförd / återbesök möjlig</span></div><nav id="navigation"><button onclick="world()" data-icon="0">Resa</button><button onclick="passport()" data-icon="1">Pass</button><button onclick="passport('stats')" data-icon="2">Statistik</button><button onclick="passport('career')" data-icon="3">Karriär</button><button onclick="phone()" data-icon="4">Ring hem</button><button onclick="save();note('Resan sparad.')" data-icon="5">Spara</button><button onclick="settings09()">⚙ Inst.</button><button onclick="save();home()" data-icon="6">Meny</button></nav><div id="log" aria-live="polite"></div></section><dialog id="modal"><button class="close" onclick="modal.close()" aria-label="Stäng">✕</button><h2 id="title"></h2><div id="body"></div><div id="choices"></div></dialog><script src="audio.js?v=0232c"></script><script src="sorting-engine.js?v=0232c"></script><script src="stockholm-fish.js?v=0232c"></script><script src="sorting-collection.js?v=0232c"></script><script src="game.js?v=0232c"></script><script src="paris.js?v=0232c"></script><script src="rome.js?v=0232c"></script><script src="cairo-questions.js?v=0232c"></script><script src="cairo-work.js?v=0232c"></script><script src="cairo-games.js?v=0232c"></script><script src="cairo.js?v=0232c"></script><script src="city-activities.js?v=0232c"></script><script src="tokyo-questions.js?v=0232c"></script><script src="tokyo-work.js?v=0232c"></script><script src="tokyo-games.js?v=0232c"></script><script src="tokyo.js?v=0232c"></script><script src="bangkok-questions.js?v=0232c"></script><script src="bangkok-work.js?v=0232c"></script><script src="bangkok-games.js?v=0232c"></script><script src="bangkok.js?v=0232c"></script><script src="sydney-questions.js?v=0232c"></script><script src="sydney-work.js?v=0232c"></script><script src="sydney-games.js?v=0232c"></script><script src="sydney.js?v=0232c"></script><script src="newyork-questions.js?v=0232c"></script><script src="newyork-work.js?v=0232c"></script><script src="newyork-games.js?v=0232c"></script><script src="newyork.js?v=0232c"></script><script src="rio-questions.js?v=0232c"></script><script src="rio-work.js?v=0232c"></script><script src="rio-games.js?v=0232c"></script><script src="rio.js?v=0232c"></script><script src="kiruna-questions.js?v=0232c"></script><script src="kiruna-work.js?v=0232c"></script><script src="kiruna-games.js?v=0232c"></script><script src="kiruna.js?v=0232c"></script><script src="assets/earth.js?v=0232c"></script><script src="atlas.js?v=0232c"></script></body></html>
