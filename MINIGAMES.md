@@ -8,16 +8,21 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 - **Tokyo** – Sex väskor på högst 45 sekunder, ett pass per speldag. Jämför både stad och kod. Två fack delar stad och två delar kod. Väskor med ”Kod saknas” eller ”Stad saknas” går alltid till Manuell kontroll. Vid första felsläppet återkommer samma väska. Efter två fel eller en miss går nästa väska på bandet. Varje rätt ger 100 kr och 10 XP i Industri. Sex rätt på första försöket ger 100 kr extra. Samma dagsnyckel och `records.Bagagesortering` som förut.
 - **Kombobonus** – 5 kr läggs till ordinarie lön för varje femtal rätt i följd, även i Tokyo där ett perfekt pass nu ger 705 kr. Fel eller miss bryter serien. De nya rekorden `parcelCombo` och `BagagesorteringCombo` i `records` läses som noll i äldre sparfiler.
 
-## Originalgrafik inför publicering
+## Integrerad originalgrafik · bygge 2
 
-Två nya filer behövs i `assets/sorting/`. Båda i WebP med alfakanal, frilagda i samma illustrerade stil som fiskarna. Centrera föremålet med hela konturen synlig. Inga inbakade bokstäver, symboler, koder eller skuggor utanför konturen.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0232b`. Utgåvan heter v0.23.2. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
-| Fil | Bredd × höjd | Motiv och fri yta för dynamisk etikett |
+| Filer | Pixlar | Transparens |
 |---|---|---|
-| `parcel.webp` | 360 × 200 px | Brun kartong framifrån, lite ovansida och packtejp. Lämna mittens 200 × 90 px fria för postkoden. |
-| `suitcase.webp` | 360 × 200 px | Petrolblå resväska med handtag, förstärkta hörn och hjul. Lämna mittens 300 × 120 px fria för två rader. |
+| london-terminal.webp, tokyo-terminal.webp | 1920 × 640 | Nej |
+| parcel.webp, parcel-2.webp, parcel-3.webp | 360 × 200 | Ja |
+| suitcase.webp, suitcase-2.webp, suitcase-3.webp | 360 × 200 | Ja |
+| postal-bin.webp, postal-bin-2.webp, postal-bin-3.webp | 560 × 280 | Ja |
+| baggage-bin.webp, baggage-bin-2.webp, baggage-bin-3.webp | 560 × 280 | Ja |
 
-Utvecklingsgrenen visar CSS-former tills filerna levereras. Använd bilderna som bakgrund på respektive .freight23 och behåll HTML-etiketterna. Återanvänd depot.webp, arrivalTokyo.webp, båda bandbilderna och dynamiska fack. Lägg till båda originalen i sw.js och höj cacheversionen från 0232. Kontrollera särskilt ”Stad saknas” på smal skärm och prova offline före publicering.
+Varje nytt föremål får en av tre lika sannolika bilder oberoende av destination. Samma bild följer med vid drag och omförsök. Burarnas och vagnarnas ordning blandas inför varje pass. Tokyo har fyra fack så en vagnsvariant återanvänds. Färgerna är nedtonade och textskyltarna täcker dekorativa symboler. Hela facket tar emot släpp.
+
+Terminalvyerna beskär bakgrunden proportionellt. Föremål och behållare skalas med bibehållna proportioner. Paketets kod ligger på framsidan och väskans två rader ligger bredvid väskan. Texten är HTML även när en uppgift saknas. Inga ytterligare grafikfiler behövs.
 
 ## Inventering av övriga minispel
 
@@ -89,4 +94,6 @@ Kör `python tests/sorting.py` från projektroten med Playwright, Chromium och G
 - `python tests/sorting.py` – godkänt fiskpass med hastighetsökning, pekstyrning, lön, rekord och samtliga sju bilder offline.
 - `python tests/atlas.py` – 110 resvägar, 234 priser, kartlägen, bokning och offlineuppgradering.
 
-Testat i Chromium med simulerad pekskärm. London och Tokyo återstår att kontrollera med originalbilder på fysisk iPhone.
+Testat i Chromium med simulerad pekskärm. Visuell kontroll med originalbilder vid 568 × 320, 844 × 390 och 1440 × 900. Prov på fysisk iPhone återstår för London och Tokyo.
+
+Bygge 2 verifierades med tests/collection.py, tests/tokyo.py och tests/sorting.py. Alla 14 bilder avkodades offline med rätt mått och alla tolv frilagda motiv hade helt transparenta ytterkanter. Pektestet kontrollerade att dragbilden behöll vald variant. Vid 3 000 slumpval per arbetsplats förekom samtliga tre varianter.

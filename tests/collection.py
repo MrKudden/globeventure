@@ -60,7 +60,10 @@ with sync_playwright() as pw:
         else:
             targets=[b for b in bins if b.inner_text().splitlines()[0]==tag[0]]
         assert len(targets)==1,tag
+        assert item.bounding_box()['height']>=44
+        art=item.query_selector('.freight23').evaluate("e=>e.style.getPropertyValue('--art')")
         touch('Start',item)
+        assert p.locator('.floating .freight23').evaluate("e=>e.style.getPropertyValue('--art')")==art
         touch('Move',targets[0])
         touch('End')
         return ' '.join(tag)
@@ -90,6 +93,36 @@ with sync_playwright() as pw:
     assert 'Kod saknas' in labels[3] and 'Stad saknas' in labels[5]
     p.wait_for_function('s.records.Bagagesortering===6')
     assert ev('[s.earned,s.career.Industri,s.energy]')==[earned+1015,130,60]
+    ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+    p.wait_for_function('navigator.serviceWorker.controller!==null')
+    p.context.set_offline(True)
+    p.reload()
+    p.click('#resume')
+    assert ev("""async()=>{
+      const cache=await caches.open('globeventure-0232b');
+      const names=['london-terminal','tokyo-terminal'];
+      for(const name of ['parcel','suitcase','postal-bin','baggage-bin']){
+        for(const suffix of ['','-2','-3'])names.push(name+suffix);
+      }
+      for(const name of names){
+        const src='assets/sorting/'+name+'.webp';
+        if(!await cache.match(src))return false;
+        const img=new Image();img.src=src;await img.decode();
+        const cutout=!name.endsWith('terminal');
+        const w=img.width,h=img.height;
+        if(w!==(cutout?(name.includes('bin')?560:360):1920))return false;
+        if(h!==(cutout?(name.includes('bin')?280:200):640))return false;
+        if(cutout){
+          const c=document.createElement('canvas');c.width=w;c.height=h;
+          const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+          const pixels=ctx.getImageData(0,0,w,h).data;
+          for(let x=0;x<w;x++)for(let y=0;y<h;y++)
+            if((x===0||y===0||x===w-1||y===h-1)&&pixels[4*(y*w+x)+3])return false;
+        }
+      }
+      return true;
+    }""")
+    print('14 original images offline, dimensions and transparent edges OK')
     assert not errors,errors[:3]
     print('Tokyo six bags, both damaged tags, perfect pay, cancellation and six layouts OK')
     browser.close()

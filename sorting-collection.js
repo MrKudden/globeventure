@@ -1,4 +1,10 @@
-// Fixed labels for each shift. Only the tag is randomized, never the meaning of a bin.
+// Artwork is decorative. Pick it once at spawn so dragging and retries keep the same image.
+function sortingArt(name,variant){
+  return 'assets/sorting/'+name+(variant===1?'':'-'+variant)+'.webp';
+}
+function freightArt(rail){
+  return sortingArt(rail?'suitcase':'parcel',1+Math.floor(Math.random()*3));
+}
 const postalBins=[
   {id:'LDN',label:'London'},
   {id:'UK',label:'Övriga UK'},
@@ -38,6 +44,8 @@ function railManifest(){
 function terminalShift(rail,key,record){
   const {types,sequence}=rail?railManifest():{types:postalBins};
   const spacing=rail?{}:{interval:t=>Math.max(1400-t*10,Math.min(2200,650000/innerWidth))};
+  const racks=shuffleItems([1,2,3]);
+  const rack=i=>sortingArt(rail?'baggage-bin':'postal-bin',racks[i%3]);
   const title=rail?'Tokyo station':'Postterminalen';
   for(const t of sequence||[])t.ariaLabel=t.label+" "+t.code;
   const tag=t=>rail?`<span>${t.label}</span><b>${t.code}</b>`:`<b>${t.id}</b>`;
@@ -47,12 +55,12 @@ function terminalShift(rail,key,record){
       <span><b data-stat="miss"></b> missade</span><span class="combo23"><b data-stat="streak"></b> i rad</span></header>
     <div class="quay23"><span>Rekord · ${s.records[record]||0}</span><output aria-live="polite"></output></div>
     <div class="machine23"><div data-belt></div></div>
-    <div class="racks23">${types.map(t=>`<div data-bin="${t.id}">${tag(t)}${rail?'':'<span>'+t.label+'</span>'}</div>`).join('')}</div>
+    <div class="racks23">${types.map((t,i)=>`<div data-bin="${t.id}" style="--art:url(${rack(i)})"><div class="sign23">${tag(t)}${rail?'':'<span>'+t.label+'</span>'}</div></div>`).join('')}</div>
   </section>`,[]);
   const root=$('body').firstElementChild,output=root.querySelector('output');
   let combo=0,fade;
   runConveyor({root,types,sequence,...spacing,attempts:rail?2:1,
-    renderItem:t=>`<div class="freight23"><div>${tag(t)}</div></div>`,
+    renderItem:t=>`<div class="freight23" style="--art:url(${freightArt(rail)})"><div>${tag(t)}</div></div>`,
     onChange(score,event,bin){
       root.querySelectorAll('[data-stat]').forEach(el=>el.textContent=score[el.dataset.stat]);
       root.classList.toggle('closing23',score.seconds<=10);
