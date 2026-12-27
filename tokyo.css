@@ -40,7 +40,7 @@
   #map:is(.tokyoMap,.bangkokMap,.sydneyMap,.nyMap,.rioMap,.kirunaMap) ~ nav button {min-height:46px}
 }
 @media (orientation:landscape) and (max-height:550px) {
-  #modal:open:has(.task15) {width:min(850px,96vw);max-width:96vw;padding:6px}
+  #modal[open]:has(.task15) {width:min(850px,96vw);max-width:96vw;padding:6px}
   .task15 {grid-template-columns:2fr 3fr;gap:8px;align-items:center;font-size:12px}
   .task15 button {min-height:44px;padding:2px;font-size:13px}
   .task15 svg {height:20px}

@@ -1,7 +1,7 @@
 .catchGuide{display:flex;gap:4px;text-align:center;margin:8px 0;font-weight:bold;color:#244e49}
 .catchGuide span{flex:1;min-width:0;background:#fffae8;border:1px solid #d6bc8b;border-radius:10px}
 #modal .catchGuide img{object-fit:contain;display:block;width:100%;height:clamp(34px,7dvh,58px)}
-#modal:open:has(.harbour23){
+#modal[open]:has(.harbour23){
   --left23:max(10px,env(safe-area-inset-left));
   --right23:max(10px,env(safe-area-inset-right));
   --bar23:clamp(48px,12dvh,68px);

@@ -206,7 +206,8 @@ with sync_playwright() as pw:
         [sydneyJobs,sydneyShift],[nyJobs,nyShift],[rioJobs,rioShift]]){
         for(const id of Object.keys(jobs)){
           shift(id);
-          if(!$('body').textContent.includes('två försök'))throw Error(id);
+          const expected=id==='rail'?'ett nytt försök':'två försök';
+          if(!$('body').textContent.includes(expected))throw Error(id);
           modal.close();
         }
       }

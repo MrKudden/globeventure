@@ -47,7 +47,7 @@
   .chart16 button {font-size:10px;padding:0}
 }
 @media (orientation:landscape) and (max-height:550px) {
-  #modal:open:has(.task16) {width:min(920px,96vw);max-width:96vw;padding:6px}
+  #modal[open]:has(.task16) {width:min(920px,96vw);max-width:96vw;padding:6px}
   .task16 {grid-template-columns:3fr 2fr;gap:6px;font-size:13px}
   .chart16 {height:min(53dvh,255px);min-height:calc(55px * var(--rows))}
   .chart16 button {font-size:11px;min-height:44px}

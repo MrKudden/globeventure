@@ -86,6 +86,9 @@ with sync_playwright() as pw:
             dest=cities[(cities.index(city)+1)%len(cities)]
             p.select_option('.atlasPicker',dest)
             check('.hero21 img')
+            if city=='Stockholm':
+                print('Atlas',ev("""()=>['modal','body'].map(id=>$(id).getBoundingClientRect().toJSON())
+                    .concat(document.querySelector('.atlasGo').getBoundingClientRect().toJSON())"""))
             p.click('.atlasGo')
             assert p.locator('.fare21').count()>0
             ev("modal.close();developerMenu()")

@@ -222,7 +222,11 @@ with sync_playwright() as pw:
                 const r=b.getBoundingClientRect();
                 return r.height>=44 && r.width>=44 && r.top>=0 && r.bottom<=innerHeight &&
                   b.scrollWidth<=b.clientWidth && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-            })"""), (w,game)
+            })"""), (w,game,ev("""[...document.querySelectorAll('.task16 button,#choices button')].map(b=>{
+              const r=b.getBoundingClientRect();
+              return [b.textContent.trim(),r.width,r.height,r.y,b.scrollWidth,b.clientWidth,
+                      b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))];
+            })"""))
             if game=='garlandRound':
                 flower(pattern()[0])
             else:
