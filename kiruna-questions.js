@@ -16,7 +16,7 @@ Vad heter Kiruna på nordsamiska?|Giron
 Vad heter Kiruna på meänkieli?|Kiiruna
 Vad heter det samiska traditionella området på nordsamiska?|Sápmi
 Vilket namn har sjön vid Kirunas gamla centrum på svenska kartor?|Luossajärvi
-Vilket namn bär det svenska samiska folkvalda organet på svenska?|Sametinget
+Vad heter det folkvalda samiska organ som också är en statlig myndighet i Sverige?|Sametinget
 
 Vilken fågel förknippas med namnet Giron?|Fjällripa
 Vilket hjortdjur hålls inom renskötseln?|Ren
@@ -26,7 +26,7 @@ Vilken stor uggla är vit med varierande mörka teckningar?|Fjälluggla
 
 Vilken älv ger is till hotellet i Jukkasjärvi?|Torne älv
 Vilken sjö ligger vid Abisko?|Torneträsk
-Vilken älv bildar riksgräns vid Karesuando?|Muonio älv
+Vilken älv bildar gränsen mellan Karesuando och Karesuvanto?|Muonio älv
 Vilken älv passerar Gällivares samhälle?|Vassaraälven
 Vilken älv passerar Boden på väg mot Luleå?|Lule älv
 
@@ -44,14 +44,14 @@ Vilket samhälle nära norska gränsen är känt för vårskidåkning?|Riksgrän
 
 Vilken polcirkel passerar tåget mellan Boden och Kiruna?|Norra polcirkeln
 Vilken breddgrad delar jorden i två halvklot?|Ekvatorn
-Vilken punkt ligger på 90 grader nordlig bredd?|Nordpolen
-Vad kallas en tänkt linje över jordytan från pol till pol?|Meridian
+Vilken geografisk punkt ligger på 90 graders nordlig bredd?|Geografiska nordpolen
+Vad kallas en linje på jordytan som följer samma longitud från pol till pol?|Meridian
 Vilken tänkt linje går genom jordens båda poler?|Jordaxeln
 
 Vad kallas solen när den syns också vid lokal midnatt i norr?|Midnattssol
 Vad kallas perioden då solen inte går upp under hela dygn?|Polarnatt
 Vilket ljusfenomen kallas aurora borealis?|Norrsken
-Vilken tid på året når solen högst på norra halvklotet?|Sommarsolståndet
+Vid vilken tid på året står solen som högst över horisonten i Kiruna?|Sommarsolståndet
 När är årets kortaste dag i norra Sverige?|Vintersolståndet
 
 Vilken månad inträffar sommarsolståndet i Kiruna?|Juni
@@ -88,7 +88,7 @@ Vilken växt bildar ofta trädgräns i svenska fjällen?|Fjällbjörk
 Vilket orange bär växer på myrar?|Hjortron
 Vilket rött bär växer på lågt ris med vintergröna blad i skogsmark?|Lingon
 Vilket mörkblått skogsbär färgar ofta tungan blå?|Blåbär
-Vad kallas en vanlig grupp lavar som renar äter på vintern?|Renlavar
+Vilken grupp av marklavar är viktig vinterföda för renar?|Renlavar
 
 Vad mäter en termometer?|Temperatur
 Vad visar en vindmätare som anges i meter per sekund?|Vindhastighet
@@ -144,7 +144,7 @@ Vad gör råkulorna hållfasta med hjälp av hög temperatur?|Bränning
 Vilken byggnad ovanför ett schakt kan rymma gruvspel?|Lave
 Vad förser underjordsutrymmen med frisk luft?|Ventilation
 Vad leder bort vatten som samlas på djupet?|Gruvpumpar
-Vilken anordning flyttar en rad vagnar mellan två spår vid ett vägval?|Spårväxel
+Vilken anordning leder vagnarna från ett spår till ett annat?|Spårväxel
 Vilken transportlösning för malm har en lång rörlig rem?|Bandtransportör
 
 Vad har gjort att delar av Kiruna behöver flytta för fortsatt brytning?|Markdeformationer
@@ -222,7 +222,7 @@ Vilket år invigdes det nya stadshuset?|2018
 Vilken kung invigde Kirunas nya stadshus?|Carl XVI Gustaf
 Vilken roll fick Kristallen som första färdiga byggnad i centrumflytten?|Startpunkt för nya centrum
 
-Vilken form har stadshusets yttre byggnad sedd uppifrån?|Cirkel
+Vilken geometrisk form har Kristallens yttre byggnad sedd uppifrån?|Cirkel
 Vad påminner den kantiga inre byggnadsvolymen om?|En kristall
 Vilket lokalt tema knyter namnet och formerna an till?|Mineral och berggrund
 Vilken färg dominerar på den yttre fasaden?|Vit
@@ -249,8 +249,8 @@ Vad bör du fråga personalen om innan du tar bilder i en utställning?|Fotoregl
 kSpace:rioQuestions(`
 Vilket år invigdes Esrange?|1966
 Vilken europeisk organisation grundade Esrange?|ESRO
-Vilket svenskt bolag tog över Esrange 1972?|Swedish Space Corporation
-I vilket väderstreck ligger Esrange från Kiruna tätort?|Österut
+Vilket svenskt bolag tog över Esrange 1972?|Rymdbolaget (SSC)
+I vilken riktning ligger Esrange från centrala Kiruna?|Österut, något mot norr
 Vilket geografiskt läge gör Esrange särskilt intressant för norrskensstudier?|Nära norrskensovalen
 
 Vad används för korta experiment på hög höjd längs en ballistisk bana?|Sondraket
@@ -315,16 +315,16 @@ Vad kallas samernas traditionella område på nordsamiska?|Sápmi
 Vilken status har samerna i Sverige utöver att vara en nationell minoritet?|Urfolk
 Vilka fyra länder omfattar Sápmi delar av?|Norge, Sverige, Finland och Ryssland
 
-Vilket nordsamiskt ord betyder sjö och återkommer i ortnamn?|Jávri
+Vilket nordsamiskt ord för sjö återkommer i ortnamn?|Jávri
 Vad betyder det nordsamiska ordet johka på en karta?|Älv eller å
 Vad betyder det nordsamiska ordet vággi i ett dalnamn?|Dal
-Vilket språk hör ändelsen järvi i Jukkasjärvi språkligt samman med?|Finska
+Vad betyder järvi på finska, som i namnet Jukkasjärvi?|Sjö
 Vad behöver kontrolleras när ett namn finns med olika samiska stavningar?|Lokalt språk och vedertagen namnform
 
 Vilket ord använder Ánne på nordsamiska om samisk slöjd och hantverk?|Duodji
 Vilket nordsamiskt ord används om samisk dräkt?|Gákti
 Vad kallas den samiska vokaltradition som bland annat kan gestalta en person eller plats?|Jojk
-Vad är en sameby i svensk rätt?|En ekonomisk och administrativ sammanslutning för renskötsel
+Vad avser begreppet sameby i Sverige?|Både ett geografiskt område och en sammanslutning för renskötsel
 Vilken formulering beskriver språklig variation i Sápmi?|Det finns flera samiska språk
 
 En deltagare vill spela in en personlig berättelse. Vad behövs först?|Berättarens samtycke till inspelningen

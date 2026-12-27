@@ -1,4 +1,4 @@
-function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,work2,guide,shops,cost,oldCities,page,seal}) {
+function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,work2,guide,shops,cost,oldCities,page,seal,travelIcon=6}) {
   function check(ok,why) {
     if(!ok) throw Error(why+' · '+$('title').textContent+' '+$('body').innerText.slice(0,100));
   }
@@ -46,7 +46,7 @@ function checkCity(city,{sights,places,jobs,startShift,mission1,mission2,work1,w
   check($('body').querySelector(seal),'Stamp');
   modal.close();
   s.energy=s.food=100;
-  const icons=[0,0,0,0,0,0,1,1,2,2,3,3,4,6];
+  const icons=[0,0,0,0,0,0,1,1,2,2,3,3,4,travelIcon];
   check(places.length===icons.length && places.every(({button},i)=>
     button.querySelector('img').src.endsWith('/i'+icons[i]+'.webp')),'Icons');
   for(const [name,id] of sights) {

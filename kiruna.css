@@ -1,28 +1,3 @@
-/* Development directory, removed when the original map is available. */
-#map.kirunaList {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
-  gap:10px;padding:12px;overflow:auto;align-content:start;width:100%;max-height:62dvh;max-width:980px;
-  box-sizing:border-box;scroll-padding:8px;
-}
-#map.kirunaList>img {display:none}
-#map.kirunaList .pin[data-city="Kiruna"] {
-  position:static;transform:none;width:auto;height:auto;min-height:56px;display:flex;
-  align-items:center;gap:6px;padding:6px;color:#244e49;text-align:left;border-radius:10px;
-  background:#fff7dc;border:1px solid #b69158
-}
-#map.kirunaList .pin[data-city="Kiruna"]:is(:focus,:hover,:active) {background:#ffe5af}
-#map.kirunaList .pin img {width:27px;height:27px}
-#map.kirunaList .pin span {
-  position:static;display:block;white-space:normal;transform:none;padding:0;overflow-wrap:anywhere;
-  color:inherit;background:none;font:600 13px/1.3 system-ui
-}
-#map.kirunaList .pin[data-status]::after {display:none}
-@media (max-width:540px) and (orientation:portrait) {
-  #map.kirunaList {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
-  #map.kirunaList .pin span {font-size:12px}
-  #map.kirunaList ~ nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  #map.kirunaList ~ nav button {min-height:46px}
-}
 .task20 {text-align:center;color:#143d57;font:600 15px/1.3 system-ui}
 .task20 button,#modal:has(.task20) #choices button {min-width:44px;min-height:44px;touch-action:manipulation;font:600 14px/1.2 system-ui;padding:4px}
 #modal:has(.task20) #choices {display:flex;gap:4px;margin-top:6px}
@@ -50,4 +25,14 @@
   .task20 {font-size:13px}
   .block20 button {width:44px;height:44px}
   #modal:has(.ice20) #body {margin:0;padding:0}
+}
+
+.rails20 .hint20,.model20 .hint20 {outline:2px solid #123;background:#ffd485;color:#123}
+.model20 .matched20 {color:transparent;background:#e4e6df}
+/* Keep all five rows visible beside the tools on short landscape screens. */
+@media (min-width:510px) and (max-height:360px) {
+  #modal:open:has(.ice20) {grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:auto 1fr;gap:4px}
+  #modal:open:has(.ice20)>#body {grid-column:1;grid-row:2}
+  #modal:open:has(.ice20)>#choices {grid-column:2;grid-row:2;flex-direction:column;flex-wrap:nowrap;margin:0}
+  #modal:open:has(.ice20)>.close {justify-self:end;width:44px}
 }

@@ -51,3 +51,7 @@ python tests/cairo.py
 ```
 
 Rio-testet kontrollerar bland annat uppgradering från v0.18.1 via v0.19.0, frågestruktur, resor, minispel, ljudavstängning, ekonomin och fem skärmstorlekar. Det räknar självständigt ut alla tillåtna kabinplaner. Alla tio rytmer testas med simulerad klocka. Dessutom jämförs ljudanrop och synliga markeringar i realtid under första demonstrationen och en rytm spelas med simulerade pektryck i realtid. Testerna ersätter inte en separat faktagranskning eller lyssning på fysiska enheter.
+
+## Inför slutpoleringen av v1.0
+
+Sambaskolans rytmspel behöver tydligare visuella rytmsignaler, längre tidsfönster för varje slag och en långsammare introduktion. Prova ändringarna med både påslaget och avstängt ljud på pekskärm. Detta är en planerad förbättring. Rytmspelet är oförändrat i v0.20.1.

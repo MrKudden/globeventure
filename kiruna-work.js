@@ -67,10 +67,10 @@ Vad registrerar drifttid i timmar?|Timräknare
 Vad varnar vid onormal värme i en motor?|Temperaturlarm
 Vad kan läsa en tryckt streckkod på en fraktsedel?|Skanner
 
-Vad heter avståndet mellan rälernas insidor?|Spårvidd
+Vad kallas avståndet mellan rälhuvudenas insidor?|Spårvidd
 Vad kallas den yttersta tillåtna konturen för last på järnväg?|Lastprofil
 Vad kallas den vikt som en axel belastar spåret med?|Axellast
-Vad kallas avståndet från inbromsningens början tills fordonet står still?|Bromssträcka
+Vad kallas sträckan från det att bromsarna börjar verka tills fordonet står still?|Bromssträcka
 Vad kallas ett spår som slutar utan vidare förbindelse?|Stickspår
 
 Vad kallas berg som ännu inte brutits loss?|Fast berg
@@ -193,7 +193,7 @@ Vilken egenskap hos is gör att bakgrundsljus kan synas igenom den?|Genomskinlig
 Vad kallas ytan under en stående figur?|Bas
 Vilken del av en ritning visar motivet rakt framifrån?|Frontvy
 Vad kallas en skulpturs yttre kontur mot en ljus vägg?|Silhuett
-Vad kallas den tomma formen mellan två ispelare i en komposition?|Negativt utrymme
+Vad kallas mellanrummet som bildar en egen form mellan två ispelare i en komposition?|Negativt utrymme
 
 Varför studerar Elin blocket från flera håll före arbetet?|För att hitta sprickor och inneslutningar
 Varför börjar hon med de stora formerna?|För att fastställa proportionerna
@@ -275,7 +275,7 @@ Vad gör att en matt yta skickar ljus åt många håll?|Diffus spridning
 Vad kallas området bakom en ogenomskinlig del dit direkt ljus inte når?|Skugga
 Vad kallas skillnaden mellan ljusa och mörka partier i bilden?|Kontrast
 
-Vilken placering av ljuset framhäver ofta genomskinlig is mot betraktaren?|Bakom skulpturen
+Var placeras ljuskällan för att ge skulpturen motljus från publikens synvinkel?|Bakom skulpturen
 Vilken ljusriktning visar ojämnheter genom långa skuggor längs ytan?|Släpljus från sidan
 Vad kallas jämnt ljus som kommer från en stor lysande yta?|Mjukt ljus
 Vad heter en liten intensiv spegling på en blank kant?|Högdager

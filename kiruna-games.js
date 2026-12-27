@@ -22,6 +22,7 @@ function oreRound(round,submit){
     const [goal,weight]=queue[wagon];
     const valid=i=>tracks[i][0]===goal && tracks[i][1]>=weight && limits[i>>1]>=weight;
     const best=tracks.findIndex((_,i)=>valid(i));
+    const suggested=hint?(branch===(best>>1)?'track':'switch'):'';
     const route=i=>'AB'[i>>1]+(i%2+1);
     const tip=branch<0?'Välj växel '+(round?'för '+goal:'A')+'.':
       limits[branch]<weight?'Växeln tål för lite. Byt växel.':
@@ -31,10 +32,10 @@ function oreRound(round,submit){
     show('Gruvan · '+(round+1)+'/5',`<section class="task20">
       <strong>Vagn ${wagon+1}/${queue.length} · ${weight} t → ${goal}</strong>
       <div class="rails20">${limits.map((limit,b)=>`<div>
-        <button data-switch="${b}" aria-pressed="${branch===b}">Växel ${'AB'[b]} · max ${limit} t</button>
+        <button data-switch="${b}" class="${suggested==='switch'&&b===(best>>1)?'hint20':''}" aria-pressed="${branch===b}">Växel ${'AB'[b]} · max ${limit} t</button>
         ${tracks.slice(2*b,2*b+2).map(([name,max],j)=>{
           const i=2*b+j;
-          return `<button data-track="${i}" aria-pressed="${i===track}" ${branch===b?'':'disabled'}>${route(i)} → ${name}<br>max ${max} t</button>`;
+          return `<button data-track="${i}" class="${suggested==='track'&&i===best?'hint20':''}" aria-pressed="${i===track}" ${branch===b?'':'disabled'}>${route(i)} → ${name}<br>max ${max} t</button>`;
         }).join('')}</div>`).join('')}</div>
       <div role="status">${hint?'Välj växel '+route(best)[0]+' → '+route(best)+'.':tip}</div></section>`,
       [['Ledtråd',()=>draw(true)],['Kör',()=>{
@@ -44,7 +45,7 @@ function oreRound(round,submit){
       }]]);
     $('choices').lastChild.disabled=track<0||!valid(track);
     $('body').querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{
-      branch=+b.dataset.switch;track=-1;sound12.effect('sort');draw();
+      branch=+b.dataset.switch;track=-1;sound12.effect('sort');draw(hint && branch===(best>>1));
     });
     $('body').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{
       track=+b.dataset.track;sound12.effect('sort');draw();
@@ -77,6 +78,9 @@ function iceRound(round,submit){
     const next=cells.findIndex((_,i)=>model[i]==='0'&&!cuts.includes(i));
     cells.forEach((b,i)=>{
       const cut=cuts.includes(i);
+      const ref=$('body').querySelector('.model20').children[i];
+      ref.classList.toggle('matched20',cut && model[i]==='0');
+      ref.classList.toggle('hint20',hint && i===next && !error);
       b.className=cut?(model[i]==='1'?'error20':'cut20'):hint&&i===next&&!error?'hint20':'keep20';
       b.textContent=cut?(model[i]==='1'?'!':''):hint&&!error&&i===next?'×':'';
       b.disabled=cut||error;
@@ -87,6 +91,7 @@ function iceRound(round,submit){
     $('body').querySelector('.ice20 [role=status]').textContent=error?'Ångra felhugget!':matches()?'Tryck Klar!':
       hint?'Ta bort × i isen.':(model.split('0').length-1-cuts.length)+' kvar';
     $('choices').firstChild.disabled=!cuts.length;
+    $('choices').children[1].disabled=matches()||error;
     $('choices').lastChild.disabled=!matches();
   }
   draw(round===0);
