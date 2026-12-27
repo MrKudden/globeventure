@@ -1,4 +1,4 @@
-# The World Atlas · Globeventure v0.21.0
+# The World Atlas · Globeventure v0.21.1
 
 Atlasen öppnas från Resa eller resemarkören i varje stad. Dra, nyp med två fingrar, använd mushjulet eller tryck på en grupp. När kartan har tangentbordsfokus fungerar piltangenter, plus, minus och Home. Globen visar hela världen. Hitta stad ger direkt tillgång till alla destinationer oavsett zoomnivå.
 
@@ -9,7 +9,7 @@ Atlasen öppnas från Resa eller resemarkören i varje stad. Dra, nyp med två f
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) Admin 0, skala 1:50 miljoner, public domain. Vektorerna är generaliserade för översiktskartor. Gränser återges enligt källversionen och kan avvika från dagens förhållanden.
 - [world-atlas 2.0.2](https://github.com/topojson/world-atlas) distribuerar Natural Earth 4.1.0 som TopoJSON. Filen `countries-50m.json` innehåller kustlinjer och länder. TopoJSON Client läser geometrin. D3 Geo projicerar den med Natural Earth I. Licenstexterna för world-atlas och D3 Geo finns nedan.
 - `assets/earth.js` innehåller vektorbanor för kust, nationsgränser och gradnät. `assets/sea21.webp` och `assets/land21.webp` är egenproducerade texturer med stiliserade bergsstråk. Färg och skuggning utgör inga uppmätta höjddata.
-- Allt levereras lokalt via `globeventure-0210`. Inga externa anrop behövs när spelet har cachats.
+- Allt levereras lokalt via `globeventure-0211`. Inga externa anrop behövs när spelet har cachats.
 
 ## Underhåll
 
@@ -22,13 +22,13 @@ python -m pip install numpy scipy Pillow
 python scripts/atlas-wash.py
 ```
 
-Städerna i `destinations` anges i passordning med stadens sparnyckel, longitud och latitud i decimalgrader. Lägg till land, stadsinnehåll, ankomstbild, kortuppgifter och giltiga resealternativ för en ny destination. Markörer, gruppering och etiketter beräknas vid visning. Ingen stad finns inritad i kartunderlaget. Stockholm använder sin stadskarta i kortet eftersom det saknas en särskild ankomstbild.
+Städerna i `destinations` anges i passordning med stadens sparnyckel, longitud och latitud i decimalgrader. Lägg till land, stadsinnehåll, ankomstbild, kortuppgifter och giltiga resealternativ för en ny destination. Markörer, gruppering och etiketter beräknas vid visning. Ingen stad finns inritad i kartunderlaget. Alla destinationskort använder respektive stads ankomstbild.
 
 `travelOptions` i game.js behåller priser och spelvärden. Atlasens visningsläge sparas bara i minnet. Animationer följer spelets kartinställning och enhetens inställning för minskad rörelse.
 
 ## Testning
 
-Kör `python tests/atlas.py` med Playwright, Chromium och Git-historik inklusive `04a8240`. Testet läser den äldre versionens faktiska erbjudanden för alla stadspar och jämför dem med de nya före bokning. Det provar även pekgester, översikt, gruppering, de tre lägena, destinationskort, sparfil, animation, saldo och offlinebokning. Regressionstesterna finns i tests för Kiruna, Rio, New York, Sydney, Bangkok, Tokyo och Kairo.
+Kör `python tests/atlas.py` med Playwright, Chromium och Git-historik inklusive `04a8240` och `865e7ee`. Testet läser den äldre versionens faktiska erbjudanden för alla stadspar och jämför dem med de nya före bokning. Det provar även pekgester, översikt, gruppering, de tre lägena, destinationskort, sparfil, animation, saldo och offlinebokning. Regressionstesterna finns i tests för Kiruna, Rio, New York, Sydney, Bangkok, Tokyo och Kairo.
 
 ## Licenstexter
 
