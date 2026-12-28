@@ -45,6 +45,20 @@ with sync_playwright() as pw:
     ev("delete s.iceCollection;save();resume();passport('ice')")
     assert '0/60' in p.locator('.album236').inner_text()
     ev('modal.close()')
+    for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        clipped=ev("""()=>{const rnd=Math.random;try{return iceModels.flatMap((group,i)=>group.map((m,j)=>{
+            Math.random=()=>(j+.1)/12;
+            iceRound(i,()=>{});
+            const b=document.querySelectorAll('.block20 button');
+            const off=[b[0],b[b.length-1],document.querySelector('.zoom236'),$('choices').lastChild].some(el=>{
+              const r=el.getBoundingClientRect();
+              return !el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4))||r.width<14;
+            });
+            modal.close();return off?m[0]:null;
+        })).filter(Boolean)}finally{Math.random=rnd}}""")
+        assert not clipped,(w,h,clipped)
+    p.set_viewport_size(dict(width=844,height=390))
     for level in range(5):
         for variant in range(12):
             ev("""([level,v])=>{
@@ -61,6 +75,7 @@ with sync_playwright() as pw:
                 p.locator('.zoom236').tap()
                 assert p.locator('.block20 button').first.bounding_box()['width']>=44
                 p.locator('.block20 button').last.tap()
+                p.wait_for_function("parseFloat(document.querySelector('.frame236').style.left)>0 && parseFloat(document.querySelector('.frame236').style.top)>0")
                 assert p.locator('.block20 button').last.is_disabled()
                 p.locator('#choices button').first.tap()
                 p.locator('.zoom236').tap()

@@ -1,12 +1,18 @@
-# Globeventure v0.23.5 – Ice Sculpting & Sorting Balance
+# Globeventure v0.23.6 – Ice Sculpting Collection
 
 ## Isateljén · Kiruna
 
-Fem nivåer med två alternativa motiv per nivå. Fjälltopp eller timglas, isport eller bägare, gran eller hjärta, fjällräv eller norrskensstjärna och till sist renhorn eller snölykta. Förlagan är statisk. Jämför hela formen och hugg bort is genom att trycka. Ångra återställer den senaste biten. Granska kontrollerar silhuetten utan att markera nästa hugg. Efter en exakt matchning visas den polerade skulpturen i egen vy. Visa resultat går vidare.
+Fem nivåer med tolv handritade motiv vardera. Varje pass väljer ett motiv per nivå i stigande ordning. Spelaren får ett slumpat motiv bland dem som slutförts minst antal gånger på nivån. Efter tolv hela pass utan avbrott har alla 60 visats. En ofärdig form räknas inte.
+
+Rutnäten i `ice-collection.js` går från 5 × 5 till 12 × 12 och omfattar både höga och breda block. Jämför med förlagan och tryck bort is. Förstora ger 64 px per ruta. Dra med ett finger för att flytta blocket. Gul ram på förlagan visar utsnittet. Översikt visar hela blocket igen. Ångra återställer senaste biten och Granska prövar hela formen. Ingen klocka eller ledtråd styr nästa hugg.
+
+### Resedagboken · Isskulpturer
+
+När en godkänd skulptur visas sparas den i den aktiva sparfilens `iceCollection`. Varje motiv har antal färdigställanden, antal felfria och högsta precision. Precision är andelen nödvändiga hugg av nödvändiga hugg plus felhugg, avrundad nedåt till heltal i procent. Ångrade felhugg räknas. Samlingen visar miniatyrer per nivå, antal unika motiv och felfria resultat. Äldre sparfiler börjar med tom samling och behåller tidigare yrkesrekord. Testläget använder sin separata sparfil.
 
 Ett färdigt motiv ger 100 kr och 10 XP i Kultur. Kvalitetsbonusen börjar på 20 kr per motiv. Varje hugg i is som ska vara kvar minskar bonusen med 5 kr, som lägst till noll, även efter ångra. Att ångra ett korrekt hugg kostar inget. Totalt 500–600 kr för hela passet. Avbrutna pass betalas inte. Gränsen ett pass per speldag gäller i ordinarie spel.
 
-### Originalgrafik · bygge 2
+### Originalgrafik
 
 | Fil | Mått | Transparens | Motiv |
 |---|---|---|---|
@@ -16,7 +22,7 @@ Originalbilden används i arbetsvyn och slutvyn med proportionell beskärning kr
 
 ## Gemensam sortering
 
-Alla tre pass pågår i 45 sekunder. Hastigheten ökar från 0,19 till 0,62 bandbredder per sekund. Grundintervallet går från 1 250 till 370 ms med slumpvariation på ±15 procent. Nästa föremål släpps först när det finns plats för hela träffytan. De sista 1,2 sekunderna används till föremål som redan är i rörelse. Skärmstorlek, slump och omförsök påverkar antalet. Gamla rekord och kombobonus finns kvar.
+Alla tre pass pågår i 45 sekunder. I Stockholm och London ökar hastigheten linjärt från 0,34 till 0,58 bandbredder per sekund och grundintervallet minskar linjärt från 750 till 400 ms. Tokyo behåller 0,19 + 0,43 × t^1,35 bandbredder per sekund och 1 250 − 880 × t ms där t är andelen av passet som gått. Alla tre har kvar slumpvariation på ±15 procent kring grundintervallet. Nästa föremål släpps först när det finns plats för hela träffytan. De sista 1,2 sekunderna används till föremål som redan är i rörelse. Skärmstorlek, slump och omförsök påverkar antalet. Gamla rekord och kombobonus finns kvar.
 
 ### Lönegranskning
 
@@ -40,7 +46,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0235b`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0236`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -82,7 +88,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0235b`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0236`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
@@ -107,7 +113,7 @@ Fiskbilder med namn visas före start. Under passet har lådorna bara artnamn. S
 
 ## Tester
 
-Kör med ENGINE=chromium eller ENGINE=webkit. För tests/developer.py väljs motorn med första argumentet. tests/balance.py simulerar hela bandpass och mäter antal ankomster, takt, samtidiga föremål och överlapp. Alla tio motiv kontrolleras inklusive felhugg, ångra och resultatvy. tests/kiruna.py provar hela arbetspasset. CI testar även äldre versioners sparfiler och testlägets isolering. WebKit använder muspekare för drag samt syntetiska pekhändelser för nypzoom. Chromium använder pekhändelser via CDP.
+Kör med ENGINE=chromium eller ENGINE=webkit. För tests/developer.py väljs motorn med första argumentet. tests/balance.py simulerar hela bandpass och mäter antal ankomster, takt, samtidiga föremål och överlapp. Alla 60 motiv kontrolleras för unika former, sammanhängande is, rotation, felhugg, ångra, resultatvy och sparade rekord. tests/kiruna.py provar hela arbetspasset. CI testar även äldre versioners sparfiler och testlägets isolering. WebKit använder muspekare för drag samt syntetiska pekhändelser för nypzoom. Chromium använder pekhändelser via CDP.
 
 Kör `python tests/sorting.py` från projektroten med Playwright, Chromium och Git-historik för b30270e. Testet laddar en sparfil från v0.22, använder pekhändelser och spelar ett helt pass i realtid. Kör även `python tests/atlas.py` och `python tests/characters.py` för regressioner.
 

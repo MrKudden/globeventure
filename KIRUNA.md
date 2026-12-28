@@ -32,7 +32,7 @@ Kartan är schematisk och inkluderar utflyktsmål utanför tätorten. Siffrorna 
 ## Spel och testning
 
 - De tio resvägarna fungerar i båda riktningarna. Nattåget Stockholm–Kiruna via Boden har sittplats och liggplats med olika pris och energiåtgång. Restider, priser och byten är spelvärden.
-- Gruvarbetare ger erfarenhet i Industri och isskulptör i Kultur. Fem nivåer per pass. Gruvans förenklade växlar och tonvärden är övningsexempel. I isateljén visar blått vilken is som behövs. Ett felhugg går att ångra. Ledtråd och ångra är kostnadsfria.
+- Gruvarbetare ger erfarenhet i Industri och isskulptör i Kultur. Fem nivåer per pass. Gruvans förenklade växlar och tonvärden är övningsexempel. I isateljén visar blått vilken is som behövs. Ett felhugg går att ångra. Ångra återställer biten men felhugget påverkar fortfarande precision och bonus. Resedagbokens flik Isskulpturer samlar 60 motiv. Se MINIGAMES.md för rotation och rekord.
 - Ánnes skyltgranskning och Viktors fototur ger vardera 350 kr och 70 XP vid minst två rätt av tre. Stadsquizet finns hos Ánne.
 - Kör `python tests/kiruna.py` från projektroten med Playwright, Chromium och Git-historik. Kör även motsvarande test för rio, newyork, sydney, bangkok, tokyo och cairo.
 

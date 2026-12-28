@@ -127,3 +127,11 @@
 @media (orientation:portrait) {
  .ice20 small:not(:empty){position:static;padding:0}
 }
+.frame236{position:absolute;box-sizing:border-box;border:2px solid #ffdb76;box-shadow:0 0 0 1px #16314c,inset 0 0 0 1px #16314c;pointer-events:none}
+@media (min-height:461px) and (orientation:landscape){
+ #modal:has(.ice20){width:min(94vw,850px);max-width:94vw}
+}
+#modal:has(.ice20) #body{container-type:inline-size}
+@media (orientation:landscape){
+ .ice20{--cell:min(62px,calc(var(--space)/var(--rows)),calc((100cqw - var(--plan) - 22px)/var(--cols)))}
+}

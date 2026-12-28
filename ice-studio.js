@@ -88,11 +88,31 @@ function iceRound(round,submit,award=()=>{}){
   const block=$('body').querySelector('.block20'),cells=[...block.querySelectorAll('button')];
   const status=$('body').querySelector('[role=status]');
   const pan=block.parentElement,zoom=$('body').querySelector('.zoom236');
+  // Show the viewport on the reference, without evaluating any individual cut.
+  const model=$('body').querySelector('.model20');
+  const frame=document.createElement('i');
+  frame.className='frame236';
+  model.append(frame);
+  function locate(){
+    frame.hidden=!pan.classList.contains('large236');
+    frame.style.left=100*pan.scrollLeft/pan.scrollWidth+'%';
+    frame.style.top=100*pan.scrollTop/pan.scrollHeight+'%';
+    frame.style.width=100*pan.clientWidth/pan.scrollWidth+'%';
+    frame.style.height=100*pan.clientHeight/pan.scrollHeight+'%';
+  }
+  pan.onscroll=locate;
+  const observer=new ResizeObserver(()=>{
+    if(!pan.isConnected)observer.disconnect();
+    else locate();
+  });
+  observer.observe(pan);
+  locate();
   zoom.onclick=()=>{
     const large=pan.classList.toggle('large236');
     zoom.textContent=large?'Översikt':'Förstora';
     zoom.setAttribute('aria-pressed',String(large));
     pan.scrollTop=pan.scrollLeft=0;
+    locate();
   };
   // Keep the crystal facets in place. Only update the cut outline and clipping path.
   const surface=block.firstElementChild;
