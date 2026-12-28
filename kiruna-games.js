@@ -3,7 +3,7 @@ function kirunaShift(id){
   let quality=0;
   playShift(kirunaJobs[id],5,mine?
     'Lennart visar vägen. Läs vagnens mål och vikt. Ställ första växeln på A eller B och välj sedan ett spår till rätt mål. Både växeln och spåret måste tåla lasten. Kontrollera den markerade vägen och tryck Kör. Skicka alla vagnar.':
-    'Jämför silhuetten med isblocket. Tryck bort is tills formen stämmer. Ångra återställer senaste biten. Välj Granska för att se skulpturen. Varje motiv ger 20 kr i kvalitetsbonus, minus 5 kr per felhugg även om du ångrar.',
+    'Jämför silhuetten med isblocket. Välj Förstora och dra för att flytta ett stort block. Tryck bort is tills formen stämmer. Ångra återställer senaste biten. Välj Granska för att se skulpturen. Varje motiv ger 20 kr i kvalitetsbonus, minus 5 kr per felhugg även om du ångrar.',
     mine?oreRound:(round,submit)=>iceRound(round,submit,points=>quality+=points),true,mine?null:()=>quality);
 }
 

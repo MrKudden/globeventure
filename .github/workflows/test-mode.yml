@@ -1,7 +1,7 @@
 name: Globeventure browser regression
 on:
   push:
-    branches: [dev/test-mode-v0.23.4, dev/ice-sculpting-v0.23.5]
+    branches: [dev/test-mode-v0.23.4, dev/ice-sculpting-v0.23.5, dev/ice-collection-v0.23.6]
     paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:

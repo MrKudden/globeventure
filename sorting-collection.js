@@ -60,6 +60,7 @@ function terminalShift(rail,key,record){
   const root=$('body').firstElementChild,output=root.querySelector('output');
   let combo=0,fade,firstSix=false;
   runConveyor({root,types,sequence,attempts:rail?2:1,
+    ...(rail?{speed:tokyoSpeed,interval:tokyoDelay}:{}),
     renderItem:t=>`<div class="freight23" style="--art:url(${freightArt(rail)})"><div>${tag(t)}</div></div>`,
     onChange(score,event,bin){
       root.querySelectorAll('[data-stat]').forEach(el=>el.textContent=score[el.dataset.stat]);

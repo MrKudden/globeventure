@@ -1,6 +1,8 @@
 // Normalized progress. One random draw per dispatch, independent of frame rate.
-function conveyorSpeed(f){return (.19+.43*f**1.35)/1000}
-function arrivalDelay(f){return (1250-880*f)*(.85+.30*Math.random())}
+function tokyoSpeed(f){return (.19+.43*f**1.35)/1000}
+function tokyoDelay(f){return (1250-880*f)*(.85+.30*Math.random())}
+function conveyorSpeed(f){return (.34+.24*f)/1000}
+function arrivalDelay(f){return (750-350*f)*(.85+.30*Math.random())}
 // One belt per root. The host supplies artwork, rules, feedback and settlement.
 // Coordinates are normalized to belt width so rotation keeps items on the belt.
 function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onChange,onFinish,

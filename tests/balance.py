@@ -24,18 +24,63 @@ with sync_playwright() as pw:
     p.set_viewport_size(dict(width=844,height=390))
     p.goto(url)
     ev('setup();start()')
+    assert ev("""()=>{
+      const models=iceModels.flat(), shapes=new Set(),names=new Set();
+      for(const [name,...rows] of models){
+        const w=rows[0].length,h=rows.length;
+        if(w<5||h<5||w>12||h>12||rows.some(r=>r.length!==w||!/^[01]+$/.test(r)))return false;
+        const cells=new Set([...rows.join('')].flatMap((v,i)=>v==='1'?[i]:[]));
+        if(!cells.size||cells.size===w*h)return false;
+        const queue=[cells.values().next().value];
+        for(const i of queue)if(cells.delete(i)){
+          queue.push(i-w,i+w);
+          if(i%w)queue.push(i-1);
+          if(i%w<w-1)queue.push(i+1);
+        }
+        if(cells.size)return false;
+        shapes.add(rows.join('/'));names.add(name);
+      }
+      return names.size===60&&shapes.size===60&&iceModels.length===5&&iceModels.every(g=>g.length===12);
+    }""")
+    ev("delete s.iceCollection;save();resume();passport('ice')")
+    assert '0/60' in p.locator('.album236').inner_text()
+    ev('modal.close()')
+    for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        clipped=ev("""()=>{const rnd=Math.random;try{return iceModels.flatMap((group,i)=>group.map((m,j)=>{
+            Math.random=()=>(j+.1)/12;
+            iceRound(i,()=>{});
+            const b=document.querySelectorAll('.block20 button');
+            const off=[b[0],b[b.length-1],document.querySelector('.zoom236'),$('choices').lastChild].some(el=>{
+              const r=el.getBoundingClientRect();
+              return !el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4))||r.width<14;
+            });
+            modal.close();return off?m[0]:null;
+        })).filter(Boolean)}finally{Math.random=rnd}}""")
+        assert not clipped,(w,h,clipped)
+    p.set_viewport_size(dict(width=844,height=390))
     for level in range(5):
-        for variant in [0,1]:
+        for variant in range(12):
             ev("""([level,v])=>{
               const rnd=Math.random;
               try{
-                Math.random=()=>v*.9;
+                Math.random=()=>v/12;
                 window.points=-1;
                 iceRound(level,()=>window.submitted=true,x=>window.points=x);
               }finally{Math.random=rnd}
             }""",[level,variant])
             assert p.locator('.block20 .hint20').count()==0
-            assert p.locator('.block20 button').first.bounding_box()['width']>=44
+            assert ev("document.querySelector('.pan236').scrollWidth<=document.querySelector('.pan236').clientWidth+1")
+            if level==4 and variant==0:
+                p.locator('.zoom236').tap()
+                assert p.locator('.block20 button').first.bounding_box()['width']>=44
+                p.locator('.block20 button').last.tap()
+                p.wait_for_function("parseFloat(document.querySelector('.frame236').style.left)>0 && parseFloat(document.querySelector('.frame236').style.top)>0")
+                assert p.locator('.block20 button').last.is_disabled()
+                p.locator('#choices button').first.tap()
+                p.locator('.zoom236').tap()
+                ev("modal.close()")
+                ev("iceRound(4,()=>window.submitted=true,x=>window.points=x)")
             ev("""()=>{
               const cells=[...document.querySelectorAll('.block20 button')];
               const model=[...document.querySelectorAll('.model20 span')];
@@ -55,7 +100,25 @@ with sync_playwright() as pw:
             p.locator('#choices button').first.click()
             assert ev('submitted && points===(matchMedia("(prefers-reduced-motion: reduce)").matches?20:15)')
             ev("modal.close()")
-    print('All ten models, undo, precision and reveal OK')
+    assert ev('Object.keys(s.iceCollection).length')==60
+    ev("""()=>{
+      const name=chooseIce(0)[0];
+      collectIce(name,8,0);collectIce(name,8,2);
+      resume();
+      const entry=s.iceCollection[name];
+      if(entry.best!==100||entry.count!==3||!entry.perfect)throw Error('Precision record');
+      passport('ice',4);
+    }""")
+    assert p.locator('.cards236 svg').count()==12 and '60/60' in p.locator('.album236').inner_text()
+    assert ev("""()=>{
+      const rnd=Math.random;
+      try{
+        Math.random=()=>.5;
+        return [0,.5,1].every(f=>Math.abs(conveyorSpeed(f)*1000-(.34+.24*f))<1e-8 &&
+          arrivalDelay(f)===750-350*f && tokyoSpeed(f)===(.19+.43*f**1.35)/1000 && tokyoDelay(f)===1250-880*f);
+      }finally{Math.random=rnd}
+    }""")
+    print('All 60 models, rotation, undo, precision, collection, curves and reveal OK')
     ev("window.frames235=[]; window.requestAnimationFrame=f=>frames235.push(f);window.t235=0;performance.now=()=>t235")
     for start in ['fishShift()', 'terminalShift(false,"post","parcel")', 'terminalShift(true,"rail","Bagagesortering")']:
         ev("modal.close();frames235=[];t235=0;"+start)
