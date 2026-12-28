@@ -161,8 +161,8 @@ with sync_playwright() as pw:
             assert 'ett försök kvar' in p.locator('.quay23 output').inner_text()
         move_bag()
     p.wait_for_function('s.records.Bagagesortering===6',timeout=49000)
-    assert ev('s.earned')==earned+1205
-    assert ev('s.career.Industri===110 && s.records.BagagesorteringCombo===6')
+    assert ev('s.earned')==earned+600+6*25+5
+    assert ev('s.career.Industri===80 && s.records.BagagesorteringCombo===6')
     ev("modal.close();tokyoShift('rail')")
     assert 'Dagens pass' in p.locator('#body').inner_text()
     ev('modal.close();s.time+=24;s.food=s.energy=100;render()')
@@ -174,7 +174,7 @@ with sync_playwright() as pw:
         choose(1)
     assert 'Nästa gång' in p.locator('#title').inner_text()
     ev('modal.close()')
-    assert ev('s.earned')==earned+1205
+    assert ev('s.earned')==earned+600+6*25+5
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')

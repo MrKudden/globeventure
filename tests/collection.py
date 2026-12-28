@@ -75,6 +75,7 @@ with sync_playwright() as pw:
     assert ev('[s.earned,s.career.Industri,s.records.parcel,s.energy]')==[earned+310,70,15,80]
     print('London 45s, 10 deliveries, combo, legacy record and career OK')
     ev("modal.close();s.city='Tokyo';render();tokyoShift('rail')")
+    assert '25 kr och 5 XP per rätt' in p.locator('#body').inner_text()
     p.get_by_text('Börja passet').tap()
     baseline=ev('JSON.stringify(s)')
     ev("modal.close()")
@@ -82,6 +83,7 @@ with sync_playwright() as pw:
     assert ev('JSON.stringify(s)')==baseline
     ev("tokyoShift('rail')")
     p.get_by_text('Börja passet').tap()
+    xp_before=ev('s.xp')
     labels=[]
     for w,h in [(844,390),(932,430),(1440,900),(568,320),(390,844),(320,568)]:
         p.set_viewport_size(dict(width=w,height=h))
@@ -90,7 +92,8 @@ with sync_playwright() as pw:
         labels.append(drop(True))
     assert 'Kod saknas' in labels[3] and 'Stad saknas' in labels[5]
     p.wait_for_function('s.records.Bagagesortering===6',timeout=49000)
-    assert ev('[s.earned,s.career.Industri,s.energy]')==[earned+1015,130,60]
+    assert ev('[s.earned,s.career.Industri,s.energy]')==[earned+310+6*25+100+5,100,60]
+    assert ev('s.xp')==xp_before+6*5
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
     offline(p,server)

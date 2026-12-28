@@ -24,18 +24,18 @@ Beräknad lön per felfritt pass inklusive prestationsbonus och 5 kr per fem rä
 
 | Rätt | Stockholm och London | Tokyo |
 |---|---:|---:|
-| 10 | 310 kr | 1 110 kr |
-| 38 | 1 035 kr | 3 935 kr |
-| 58 | 1 555 kr | 5 955 kr |
+| 10 | 310 kr | 360 kr |
+| 38 | 1 035 kr | 1 085 kr |
+| 58 | 1 555 kr | 1 605 kr |
 
-Den högre takten förstärker skillnaden i kronor. Tokyo ger 100 kr och 10 XP per väska jämfört med 25 kr och 5 XP på de andra banden. Lönereglerna är oförändrade. För närmare balans kan Tokyos grundlön sänkas till 25 kr med bibehållen startbonus och XP. Det ger 1 085 kr vid 38 felfria sorteringar.
+Alla tre banden ger 25 kr och 5 XP per rätt. Tokyo ger 100 kr extra för sex rätt från start utan fel eller miss. Stockholm och London ger 50 kr extra vid minst tio rätt utan felsortering.
 
 ## London och Tokyo
 
 Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och `sorting-collection.css`. Reglerna visas före start. Under passet visas bara etiketter, fack, resultat och kort återkoppling. Färg behövs inte för att avgöra rätt fack. Ett avslutat pass kostar fyra timmar och 20 energi med ordinarie hungerregler. Ett avbrott ger ingen lön och förbrukar inget pass.
 
 - **London** – 45 sekunder med paket märkta LDN (London), UK (övriga Storbritannien) eller INT (utland). Samma koder står på behållarna. Rätt paket ger 25 kr och 5 XP i Industri. Minst tio rätt utan felsortering ger 50 kr extra. Det gamla rekordet ligger kvar i `records.parcel`.
-- **Tokyo** – Fortlöpande väskflöde i 45 sekunder, ett pass per speldag. Jämför både stad och kod. Två fack delar stad och två delar kod. Väskor med ”Kod saknas” eller ”Stad saknas” går alltid till Manuell kontroll. Vid första felsläppet återkommer samma väska. Efter två fel eller en miss försvinner väskan. Varje rätt ger 100 kr och 10 XP i Industri. De sex första väskorna rätt utan fel eller miss ger 100 kr extra. Ersättningen per väska är oförändrad så fler rätt kan ge betydligt högre lön och XP. Samma dagsnyckel och `records.Bagagesortering` som förut.
+- **Tokyo** – Fortlöpande väskflöde i 45 sekunder, ett pass per speldag. Jämför både stad och kod. Två fack delar stad och två delar kod. Väskor med ”Kod saknas” eller ”Stad saknas” går alltid till Manuell kontroll. Vid första felsläppet återkommer samma väska. Efter två fel eller en miss försvinner väskan. Varje rätt ger 25 kr och 5 XP i Industri. De sex första väskorna rätt utan fel eller miss ger 100 kr extra. Samma dagsnyckel och `records.Bagagesortering` som förut.
 - **Kombobonus** – 5 kr läggs till ordinarie lön för varje femtal rätt i följd. Fel eller miss bryter serien. De nya rekorden `parcelCombo` och `BagagesorteringCombo` i `records` läses som noll i äldre sparfiler.
 
 ## Integrerad originalgrafik · bygge 2

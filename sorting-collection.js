@@ -22,7 +22,7 @@ function sortingIntro(rail){
   if(rail&&s.jobs[key])return show(job,'<p>Dagens pass är klart. Kom tillbaka i morgon.</p>',[]);
   const record=rail?job:'parcel';
   const rules=rail?
-    'Dra varje väska till facket med samma stad och kod. Saknas en uppgift går väskan till Manuell kontroll. Vid fel får du ett nytt försök. 100 kr per rätt. Sex rätt i följd från start ger 100 kr extra.':
+    'Dra varje väska till facket med samma stad och kod. Saknas en uppgift går väskan till Manuell kontroll. Vid fel får du ett nytt försök. 25 kr och 5 XP per rätt. Sex rätt i följd från start ger 100 kr extra.':
     'Dra paketen till facket med samma kod. LDN gäller London, UK övriga Storbritannien och INT utland. Du får 25 kr per paket och 50 kr extra för minst tio rätt utan felsortering.';
   show(rail?job:'Raj Patel',pic(rail?'yuki':'raj')+
     `<p>${rules}</p><p>Bandet ökar farten. Var femte rätt i följd ger 5 kr extra. Fel och missar bryter serien.</p>
@@ -70,7 +70,7 @@ function terminalShift(rail,key,record){
       if(rail&&score.good===6&&score.streak===6&&!score.bad&&!score.miss)firstSix=true;
       if(bin)sound12.effect(correct?'sort':'wrong');
       output.className=correct?'good':'bad';
-      output.textContent=reward?'★ Kombobonus +5 kr':correct?(rail?'✓ +100 kr':'✓ +25 kr'):
+      output.textContent=reward?'★ Kombobonus +5 kr':correct?'✓ +25 kr':
         event==='retry'?'Fel · ett försök kvar':bin?'Fel fack':'Missad';
       clearTimeout(fade);
       fade=setTimeout(()=>output.textContent='',900);
@@ -82,7 +82,7 @@ function terminalShift(rail,key,record){
         s.jobs[key]=true;
       }else s.used.push('Postterminalen');
       const bonus=rail?(firstSix?100:0):(good>=10&&!bad?50:0);
-      const wage=good*(rail?100:25)+bonus+combo,xp=good*(rail?10:5);
+      const wage=good*25+bonus+combo,xp=good*5;
       tick(4,20);
       s.cash+=wage;s.earned+=wage;s.xp+=xp;
       s.career.Industri=(s.career.Industri||0)+xp;
