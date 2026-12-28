@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.23.7' in p.title()
+    assert '0.23.8' in p.title()
     assert ev("$('city').src.endsWith('/newyork.webp')")
     ev("s.city='Sydney';s.cities=['Sydney'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
@@ -214,7 +214,7 @@ with sync_playwright() as pw:
     print('Both shifts, legal routes, instructions, undo, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0237b') && keys.includes('globeventure-0180') && keys.includes('globeventure-0171')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0238') && keys.includes('globeventure-0180') && keys.includes('globeventure-0171')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')

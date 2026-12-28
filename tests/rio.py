@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.23.7' in p.title()
+    assert '0.23.8' in p.title()
     assert ev("$('city').src.endsWith('/rio.webp')")
     ev("s.city='New York';s.cities=['New York'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
@@ -134,37 +134,42 @@ with sync_playwright() as pw:
     ev('modal.close()')
     earned=ev('s.earned')
     shift(True)
-    # Intercept audio generation, leaving the actual Web Audio nodes connected.
-    ev("""() => {
+    assert ev('samba238.prepare()')
+    ev("""()=>{
       window.hits=[];window.sync=[];
-      const drum=sound12.percussion;
-      sound12.percussion=id=>{
-        const note=document.querySelector('.now19');
-        sync.push([performance.now(),id,Number(note?.dataset.note)]);
-        drum(id);
+      const proto=AudioBufferSourceNode.prototype,original=proto.start;
+      proto.start=function(when,offset){
+        if(this.buffer&&Math.abs(this.buffer.duration-4.72)<.01)
+          hits.push([when,Math.round(offset*1000),this.context.currentTime]);
+        return original.apply(this,arguments)
       };
-      const original=AudioContext.prototype.createOscillator;
-      AudioContext.prototype.createOscillator=function(){
-        const o=original.call(this),start=o.start.bind(o);
-        o.start=t=>{hits.push(o.frequency.value);start(t)};
-        return o;
+      const animate=Element.prototype.animate;
+      Element.prototype.animate=function(...args){
+        if(this.matches('.pads19 [data-drum] i')){
+          const note=document.querySelector('.now19');
+          sync.push([performance.now(),+this.parentNode.dataset.drum,Number(note?.dataset.note)]);
+        }
+        return animate.apply(this,args)
       };
     }""")
     choose()
     assert p.locator('[data-drum]').first.is_disabled()
     p.wait_for_function("!document.querySelector('#choices button').disabled",timeout=9000)
-    assert ev("hits.length>=8")
     beats=ev('sync')
     assert len(beats)==4 and all(i==j for _,i,j in beats),beats
+    leads=[row for row in ev('hits') if row[1]<3005]
+    assert [r[1] for r in leads]==[[0,1440,1935][i] for _,i,_ in beats]
+    assert {3005,3345,3585,4015,4325}.issubset({r[1] for r in ev('hits')})
     jitter=max(abs(t-beats[0][0]-1100*k) for k,(t,_,_) in enumerate(beats))
-    print('Preview max deviation (ms)',jitter)
-    assert jitter<100
-    ev("sound12.set('muted',true);hits.length=0;[0,1,2].forEach(sound12.percussion)")
-    assert ev('hits.length===0')
+    drift=max(abs((r[0]-leads[0][0])*1000-i*1100) for i,r in enumerate(leads))
+    print('Preview max visual/audio deviation (ms)',jitter,drift)
+    assert jitter<100 and drift<100
+    ev("sound12.set('muted',true);hits.length=0")
     for _ in range(5):
         samba_free()
         assert ev("$('title').textContent==='Rätt!'"),(errors,p.locator("#modal").inner_text())
         choose()
+    assert ev('hits.length===0')
     ev("modal.close();sound12.set('muted',false)")
     shift(False)
     for i in range(5):
@@ -194,12 +199,14 @@ with sync_playwright() as pw:
     assert 'Nästa gång' in p.locator('#title').inner_text()
     ev('modal.close()')
     assert ev('s.earned')==earned+1200
-    ev("window.timed=false;rioBeatRound(0,ok=>window.timed=ok)")
+    ev("hits.length=0;window.timed=false;rioBeatRound(0,ok=>window.timed=ok)")
     choose(2)
     for i in range(4):
         p.wait_for_function("document.querySelector('.now19:not([hidden])')")
         tap('[data-drum="'+ev("document.querySelector('.now19:not([hidden])').dataset.note")+'"]')
     p.wait_for_function('window.timed')
+    live=[row for row in ev('hits') if row[1]<3005]
+    assert len(live)==4 and all(abs(t-now)<.03 for t,_,now in live),live
     ev('modal.close()')
     # Advance a deterministic frame clock through a whole paid shift, including rests.
     ev("""()=>{
@@ -242,10 +249,17 @@ with sync_playwright() as pw:
     print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0237b') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0238') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')
+    assert ev("""async()=>{
+      for(const [name,w,h] of [['school',1774,887],['instruments',1536,512]]){
+        const img=new Image();img.src='assets/samba/'+name+'.webp';await img.decode();
+        if(img.width!==w||img.height!==h)return false;
+      }
+      return samba238.prepare()
+    }""")
     assert ev("s.city==='Rio' && s.antonioQuest && s.camilaQuest && s.records.Linbanan===5")
     for w,h in [(320,568),(390,844),(568,320),(844,390),(1440,900)]:
         p.set_viewport_size(dict(width=w,height=h))

@@ -27,11 +27,18 @@ function rioBeatRound(round,submit,session={bonus:0,best:0,patterns:[]}){
     <div class="track237"><div class="zone237"></div>
       ${beats.map(({id})=>`<span aria-label="${pads[id]}" data-note="${id}" style="left:${100*(id+.5)/pads.length}%">${rioSymbols[id]}</span>`).join('')}
     </div>
-    <div class="pads19">${pads.map((_,i)=>`<button data-drum="${i}">${label(i)}</button>`).join('')}</div>
+    <div class="pads19">${pads.map((_,i)=>`<button data-drum="${i}"><i aria-hidden="true" style="--sprite:${50*i}%"></i><span>${label(i)}</span></button>`).join('')}</div>
   </section>`,[['Visa rytm',()=>begin('demo')],['Egen takt',()=>begin('free')],['Spela',()=>begin('live')]]);
   const root=document.querySelector('.samba19'),track=root.querySelector('.track237');
   const status=root.querySelector('strong'),score=root.querySelector('b');
   const notes=[...track.querySelectorAll('[data-note]')],buttons=[...root.querySelectorAll('[data-drum]')];
+  const ensemble=samba238.ensemble(root,period,beats);
+  function accent(id){
+    if(document.querySelector('.motionoff')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const icon=buttons[id].querySelector('i');
+    icon.animate([{transform:'scale(1)'},{transform:'translateY(3px) scale(.93) rotate(-3deg)'},
+      {transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:195,easing:'ease-out'});
+  }
   const actions=[...$('choices').children];
   let origin,mode,index,frame,sounded,deviation;
   const due=i=>origin+beats[i].pulse*period;
@@ -39,6 +46,7 @@ function rioBeatRound(round,submit,session={bonus:0,best:0,patterns:[]}){
     cancelAnimationFrame(frame);
     mode=next;index=0;sounded=0;deviation=0;
     origin=performance.now()+lead;
+    ensemble.begin(mode,origin);
     score.textContent='0 / '+beats.length;
     status.textContent=message;
     buttons.forEach(b=>b.disabled=mode==='demo'||mode==='idle');
@@ -70,7 +78,7 @@ function rioBeatRound(round,submit,session={bonus:0,best:0,patterns:[]}){
     if(!running)return;
     if(mode==='live'&&index<beats.length&&now>due(index)+windowMs)return miss('För sent');
     if(sounded<beats.length&&now>=due(sounded)){
-      sound12.percussion(beats[sounded].id);
+      if(mode==='demo')accent(beats[sounded].id);
       sounded++;
     }
     if(mode==='demo'&&now>due(beats.length-1)+windowMs)return begin('idle');
@@ -85,6 +93,7 @@ function rioBeatRound(round,submit,session={bonus:0,best:0,patterns:[]}){
       session.accuracy=Math.min(session.accuracy??Infinity,Math.round(deviation/index));
       session.bonus+=bonus;
     }
+    ensemble.stop();
     mode='done';
     submit(true,index+' slag i följd'+(bonus?' · +'+bonus+' kr i kombobonus':''));
   }
@@ -96,7 +105,8 @@ function rioBeatRound(round,submit,session={bonus:0,best:0,patterns:[]}){
       if(Math.abs(delta)>windowMs)return miss(delta<0?'För tidigt':'För sent');
     }
     if(id!==beats[index].id)return miss('Fel instrument');
-    if(mode==='free')sound12.percussion(id);
+    ensemble.hit(id);
+    accent(id);
     notes[index++].hidden=true;
     score.textContent=index+' / '+beats.length;
     status.textContent='✓ '+index+' i rad';
