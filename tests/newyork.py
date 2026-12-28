@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -48,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.23.4' in p.title()
+    assert '0.23.5' in p.title()
     assert ev("$('city').src.endsWith('/newyork.webp')")
     ev("s.city='Sydney';s.cities=['Sydney'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
@@ -216,8 +214,8 @@ with sync_playwright() as pw:
     print('Both shifts, legal routes, instructions, undo, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0234') && keys.includes('globeventure-0180') && keys.includes('globeventure-0171')}""")
-    p.context.set_offline(True)
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235b') && keys.includes('globeventure-0180') && keys.includes('globeventure-0171')}""")
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev("s.city==='New York' && s.cohenQuest && s.riveraQuest && s.records.Broadway===5")

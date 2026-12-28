@@ -1,7 +1,7 @@
-name: Developer mode regression
+name: Globeventure browser regression
 on:
   push:
-    branches: [dev/test-mode-v0.23.4]
+    branches: [dev/test-mode-v0.23.4, dev/ice-sculpting-v0.23.5]
     paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:
@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [webkit, chromium, atlas, characters, collection, sorting, tokyo, bangkok, sydney, newyork, rio, kiruna]
+        engine: [chromium, webkit]
+        suite: [developer, atlas, cairo, characters, collection, sorting, tokyo, bangkok, sydney, newyork, rio, kiruna, balance]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,19 +26,8 @@ jobs:
       - run: pip install playwright==1.56.0
       - name: Run regression suite
         env:
+          ENGINE: ${{ matrix.engine }}
           SUITE: ${{ matrix.suite }}
         run: |
-          if [ "$SUITE" = webkit ]; then
-            python -m playwright install --with-deps webkit
-            python -u tests/developer.py webkit
-          else
-            python -m playwright install --with-deps chromium
-            mkdir -p "$RUNNER_TEMP/browser"
-            ln -s "$(find "$HOME/.cache/ms-playwright/" -name chrome -type f | head -1)" "$RUNNER_TEMP/browser/chromium"
-            export PATH="$RUNNER_TEMP/browser:$PATH"
-            if [ "$SUITE" = chromium ]; then
-              python -u tests/developer.py chromium
-            else
-              python -u "tests/$SUITE.py"
-            fi
-          fi
+          python -m playwright install --with-deps "$ENGINE"
+          python -u "tests/$SUITE.py" "$ENGINE"

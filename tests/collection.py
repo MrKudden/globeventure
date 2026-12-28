@@ -7,17 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
+from browser235 import engine, Quiet, Gestures, offline
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=Path.cwd()))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser = getattr(pw,engine).launch()
     p = browser.new_page(has_touch=True,viewport={'width':390,'height':844})
-    p.set_default_timeout(4000)
+    p.set_default_timeout(12000)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -41,7 +39,7 @@ with sync_playwright() as pw:
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
     p.set_viewport_size(dict(width=844,height=390))
-    session=p.context.new_cdp_session(p)
+    session=Gestures(p)
     def touch(kind,el=None):
         points=[]
         if el:
@@ -77,6 +75,7 @@ with sync_playwright() as pw:
     assert ev('[s.earned,s.career.Industri,s.records.parcel,s.energy]')==[earned+310,70,15,80]
     print('London 45s, 10 deliveries, combo, legacy record and career OK')
     ev("modal.close();s.city='Tokyo';render();tokyoShift('rail')")
+    assert '25 kr och 5 XP per rätt' in p.locator('#body').inner_text()
     p.get_by_text('Börja passet').tap()
     baseline=ev('JSON.stringify(s)')
     ev("modal.close()")
@@ -84,6 +83,7 @@ with sync_playwright() as pw:
     assert ev('JSON.stringify(s)')==baseline
     ev("tokyoShift('rail')")
     p.get_by_text('Börja passet').tap()
+    xp_before=ev('s.xp')
     labels=[]
     for w,h in [(844,390),(932,430),(1440,900),(568,320),(390,844),(320,568)]:
         p.set_viewport_size(dict(width=w,height=h))
@@ -91,15 +91,16 @@ with sync_playwright() as pw:
           const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight&&r.right<=innerWidth})""")
         labels.append(drop(True))
     assert 'Kod saknas' in labels[3] and 'Stad saknas' in labels[5]
-    p.wait_for_function('s.records.Bagagesortering===6')
-    assert ev('[s.earned,s.career.Industri,s.energy]')==[earned+1015,130,60]
+    p.wait_for_function('s.records.Bagagesortering===6',timeout=49000)
+    assert ev('[s.earned,s.career.Industri,s.energy]')==[earned+310+6*25+100+5,100,60]
+    assert ev('s.xp')==xp_before+6*5
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    p.context.set_offline(True)
+    offline(p,server)
     p.reload()
     p.click('#resume')
     assert ev("""async()=>{
-      const cache=await caches.open('globeventure-0234');
+      const cache=await caches.open('globeventure-0235b');
       const names=['london-terminal','tokyo-terminal'];
       for(const name of ['parcel','suitcase','postal-bin','baggage-bin']){
         for(const suffix of ['','-2','-3'])names.push(name+suffix);

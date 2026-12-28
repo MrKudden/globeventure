@@ -1,9 +1,10 @@
 function kirunaShift(id){
   const mine=id==='ore';
+  let quality=0;
   playShift(kirunaJobs[id],5,mine?
     'Lennart visar vägen. Läs vagnens mål och vikt. Ställ första växeln på A eller B och välj sedan ett spår till rätt mål. Både växeln och spåret måste tåla lasten. Kontrollera den markerade vägen och tryck Kör. Skicka alla vagnar.':
-    'Elins verkstad. Jämför förlagan med isen. Behåll de blå rutorna och tryck bort rutorna med kryss. Du kan ångra även ett felhugg. Tryck Klar när silhuetterna matchar. Ledtråd visar nästa steg.',
-    mine?oreRound:iceRound,true);
+    'Jämför silhuetten med isblocket. Tryck bort is tills formen stämmer. Ångra återställer senaste biten. Välj Granska för att se skulpturen. Varje motiv ger 20 kr i kvalitetsbonus, minus 5 kr per felhugg även om du ångrar.',
+    mine?oreRound:(round,submit)=>iceRound(round,submit,points=>quality+=points),true,mine?null:()=>quality);
 }
 
 // Fictional switch limits in tonnes. Tracks are paired by branch.
@@ -52,47 +53,4 @@ function oreRound(round,submit){
     });
   }
   draw();
-}
-
-const iceModels=[
-  ['Fjälltopp','010','111','111'],
-  ['Kristall','010','111','010'],
-  ['Isport','0110','1111','1001','1001'],
-  ['Gran','00100','01110','00100','11111','00100'],
-  ['Fjällräv','10001','11011','11111','01110','00100']
-];
-function iceRound(round,submit){
-  const [name,...rows]=iceModels[round],model=rows.join('');
-  const cuts=[];
-  show('Isateljén · '+(round+1)+'/5',`<section class="task20 ice20" style="--n:${rows.length}">
-    <div><strong>${name}</strong><div class="model20" aria-label="Förlaga">${[...model].map(v=>
-      v==='1'?'<span class="keep20"></span>':'<span>×</span>').join('')}</div>
-    <div>Blå = spara<br>× = ta bort</div><div role="status"></div></div>
-    <div class="block20">${[...model].map((v,i)=>`<button data-ice="${i}" aria-label="Rad ${1+Math.floor(i/rows.length)}, kolumn ${1+i%rows.length}"></button>`).join('')}</div>
-    </section>`,[['Ångra',()=>{cuts.pop();draw()}],['Ledtråd',()=>draw(true)],
-      ['Klar',()=>{if(matches())submit(true,name+' är klar! Du tog bort '+cuts.length+' isblock.')} ]]);
-  const cells=[...$('body').querySelectorAll('[data-ice]')];
-  const matches=()=>cells.every((_,i)=>cuts.includes(i)===(model[i]==='0'));
-  function draw(hint=false){
-    const error=cuts.some(i=>model[i]==='1');
-    const next=cells.findIndex((_,i)=>model[i]==='0'&&!cuts.includes(i));
-    cells.forEach((b,i)=>{
-      const cut=cuts.includes(i);
-      const ref=$('body').querySelector('.model20').children[i];
-      ref.classList.toggle('matched20',cut && model[i]==='0');
-      ref.classList.toggle('hint20',hint && i===next && !error);
-      b.className=cut?(model[i]==='1'?'error20':'cut20'):hint&&i===next&&!error?'hint20':'keep20';
-      b.textContent=cut?(model[i]==='1'?'!':''):hint&&!error&&i===next?'×':'';
-      b.disabled=cut||error;
-      b.setAttribute('aria-pressed',String(cut));
-      b.setAttribute('aria-description',model[i]==='1'?'Spara':'Ta bort');
-      b.onclick=()=>{cuts.push(i);sound12.effect('sort');draw()};
-    });
-    $('body').querySelector('.ice20 [role=status]').textContent=error?'Ångra felhugget!':matches()?'Tryck Klar!':
-      hint?'Ta bort × i isen.':(model.split('0').length-1-cuts.length)+' kvar';
-    $('choices').firstChild.disabled=!cuts.length;
-    $('choices').children[1].disabled=matches()||error;
-    $('choices').lastChild.disabled=!matches();
-  }
-  draw(round===0);
 }

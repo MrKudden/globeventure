@@ -22,7 +22,7 @@ function sortingIntro(rail){
   if(rail&&s.jobs[key])return show(job,'<p>Dagens pass är klart. Kom tillbaka i morgon.</p>',[]);
   const record=rail?job:'parcel';
   const rules=rail?
-    'Dra varje väska till facket med samma stad och kod. Saknas en uppgift går väskan till Manuell kontroll. Vid fel får du ett nytt försök. Sex väskor ger 100 kr styck och 100 kr extra för alla rätt på första försöket.':
+    'Dra varje väska till facket med samma stad och kod. Saknas en uppgift går väskan till Manuell kontroll. Vid fel får du ett nytt försök. 25 kr och 5 XP per rätt. Sex rätt i följd från start ger 100 kr extra.':
     'Dra paketen till facket med samma kod. LDN gäller London, UK övriga Storbritannien och INT utland. Du får 25 kr per paket och 50 kr extra för minst tio rätt utan felsortering.';
   show(rail?job:'Raj Patel',pic(rail?'yuki':'raj')+
     `<p>${rules}</p><p>Bandet ökar farten. Var femte rätt i följd ger 5 kr extra. Fel och missar bryter serien.</p>
@@ -43,7 +43,7 @@ function railManifest(){
 
 function terminalShift(rail,key,record){
   const {types,sequence}=rail?railManifest():{types:postalBins};
-  const spacing=rail?{}:{interval:t=>Math.max(1400-t*10,Math.min(2200,650000/innerWidth))};
+
   const racks=shuffleItems([1,2,3]);
   const rack=i=>sortingArt(rail?'baggage-bin':'postal-bin',racks[i%3]);
   const title=rail?'Tokyo station':'Postterminalen';
@@ -51,15 +51,15 @@ function terminalShift(rail,key,record){
   const tag=t=>rail?`<span>${t.label}</span><b>${t.code}</b>`:`<b>${t.id}</b>`;
   show(title,`<section class="harbour23 terminal23 ${rail?'rail23':'post23'}">
     <header><strong>${title}</strong><span class="time23"><b data-stat="seconds"></b> s</span>
-      <span><b data-stat="good"></b>${rail?'/6':''} rätt</span><span><b data-stat="bad"></b> fel</span>
+      <span><b data-stat="good"></b> rätt</span><span><b data-stat="bad"></b> fel</span>
       <span><b data-stat="miss"></b> missade</span><span class="combo23"><b data-stat="streak"></b> i rad</span></header>
     <div class="quay23"><span>Rekord · ${s.records[record]||0}</span><output aria-live="polite"></output></div>
     <div class="machine23"><div data-belt></div></div>
     <div class="racks23">${types.map((t,i)=>`<div data-bin="${t.id}" style="--art:url(${rack(i)})"><div class="sign23">${tag(t)}${rail?'':'<span>'+t.label+'</span>'}</div></div>`).join('')}</div>
   </section>`,[]);
   const root=$('body').firstElementChild,output=root.querySelector('output');
-  let combo=0,fade;
-  runConveyor({root,types,sequence,...spacing,attempts:rail?2:1,
+  let combo=0,fade,firstSix=false;
+  runConveyor({root,types,sequence,attempts:rail?2:1,
     renderItem:t=>`<div class="freight23" style="--art:url(${freightArt(rail)})"><div>${tag(t)}</div></div>`,
     onChange(score,event,bin){
       root.querySelectorAll('[data-stat]').forEach(el=>el.textContent=score[el.dataset.stat]);
@@ -67,9 +67,10 @@ function terminalShift(rail,key,record){
       if(event==='start'||event==='clock')return;
       const correct=event==='good',reward=correct&&score.streak%5===0;
       if(reward)combo+=5;
+      if(rail&&score.good===6&&score.streak===6&&!score.bad&&!score.miss)firstSix=true;
       if(bin)sound12.effect(correct?'sort':'wrong');
       output.className=correct?'good':'bad';
-      output.textContent=reward?'★ Kombobonus +5 kr':correct?(rail?'✓ +100 kr':'✓ +25 kr'):
+      output.textContent=reward?'★ Kombobonus +5 kr':correct?'✓ +25 kr':
         event==='retry'?'Fel · ett försök kvar':bin?'Fel fack':'Missad';
       clearTimeout(fade);
       fade=setTimeout(()=>output.textContent='',900);
@@ -80,8 +81,8 @@ function terminalShift(rail,key,record){
         if(s.jobs[key])return;
         s.jobs[key]=true;
       }else s.used.push('Postterminalen');
-      const bonus=rail?(good===6&&!bad?100:0):(good>=10&&!bad?50:0);
-      const wage=good*(rail?100:25)+bonus+combo,xp=good*(rail?10:5);
+      const bonus=rail?(firstSix?100:0):(good>=10&&!bad?50:0);
+      const wage=good*25+bonus+combo,xp=good*5;
       tick(4,20);
       s.cash+=wage;s.earned+=wage;s.xp+=xp;
       s.career.Industri=(s.career.Industri||0)+xp;

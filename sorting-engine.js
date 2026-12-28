@@ -1,13 +1,16 @@
+// Normalized progress. One random draw per dispatch, independent of frame rate.
+function conveyorSpeed(f){return (.19+.43*f**1.35)/1000}
+function arrivalDelay(f){return (1250-880*f)*(.85+.30*Math.random())}
 // One belt per root. The host supplies artwork, rules, feedback and settlement.
 // Coordinates are normalized to belt width so rotation keeps items on the belt.
 function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onChange,onFinish,
-                      interval=t=>1400-t*10,speed=f=>(1+.8*f**1.4)/6500}){
+                      interval=arrivalDelay,speed=conveyorSpeed}){
   const belt=root.querySelector('[data-belt]');
   const bins=[...root.querySelectorAll('[data-bin]')];
   const items=new Set();
   const start=performance.now(),end=start+duration*1000;
   let previous=start,last=-Infinity,frameId,drag,closed=false,travel=0;
-  let spawned=0;
+  let spawned=0,delay=0,lastWidth=0;
   const score={good:0,bad:0,miss:0,streak:0,best:0};
   const active=()=>root.isConnected&&root.closest('dialog')?.open!==false;
   function notify(event,bin){
@@ -27,7 +30,7 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
     closed=true;
     cancelAnimationFrame(frameId);
     resetDrag();
-    if(completed)score.miss+=items.size+(sequence?sequence.length-spawned:0);
+    if(completed)score.miss+=items.size;
     for(const item of items)item.el.remove();
     items.clear();
     if(completed)onFinish({...score});
@@ -41,8 +44,9 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
     if(bin&&bin.dataset.bin!==item.type.id&&++item.errors<attempts){
       score.bad++;
       score.streak=0;
-      item.x=0;
-      item.el.style.transform='translate3d(0,-50%,0)';
+      // Re-enter behind the last visible bag without covering another tag.
+      item.x=Math.min(0,...[...items].filter(o=>o!==item).map(o=>o.x-item.el.offsetWidth/belt.clientWidth-.012));
+      item.el.style.transform='translate3d('+item.x*belt.clientWidth+'px,-50%,0)';
       notify('retry',bin);
       return;
     }
@@ -66,7 +70,7 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
     bins.forEach(b=>b.classList.toggle('over',b===over));
   }
   function spawn(width){
-    const type=sequence?sequence[spawned++]:types[Math.floor(Math.random()*types.length)];
+    const type=sequence?sequence[spawned++%sequence.length]:types[Math.floor(Math.random()*types.length)];
     const el=document.createElement('button');
     el.type='button';
     el.className='cargo';
@@ -108,14 +112,31 @@ function runConveyor({root,types,renderItem,duration=45,sequence,attempts=1,onCh
     const dt=Math.max(0,Math.min(50,now-previous));
     previous=now;
     if(width){
-      if(sequence&&spawned===sequence.length&&!items.size)return stop(true);
-      if((!sequence||(!items.size&&spawned<sequence.length))&&now-last>interval(t)){spawn(width);last=now}
+      if(width!==lastWidth){
+        // Re-space existing labels when rotating into a narrower viewport.
+        let edge=Infinity;
+        for(const o of [...items].sort((a,b)=>b.x-a.x)){
+          o.x=Math.min(o.x,edge-o.el.offsetWidth/width-.012);
+          edge=o.x;
+        }
+        lastWidth=width;
+      }
+      // Only dispatch with room for a full hit box, even after rotation.
+      if(t<duration-1.2 && now-last>=delay && [...items].every(o=>o.x>=.012)){
+        spawn(width);
+        last=now;
+        delay=interval(t/duration);
+      }
       const step=dt*speed(t/duration);
       travel+=step*width;
       belt.style.setProperty('--travel',travel+'px');
       for(const item of items){
-        if(drag?.item===item)continue;
         item.x+=step;
+        // The finger controls the ghost. Never stall the queue while dragging.
+        if(drag?.item===item){
+          item.el.style.transform='translate3d('+item.x*width+'px,-50%,0)';
+          continue;
+        }
         if(item.x>1)resolve(item,null);
         else item.el.style.transform='translate3d('+item.x*width+'px,-50%,0)';
       }
