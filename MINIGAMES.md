@@ -1,4 +1,4 @@
-# Globeventure v0.23.7 – Restoration & Rhythm
+# Globeventure v0.23.8 – Samba Experience
 
 ## Kairo · Restaurering av arkeologiska föremål
 
@@ -24,15 +24,47 @@ Varje pass omfattar 4, 6, 9 och 12 fragment. Första omgången börjar med alla 
 
 ### Teknik och leveranskontroll
 
-- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0237b`.
+- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0238`.
 - Spelet behåller varje föremåls största sammanhängande silhuett, inklusive kantutjämning och hål i handtag och ornament. Små fristående pixlar med låg opacitet sorteras bort före fragmentering. Originalfilerna är oförändrade.
 - `relic.js` läser alfakanalen, låter fragment växa genom sammanhängande bildyta med varierande brottlinjer och väljer en uppdelning som undviker små skärvor. Gemensamma kanter definierar möjliga fogar. Varje grupp ritas om från originalpixlarna så att de inre skarvarna försvinner. Träffytan utökas med upp till 22 CSS-pixlar runt varje synlig skärva. Synliga pixlar prioriteras vid överlapp.
 - `tests/cairo-flows.js` kontrollerar att skärvorna är sammanhängande och jämför pixlar längs fogarna med originalutsnittet efter första och sista sammanfogningen. `tests/cairo.py` provar alla 20 motiv, pekval, dragning, rotation, färdigvy, lön, äldre sparfiler och bildladdning offline.
 - Den kvadratiska bildpusselmotorn `restoreArtwork` i `restoration.js` finns kvar för framtida bruk i Paris och används inte längre i Kairo.
 
-## Rio · Rytmspel 2.0
+## Rio · Samba Experience
 
-Välj Visa rytm för en demonstration, Spela för tidsatta slag eller Egen takt för att följa symbolerna i ordning. Surdo, tamborim och agogô har egna spår, färger och symboler. Matcha symbolens mitt med guldfältet. Inga nya bilder eller ljudfiler behövs i Rio. Spåren ritas med CSS och slagverksljuden skapas lokalt via Web Audio i spelets effektkanal. Ljudet kan stängas av.
+Välj Visa rytm för en demonstration, Spela för tidsatta slag eller Egen takt för att följa symbolerna i ordning. Surdo, tamborim och agogô har egna spår, färger och symboler. Matcha symbolens mitt med guldfältet. Vid träff rör sig instrumentet kort om spelaren tillåter animationer. Alla lägen fungerar utan ljud.
+
+### Grafik och offlinefiler
+
+Båda illustrationerna är nyskapade med bildgenerering för spelet. De ligger i `assets/samba/` och ingår tillsammans med ljudfilen och licensen i `globeventure-0238`.
+
+| Fil | Mått | Innehåll |
+|---|---|---|
+| `school.webp` | 1774 × 887 px | Ogenomskinlig sambaskola. Centrerad beskärning med fri mitt för rytmspåren. |
+| `instruments.webp` | 1536 × 512 px | Transparent bildark med tre rutor på 512 × 512 px. Från vänster surdo, tamborim och agogô. |
+
+### Inspelningar och licens
+
+Åtta enkelslag från [BananaDrum, version 4ebc855](https://github.com/mooseling/BananaDrum/tree/4ebc85525a5bacd3cf5065e1691e0225c480b31c/packages/bananadrum-webapp/www/sounds) används enligt [projektets MIT-licens](https://github.com/mooseling/BananaDrum/blob/4ebc85525a5bacd3cf5065e1691e0225c480b31c/LICENSE), © 2022 James Stevenson. Kommersiell distribution tillåts med bevarad upphovsrätts- och licenstext. Distribuera [LICENSE.txt](assets/samba/LICENSE.txt) med ljudet. Licensuppgiften gäller projektet. Inga separata CC0-deklarationer har hittats för filerna.
+
+Slagen har trimmats, nivåjusterats och tonats ut i `assets/samba/bateria.wav` (mono, 32 kHz, PCM 16 bitar). Tiderna nedan är start och längd i millisekunder.
+
+| Källa | Start | Längd |
+|---|---:|---:|
+| Low_Surdo_Accent.mp3 | 0 | 1420 |
+| Tamborim_Accent.mp3 | 1440 | 475 |
+| Agogo_High.mp3 | 1935 | 1050 |
+| Mid_Surdo_Muted.mp3 | 3005 | 320 |
+| Caixa_Ghost.mp3 | 3345 | 220 |
+| Caixa_Accent.mp3 | 3585 | 410 |
+| Chocalho_Ghost.mp3 | 4015 | 290 |
+| Chocalho_Accent.mp3 | 4325 | 375 |
+
+### Samspel och timing
+
+`samba.js` avkodar ljudfilen en gång vid introduktionen i spelets befintliga ljudkontext. Ett eget tvåtaktskomp med dämpad surdo, caixa och chocalho följer åtta underdelningar per spelpuls. Kompet lämnar plats för spelarens slag. Visa rytm spelar även spelarens stämma. Egen takt spelar bara spelarens slag. Musikreglaget styr kompet och effektreglaget styr instrumenten.
+
+Web Audio schemalägger kompet 200 ms framåt med uppdateringar var 35:e ms. När webbläsaren erbjuder en aktuell tidsstämpel för ljudutgången används den för att synka med bilden. Spelarens slag startar direkt. Vid utebliven avkodning fortsätter de visuella signalerna utan syntetiskt ersättningsljud.
 
 | Omgång | Slag | Puls i ms | Tolerans i ms |
 |---|---:|---:|---:|
@@ -92,7 +124,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0237b`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0238`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -134,7 +166,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0237b`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0238`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
