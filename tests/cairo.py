@@ -105,9 +105,47 @@ with sync_playwright() as pw:
     p.locator('[data-place="Nadias museiverkstad"]').click()
     p.get_by_text('Restaurera fynd',exact=True).click()
     p.get_by_text('Starta passet',exact=True).click()
-    p.locator('#fragments button').first.click()
+    p.add_script_tag(content=Path('tests/cairo-flows.js').read_text())
+    p.locator('#fragments button').first.tap()
+    assert p.locator('#fragments [aria-pressed=true]').count()==1
     ev('modal.close()')
     assert ev('s.earned===0 && Object.keys(s.jobs).length===0')
+    for w,h in [(390,844),(844,390),(320,568),(1440,900),(568,320)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        ev('restoreCairo(3,()=>{})')
+        assert ev("""[...document.querySelectorAll('.atelier237 button')].every(b=>{
+           const r=b.getBoundingClientRect();
+           return r.width>=44&&r.height>=44&&r.bottom<=innerHeight&&r.left>=0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })"""),(w,h)
+        a,b=[el.bounding_box() for el in p.locator('#fragments button').all()[:2]]
+        tile=p.locator('#fragments button div').first
+        p.locator('#fragments button').first.tap()
+        angle=tile.evaluate('e=>e.style.transform')
+        p.locator('.turn237 button').last.tap()
+        assert tile.evaluate('e=>e.style.transform')!=angle
+        p.locator('.turn237 button').first.tap()
+        assert tile.evaluate('e=>e.style.transform')==angle
+        old=tile.evaluate('e=>e.style.backgroundPosition')
+        p.mouse.move(a['x']+20,a['y']+20)
+        p.mouse.down()
+        p.mouse.move(b['x']+20,b['y']+20,steps=4)
+        p.mouse.up()
+        assert old!=tile.evaluate('e=>e.style.backgroundPosition')
+        ev('modal.close()')
+    ev("""async()=>{
+      const images=new Set();
+      for(let i=0;i<20;i++){
+        const level=i%4;
+        restoreCairo(level,()=>{});
+        const img=new Image();
+        img.src=document.querySelector('#fragments button div').style.backgroundImage.split('"')[1];
+        await img.decode();images.add(img.src);
+        solveRestoration(level+2);
+        if(!document.querySelector('.restored237'))throw Error('Reveal missing');
+        $('choices').firstChild.click();modal.close();
+      }
+      if(images.size!==20)throw Error('Rotation');
+    }""")
     print('Mobile, landscape, desktop, new game and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')

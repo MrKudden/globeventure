@@ -128,7 +128,7 @@ with sync_playwright() as pw:
                     assert ev("""async()=>{
                       const src='assets/ice-studio.webp';
                       const studio=selector=>getComputedStyle(document.querySelector(selector),'::before').backgroundImage.includes(src);
-                      if(!studio('.ice20') || !await (await caches.open('globeventure-0236')).match(src))return false;
+                      if(!studio('.ice20') || !await (await caches.open('globeventure-0237')).match(src))return false;
                       const img=new Image();
                       img.src=src;
                       await img.decode();

@@ -78,7 +78,7 @@ function installPlaces(city,places,renderCity) {
 }
 
 // A shift lives only in the open dialog. Closing it before payment discards progress.
-function playShift({shift,career},rounds,intro,playRound,guided=false,quality=null) {
+function playShift({shift,career},rounds,intro,playRound,guided=false,quality=null,extraPay=null) {
   const key=shift+Math.floor(s.time/24);
   if(s.jobs[key]) return show(shift,'<p>Dagens pass är klart. Kom tillbaka i morgon.</p>',[]);
   show(shift,`<p>${intro}</p><p>${rounds} uppgifter · 4 timmar · 20 energi</p>
@@ -111,7 +111,8 @@ function playShift({shift,career},rounds,intro,playRound,guided=false,quality=nu
     }
     function pay() {
       if(s.jobs[key]) return;
-      const bonus=quality?quality():errors===0?100:0,wage=score*100+bonus,xp=score*10;
+      const extra=extraPay?.();
+      const bonus=quality?quality():errors===0?100:0,wage=score*100+bonus+(extra?.amount||0),xp=score*10;
       s.jobs[key]=true;
       s.records[shift]=Math.max(s.records[shift]||0,score);
       tick(4,20);
@@ -122,7 +123,7 @@ function playShift({shift,career},rounds,intro,playRound,guided=false,quality=nu
       finish(shift+' · '+wage+' kr',{title:'Passet är klart!',ok:score>0,
         message:guided?'Alla uppgifter klara!':bonus?'Alla rätt på första försöket!':'Välkommen tillbaka nästa speldag.',
         rows:[['Lösta uppgifter',score+'/'+rounds],['Rekord',s.records[shift]+'/'+rounds],
-          [quality?'Kvalitetsbonus':guided?'Passbonus':'Felfrihetsbonus',bonus+' kr'],['Total lön',wage+' kr'],[career,'+'+xp+' XP'],
+          [quality?'Kvalitetsbonus':guided?'Passbonus':'Felfrihetsbonus',bonus+' kr'],...(extra?.rows||[]),['Total lön',wage+' kr'],[career,'+'+xp+' XP'],
           ['Resenärs-XP','+'+xp],['Tid','4 timmar']]});
     }
     next();

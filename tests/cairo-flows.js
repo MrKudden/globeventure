@@ -109,22 +109,7 @@ function checkCairo() {
     pin(place);click(1);click(0);
     for(let round=0;round<4;round++){
       if (bank==='cairoMuseum') {
-        // Read the source quadrant and rotation from the visible illustration.
-        const tiles=()=>[...$('fragments').children];
-        const tile=i=>tiles()[i].firstElementChild;
-        const place=i=>Number.parseFloat(tile(i).style.backgroundPositionX)/100+
-          2*Number.parseFloat(tile(i).style.backgroundPositionY)/100;
-        assert(tile(0).style.backgroundImage.includes('image/svg+xml'),'Illustration');
-        tiles()[0].click();tiles()[1].click();
-        for(let i=0;i<4;i++){
-          const j=tiles().findIndex((_,k)=>place(k)===i);
-          if(i!==j){tiles()[i].click();tiles()[j].click()}
-          tiles()[i].click();
-          click(0);
-          for(let n=0;n<3 && tile(i).style.transform!=='rotate(0deg)';n++) click(0);
-          tiles()[i].click();
-        }
-        click(1);
+        solveRestoration(round+2);
         assert($('title').textContent==='Föremålet är återställt!','Puzzle');
       } else {
         click(0);click(4);
@@ -155,4 +140,25 @@ function checkCairo() {
   assert($('body').innerText.includes('Uppdrag'),'Stats');
   modal.close();
   save();
+}
+
+function solveRestoration(n){
+  const tiles=[...$('fragments').children];
+  if(tiles.length!==n*n)throw Error('Wrong grid');
+  function source(b){
+    const style=b.firstChild.style;
+    return Math.round(parseFloat(style.backgroundPositionX)*(n-1)/100)+
+      n*Math.round(parseFloat(style.backgroundPositionY)*(n-1)/100);
+  }
+  for(let i=0;i<tiles.length;i++){
+    const b=tiles[i];
+    if(b.disabled)continue;
+    const other=tiles.find(t=>source(t)===i);
+    if(other!==b){other.click();b.click()}
+    if(!b.disabled){
+      b.click();
+      for(let j=0;j<3&&!b.disabled;j++)document.querySelector('.turn237 button').click();
+    }
+    if(!b.disabled)throw Error('Unjoined piece '+i);
+  }
 }
