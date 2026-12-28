@@ -5,12 +5,15 @@
 #modal:has(.relic237) #choices{display:none}
 #modal:has(.relic237) #title,#modal:has(.relicReveal237) #title{font-size:clamp(15px,2.4vw,22px);margin:0}
 .relic237,.relicReveal237{
- --table:url(assets/restoration-bench.svg);
+ --table:url(assets/restoration-bench.webp);
  background:#153e37;border-radius:12px;overflow:hidden
 }
 .relic237{display:flex;height:min(680px,calc(100dvh - 82px));align-items:stretch}
-.bench237,.relicReveal237{background:#bd9969 var(--table) center/100% 100% no-repeat}
-.bench237{flex:1;min-width:0;min-height:0;padding:5px}
+.bench237,.relicReveal237{background:#bd9969 var(--table) center/cover no-repeat}
+.bench237{flex:1;min-width:0;min-height:0;padding:8px 7%;position:relative;isolation:isolate;overflow:hidden}
+/* Crop around the linen, keeping tools outside the drag area. */
+.bench237::before{content:"";position:absolute;inset:-22% -25% -22% -20%;z-index:-1;
+ background:var(--table) center/cover no-repeat;pointer-events:none}
 .bench237 canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab}
 .bench237 canvas:active{cursor:grabbing}
 .relic237 aside{display:flex;flex-direction:column;justify-content:center;align-items:center;
@@ -30,7 +33,7 @@
  .sample237 canvas{width:min(21vw,108px)}
  .relic237 aside>div:not(.sample237){grid-area:1/2/3/3}
  .relic237 .scatter237{font-size:12px}
- .bench237{background-size:cover}
+ .bench237{padding:6px}
 }
 @media(orientation:portrait){
  #modal[open]:has(.relic237) #body{clear:both;width:100%}

@@ -163,7 +163,15 @@ with sync_playwright() as pw:
     inspect_map(1280,800)
     assert not errors, errors
     ev("async()=>{const game=await restoreCairo(3,()=>{});if(game.groups.length!==12)throw Error('Offline');modal.close()}")
-    assert ev("async()=>!!await caches.match('./assets/restoration-bench.svg')")
+    assert ev("""async()=>{
+      const cache=await caches.open('globeventure-0237b');
+      for(const [url,w,h] of [[cairoSheet,2560,2048],['assets/restoration-bench.webp',1920,960]]){
+        if(!await cache.match(url))return false;
+        const img=new Image();img.src=url;await img.decode();
+        if(img.naturalWidth!==w||img.naturalHeight!==h)return false;
+      }
+      return true;
+    }""")
     print('Offline OK, no JS or HTTP errors')
     browser.close()
 server.shutdown()

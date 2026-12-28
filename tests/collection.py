@@ -100,7 +100,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev("""async()=>{
-      const cache=await caches.open('globeventure-0237');
+      const cache=await caches.open('globeventure-0237b');
       const names=['london-terminal','tokyo-terminal'];
       for(const name of ['parcel','suitcase','postal-bin','baggage-bin']){
         for(const suffix of ['','-2','-3'])names.push(name+suffix);

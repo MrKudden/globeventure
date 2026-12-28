@@ -3,12 +3,34 @@
 function fractureRelic(image,count){
   const n=192,side=n*2,total=n*n;
   const pixels=image.getContext('2d',{willReadFrequently:true}).getImageData(0,0,side,side);
-  const alpha=new Uint8Array(total),inside=[];
+  const alpha=new Uint8Array(total);
   for(let i=0;i<total;i++){
     const p=(Math.floor(i/n)*side+i%n)*8+3;
     alpha[i]=Math.max(...[p,p+4,p+side*4,p+side*4+4].map(k=>pixels.data[k]));
-    if(alpha[i])inside.push(i);
   }
+  // Faint isolated WebP fringes must not seed a second, floating component.
+  // Keep the entire connected outline, including antialiasing and internal holes.
+  const visited=new Uint8Array(total);
+  let inside=[];
+  for(let i=0;i<total;i++){
+    if(!alpha[i]||visited[i])continue;
+    const region=[i];
+    visited[i]=1;
+    for(const k of region)for(const j of [k-n,k+n,k-1,k+1]){
+      if(!alpha[j]||visited[j]||Math.abs(j%n-k%n)>1)continue;
+      visited[j]=1;
+      region.push(j);
+    }
+    if(region.length>inside.length)inside=region;
+  }
+  for(const i of inside)visited[i]=2;
+  for(let i=0;i<total;i++){
+    if(visited[i]===2)continue;
+    alpha[i]=0;
+    const p=(Math.floor(i/n)*side+i%n)*8+3;
+    for(const j of [p,p+4,p+side*4,p+side*4+4])pixels.data[j]=0;
+  }
+  image.getContext('2d').putImageData(pixels,0,0);
   if(inside.length<count*25)throw Error('Otillräcklig bildyta');
   const xs=inside.map(i=>i%n),ys=inside.map(i=>Math.floor(i/n));
   const extent=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))+1;
@@ -74,7 +96,7 @@ function fractureRelic(image,count){
       const x=i%n,y=Math.floor(i/n);
       const a=2*(x+y*side),b=2*(x-left+(y-top)*w);
       dst[b]=src[a];dst[b+1]=src[a+1];dst[b+w]=src[a+side];dst[b+w+1]=src[a+side+1];
-      if(!ids.has(labels[i-n])||!ids.has(labels[i-1])){
+      if((labels[i-n]&&!ids.has(labels[i-n]))||(labels[i-1]&&!ids.has(labels[i-1]))){
         for(let c=0;c<3;c++)out.data[4*b+c]=out.data[4*b+c]*.55+107;
       }
     }

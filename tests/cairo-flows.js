@@ -150,6 +150,25 @@ function solveRestoration(game,count){
   if(!game||game.groups.length!==count)throw Error('Incorrect fragment count');
   const {groups,canvas,fracture,scale}=game;
   const {n,parts,labels}=fracture;
+  const sample=document.querySelector('.sample237 canvas');
+  const source=sample.getContext('2d').getImageData(0,0,sample.width,sample.height).data;
+  // A complete union must contain the same pixels as the intact silhouette,
+  // including the interior joins. Ignore rounding of partially transparent RGB.
+  function checkSurface(group){
+    const {art,left,top}=group;
+    const dest=art.getContext('2d').getImageData(0,0,art.width,art.height).data;
+    const cells=new Set(group.cells);
+    for(const i of cells){
+      if(![i-1,i-n].every(j=>!labels[j]||cells.has(j)))continue;
+      const x=i%n,y=Math.floor(i/n);
+      for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){
+        const a=4*((2*y+dy)*sample.width+2*x+dx);
+        const b=4*((2*(y-top)+dy)*art.width+2*(x-left)+dx);
+        if(source[a+3]!==dest[b+3]||source[a+3]===255&&[0,1,2].some(k=>Math.abs(source[a+k]-dest[b+k])>1))
+          throw Error('Seam in restored surface');
+      }
+    }
+  }
   for(const p of parts){
     // Validate connectivity and minimum area independently of the generator.
     const cells=new Set(p.cells),queue=[p.cells[0]];
@@ -191,6 +210,7 @@ function solveRestoration(game,count){
       canvas.onpointerup(point);
       if(groups.length!==size-1)throw Error('Failed edge join '+JSON.stringify([count,size,groups.length,x,y,next.x,next.y,assembly.x,assembly.y]));
       assembly=next;
+      if(groups.length===count-1||groups.length===1)checkSurface(assembly);
       if(groups.length>1){
         const members=assembly.members.length;
         const ctrls=document.querySelectorAll('.relic237 aside button');
