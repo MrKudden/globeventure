@@ -1,4 +1,43 @@
-# Globeventure v0.23.6 – Ice Sculpting Collection
+# Globeventure v0.23.7 – Restoration & Rhythm
+
+## Kairo · Restaureringspussel 2.0
+
+Dra en bit till en annan plats eller tryck på två bitar för att byta plats. En gul ram markerar vald bit. Från andra omgången kan den vridas 90 grader i båda riktningarna. Bitar i rätt läge och vinkel låses och skarvarna försvinner. Det finns ingen timer. Föremålet visas helt innan spelaren väljer Fortsätt.
+
+Varje pass omfattar 4, 9, 16 och 25 bitar i tur och ordning. Varje nivå väljer slumpmässigt bland de fem motiv som slutförts minst antal gånger på nivån. Efter fem hela pass från tom samling har alla 20 visats. Antalet per motiv sparas i `s.restorations` när spelaren går vidare från det färdiga föremålet. Avbrott ger ingen lön. Fyra lösta föremål ger 500 kr och 45 XP enligt tidigare regler.
+
+### Originalgrafik att leverera före publicering
+
+En enda ny fil behövs. Lägg `assets/cairo-restoration.webp` i projektet. Leverera ett heltäckande WebP-ark i sRGB, **2560 × 2048 px**, utan transparens. Fem kolumner och fyra rader med exakt 512 × 512 px per motiv, kant i kant utan mellanrum, utfall eller gemensam ram. Läs från vänster till höger, översta raden först.
+
+| Rad | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 1 | Lotusskål | Oljekrus | Bronspegel | Skarabé | Solskiva |
+| 2 | Rökelsekärl | Papyruskolonn | Halskrage | Kattfigur | Gravstele |
+| 3 | Amfora | Ankh | Flodbåt | Falk | Lotusblomma |
+| 4 | Kanopkärl | Bevingad sol | Ögonamulett | Sistrum | Sfinxrelief |
+
+Måla varje museikopia i spelets illustrerade stil, med varmt sidoljus, handmålad struktur och tydlig silhuett. Visa hela föremålet upprätt, centrerat med cirka 24 px marginal. Låt material, skuggor och asymmetriska detaljer på underlaget fortsätta ända ut i hörnen. Varje del ska gå att orientera även vid 5 × 5 bitar. Undvik tomma ytor, identiska mönster, text, siffror, vattenstämplar, skarvar och inritade pusselbitar.
+
+Utvecklingsgrenen använder lokala SVG-studier i `cairo-art.js`. Vid leverans sätts `cairoSheet` till `'assets/cairo-restoration.webp'`. Lägg filen i `FILES` i `sw.js`, uppdatera cacheversionen och kontrollera att alla 20 utsnitt avkodas online och offline. Byt då även testets kontroll av 20 olika bildkällor till 20 olika utsnitt. Originalarket ingår ännu inte.
+
+`restoreArtwork` i `restoration.js` tar titel, bildkälla, arkets kolumner och rader, nollbaserat motivindex, sidans antal bitar, rotationsval och en callback för slutförande. Paris kan återanvända funktionen med en kvadratisk bild och standardvärden för arket. Värdstaden hanterar motivval, lön och sparning.
+
+## Rio · Rytmspel 2.0
+
+Välj Visa rytm för en demonstration, Spela för tidsatta slag eller Egen takt för att följa symbolerna i ordning. Surdo, tamborim och agogô har egna spår, färger och symboler. Matcha symbolens mitt med guldfältet. Inga nya bilder eller ljudfiler behövs i Rio. Spåren ritas med CSS och slagverksljuden skapas lokalt via Web Audio i spelets effektkanal. Ljudet kan stängas av.
+
+| Omgång | Slag | Puls i ms | Tolerans i ms |
+|---|---:|---:|---:|
+| 1 | 4 | 1 100 | ±460 |
+| 2 | 5 | 1 000 | ±425 |
+| 3 | 6 | 910 | ±390 |
+| 4 | 7 | 830 | ±355 |
+| 5 | 8 | 760 | ±330 |
+
+Första slaget når mittlinjen efter 2,6 sekunder. Samma monotona klocka driver rörelse, ljudanrop och bedömning. Mönstren genereras lokalt och jämförs med föregående betalda pass i `s.rioPatterns`. Från tredje omgången tillkommer ett tredje instrument och möjliga vilopulser.
+
+En klar tidsatt omgång ger 5 kr per grupp om fyra träffar i följd. Serien börjar om varje omgång. Grundlön och felfrihetsbonus är oförändrade. Ett perfekt pass ger 630 kr i takt respektive 600 kr i egen takt. Vid betalning sparas längsta klarade serie i takt och minsta genomsnittliga absoluta tidsavvikelse för en klarad omgång i `s.records.rioCombo` och `s.records.rioTimingMs`. Äldre sparfiler behöver ingen konvertering.
 
 ## Isateljén · Kiruna
 
@@ -46,7 +85,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0236`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0237`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -88,7 +127,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0236`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0237`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
@@ -107,8 +146,6 @@ Fiskbilder med namn visas före start. Under passet har lådorna bara artnamn. S
 ## Kommande etapper
 
 - **Tokyo** – Behåll synliga sushibeställningar och möjlighet att ångra.
-- **Kairo** – Markera vald skärva, erbjud rotation åt båda håll och visa hur rätt placerade bitar fogas ihop. Illustrera skål, kakelplatta, relief och krus separat. Låt spelaren prova att välja, byta, rotera och sammanfoga under introduktionen.
-- **Rio** – Ge tydligare visuella rytmsignaler, längre träfffönster och långsammare introduktion. Prova på pekskärm med och utan ljud.
 - **Kiruna** – Kontrollera originalbakgrunden i både arbetsvyn och slutvyn före publicering.
 
 ## Tester
