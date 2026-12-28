@@ -1,14 +1,19 @@
 # Globeventure v0.23.7 – Restoration & Rhythm
 
-## Kairo · Restaureringspussel 2.0
+## Kairo · Restaurering av arkeologiska föremål
 
-Dra en bit till en annan plats eller tryck på två bitar för att byta plats. En gul ram markerar vald bit. Från andra omgången kan den vridas 90 grader i båda riktningarna. Bitar i rätt läge och vinkel låses och skarvarna försvinner. Det finns ingen timer. Föremålet visas helt innan spelaren väljer Fortsätt.
+Flytta skärvorna fritt på arbetsbordet. Tryck på en skärva för att välja den och använd pilarna för att vrida den 90° åt vänster eller höger. Två brottytor fäster när de är grannar i originalet, har samma orientering och ligger tillräckligt nära. Hela föremålet kan byggas på valfri plats och i valfri riktning. En sammanfogad grupp kan flyttas och vridas som en enhet. Sprid ut fördelar om grupperna och behåller alla fogar. Den lilla förlagan visar hela föremålet. Spelet saknar timer och föreslår inga drag.
 
-Varje pass omfattar 4, 9, 16 och 25 bitar i tur och ordning. Varje nivå väljer slumpmässigt bland de fem motiv som slutförts minst antal gånger på nivån. Efter fem hela pass från tom samling har alla 20 visats. Antalet per motiv sparas i `s.restorations` när spelaren går vidare från det färdiga föremålet. Avbrott ger ingen lön. Fyra lösta föremål ger 500 kr och 45 XP enligt tidigare regler.
+Varje pass omfattar 4, 6, 9 och 12 fragment. Första omgången börjar med alla skärvor rättvända. Därefter slumpas vinklarna. Varje nivå väljer slumpmässigt bland de minst spelade av sina fem motiv. Från tom samling visas alla 20 på fem hela pass. Antalet per motiv sparas i `s.restorations` när spelaren väljer Fortsätt efter att ha sett det färdiga föremålet. Avbrott ger ingen lön. Fyra lösta föremål ger som tidigare 500 kr och 45 XP. Passet tar fyra timmar och 20 energi och kan slutföras en gång per speldag.
 
-### Originalgrafik att leverera före publicering
+### Två originalbilder inför publicering
 
-En enda ny fil behövs. Lägg `assets/cairo-restoration.webp` i projektet. Leverera ett heltäckande WebP-ark i sRGB, **2560 × 2048 px**, utan transparens. Fem kolumner och fyra rader med exakt 512 × 512 px per motiv, kant i kant utan mellanrum, utfall eller gemensam ram. Läs från vänster till höger, översta raden först.
+| Fil | Mått | Transparens | Marginaler |
+|---|---|---|---|
+| `assets/cairo-restoration.webp` | 2560 × 2048 px, sRGB, förlustfri WebP | Full alfakanal. Helt transparent runt föremålen och i öppningar. | 5 kolumner × 4 rader. Varje ruta är 512 × 512 px. Minst 32 px helt transparent kant på alla fyra sidor inuti varje ruta. |
+| `assets/restoration-bench.webp` | 1920 × 960 px, sRGB, WebP | Heltäckande, ingen transparens | Håll mitten lugn. Ram, redskap och dekor endast inom de yttersta 64 px till vänster och höger och 48 px upptill och nedtill. Inga viktiga detaljer i kanten. |
+
+**Föremålsarket.** Rutorna ligger kant i kant utan extra mellanrum eller yttre marginal. Ruta (kolumn, rad), räknat från noll, börjar på pixel (512 × kolumn, 512 × rad). Centrera varje komplett, upprätt museikopia i ett område på 448 × 448 px. Låt längsta sidan vara 432–448 px. Läs från vänster till höger med översta raden först. Behåll ordningsföljden för befintliga sparfiler.
 
 | Rad | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -17,11 +22,16 @@ En enda ny fil behövs. Lägg `assets/cairo-restoration.webp` i projektet. Lever
 | 3 | Amfora | Ankh | Flodbåt | Falk | Lotusblomma |
 | 4 | Kanopkärl | Bevingad sol | Ögonamulett | Sistrum | Sfinxrelief |
 
-Måla varje museikopia i spelets illustrerade stil, med varmt sidoljus, handmålad struktur och tydlig silhuett. Visa hela föremålet upprätt, centrerat med cirka 24 px marginal. Låt material, skuggor och asymmetriska detaljer på underlaget fortsätta ända ut i hörnen. Varje del ska gå att orientera även vid 5 × 5 bitar. Undvik tomma ytor, identiska mönster, text, siffror, vattenstämplar, skarvar och inritade pusselbitar.
+Måla i spelets illustrerade stil med varm belysning från övre vänster, tydlig kontur och varierande ornament som går att följa över brottytor. Varje motiv ska vara en enda sammanhängande silhuett. Gör tunna förbindelser som handtag och stjälkar minst 16 px breda. Undvik fristående detaljer, halvtransparenta skuggor utanför föremålet, bakgrund, sockel, text, ramar och inritade sprickor. Hål inuti föremålet går bra. Inga separata bilder behövs för fragment, förlagor eller färdigvyer.
 
-Utvecklingsgrenen använder lokala SVG-studier i `cairo-art.js`. Vid leverans sätts `cairoSheet` till `'assets/cairo-restoration.webp'`. Lägg filen i `FILES` i `sw.js`, uppdatera cacheversionen och kontrollera att alla 20 utsnitt avkodas online och offline. Byt då även testets kontroll av 20 olika bildkällor till 20 olika utsnitt. Originalarket ingår ännu inte.
+**Restaureringsateljén.** Visa ett arbetsbord rakt uppifrån med trä, varm linneväv, diskreta mässingsdetaljer och mjukt sidoljus. Låt underlaget ha jämn kontrast mot terrakotta, guld och turkos fajans. Uteslut händer, föremål, skärvor, text, silhuetter och knappar. Samma bild används på arbetsbordet och i slutvyn. Den ska tåla att sidorna beskärs i stående format.
 
-`restoreArtwork` i `restoration.js` tar titel, bildkälla, arkets kolumner och rader, nollbaserat motivindex, sidans antal bitar, rotationsval och en callback för slutförande. Paris kan återanvända funktionen med en kvadratisk bild och standardvärden för arket. Värdstaden hanterar motivval, lön och sparning.
+### Teknik och leveranskontroll
+
+- `cairo-art.js` väljer motiv och innehåller de frilagda SVG-studierna som används under utveckling. `assets/restoration-bench.svg` är den lokalt illustrerade arbetsbänken. De två slutliga WebP-filerna återstår.
+- `relic.js` läser alfakanalen, låter fragment växa genom sammanhängande bildyta med varierande brottlinjer och väljer en uppdelning som undviker små skärvor. Gemensamma kanter definierar möjliga fogar. Varje grupp ritas om från originalpixlarna så att de inre skarvarna försvinner. Träffytan utökas med upp till 22 CSS-pixlar runt varje synlig skärva. Synliga pixlar prioriteras vid överlapp.
+- Vid leverans sätts `cairoSheet` till `'assets/cairo-restoration.webp'`. Byt `--table` i `relic.css` till `url(assets/restoration-bench.webp)`. Registrera båda filerna i `FILES` i `sw.js`, uppdatera resursversionerna och byt testets kontroll av arbetsbänkens cachepost till WebP. Kontrollera alla 20 silhuetter, rotation, fogar och slutvyer med och utan nät innan publicering.
+- Den kvadratiska bildpusselmotorn `restoreArtwork` i `restoration.js` finns kvar för framtida bruk i Paris och används inte längre i Kairo.
 
 ## Rio · Rytmspel 2.0
 

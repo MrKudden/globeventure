@@ -7,7 +7,7 @@ Utvecklingsgren från v0.13 (`82f4545`). Håll grenen separat från main tills o
 - `cairo.js` definierar resor, platser, personer, mat och uppdrag. Salma guidar längs Nilen och Youssef ordnar en matvandring. Två rätt av tre ger 350 kr och 70 XP en gång per uppdrag.
 - `cairo-questions.js` innehåller 100 stadsfrågor, 6 × 25 platsfrågor och 2 × 20 uppdragsfrågor.
 - `cairo-work.js` innehåller 40 intervjufrågor och 100 arbetsfrågor per yrke. Varje yrke har 90 frågor om yrkeskunskap och praktiska situationer samt 10 räkneuppgifter.
-- `cairo-games.js` hanterar restaurering och packning av kundorder. Pusselmotorn i `restoration.js` använder 20 motiv från `cairo-art.js`. Bildspecifikationen finns i MINIGAMES.md. De är fristående från intervjupassen. Varje minispel kan slutföras en gång per speldag. Det är startdagen som räknas.
+- `cairo-games.js` hanterar restaurering och packning av kundorder. Restaureringen i `relic.js` delar 20 frilagda motiv från `cairo-art.js` i oregelbundna skärvor. Bildspecifikationen finns i MINIGAMES.md. Båda minispelen är fristående från intervjupassen. Varje minispel kan slutföras en gång per speldag. Det är startdagen som räknas.
 - Sparnyckeln är oförändrad. De nya uppdragsflaggorna `nileGuide` och `foodTrail` saknas tills respektive uppdrag har klarats. Övriga resultat sparas i befintliga fält.
 
 ## Originalgrafik
