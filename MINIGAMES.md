@@ -1,4 +1,50 @@
-# Globeventure v0.23.6 – Ice Sculpting Collection
+# Globeventure v0.23.7 – Restoration & Rhythm
+
+## Kairo · Restaurering av arkeologiska föremål
+
+Flytta skärvorna fritt på arbetsbordet. Tryck på en skärva för att välja den och använd pilarna för att vrida den 90° åt vänster eller höger. Två brottytor fäster när de är grannar i originalet, har samma orientering och ligger tillräckligt nära. Hela föremålet kan byggas på valfri plats och i valfri riktning. En sammanfogad grupp kan flyttas och vridas som en enhet. Sprid ut fördelar om grupperna och behåller alla fogar. Den lilla förlagan visar hela föremålet. Spelet saknar timer och föreslår inga drag.
+
+Varje pass omfattar 4, 6, 9 och 12 fragment. Första omgången börjar med alla skärvor rättvända. Därefter slumpas vinklarna. Varje nivå väljer slumpmässigt bland de minst spelade av sina fem motiv. Från tom samling visas alla 20 på fem hela pass. Antalet per motiv sparas i `s.restorations` när spelaren väljer Fortsätt efter att ha sett det färdiga föremålet. Avbrott ger ingen lön. Fyra lösta föremål ger som tidigare 500 kr och 45 XP. Passet tar fyra timmar och 20 energi och kan slutföras en gång per speldag.
+
+### Integrerad originalgrafik · bygge 2
+
+| Fil | Mått | Transparens | Marginaler |
+|---|---|---|---|
+| `assets/cairo-restoration.webp` | 2560 × 2048 px, sRGB, förlustfri WebP | Full alfakanal. Helt transparent runt föremålen och i öppningar. | 5 kolumner × 4 rader. Varje ruta är 512 × 512 px. Minst 36 px helt transparent kant på alla fyra sidor i det levererade arket. |
+| `assets/restoration-bench.webp` | 1920 × 960 px, sRGB, WebP | Heltäckande, ingen transparens | Arbetsytan använder mitten av linneväven. I liggande läge reserveras 7 % på var sida om dragytan för dekor. |
+
+**Föremålsarket.** Rutorna ligger kant i kant utan extra mellanrum eller yttre marginal. Ruta (kolumn, rad), räknat från noll, börjar på pixel (512 × kolumn, 512 × rad). Varje föremål är centrerat med 440 px som längsta sida. Läs från vänster till höger med översta raden först. Behåll ordningsföljden för befintliga sparfiler.
+
+| Rad | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| 1 | Lotusskål | Oljekrus | Bronspegel | Skarabé | Bevingad solspegel |
+| 2 | Rökelsekärl | Papyrusrulle | Halskrage | Kattfigur | Gravstele |
+| 3 | Amfora | Ankh | Flodbåt | Falk | Lotusblomma |
+| 4 | Kanopkärl | Bevingad solskiva | Ögonamulett | Sistrum | Sfinx |
+
+### Teknik och leveranskontroll
+
+- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0237b`.
+- Spelet behåller varje föremåls största sammanhängande silhuett, inklusive kantutjämning och hål i handtag och ornament. Små fristående pixlar med låg opacitet sorteras bort före fragmentering. Originalfilerna är oförändrade.
+- `relic.js` läser alfakanalen, låter fragment växa genom sammanhängande bildyta med varierande brottlinjer och väljer en uppdelning som undviker små skärvor. Gemensamma kanter definierar möjliga fogar. Varje grupp ritas om från originalpixlarna så att de inre skarvarna försvinner. Träffytan utökas med upp till 22 CSS-pixlar runt varje synlig skärva. Synliga pixlar prioriteras vid överlapp.
+- `tests/cairo-flows.js` kontrollerar att skärvorna är sammanhängande och jämför pixlar längs fogarna med originalutsnittet efter första och sista sammanfogningen. `tests/cairo.py` provar alla 20 motiv, pekval, dragning, rotation, färdigvy, lön, äldre sparfiler och bildladdning offline.
+- Den kvadratiska bildpusselmotorn `restoreArtwork` i `restoration.js` finns kvar för framtida bruk i Paris och används inte längre i Kairo.
+
+## Rio · Rytmspel 2.0
+
+Välj Visa rytm för en demonstration, Spela för tidsatta slag eller Egen takt för att följa symbolerna i ordning. Surdo, tamborim och agogô har egna spår, färger och symboler. Matcha symbolens mitt med guldfältet. Inga nya bilder eller ljudfiler behövs i Rio. Spåren ritas med CSS och slagverksljuden skapas lokalt via Web Audio i spelets effektkanal. Ljudet kan stängas av.
+
+| Omgång | Slag | Puls i ms | Tolerans i ms |
+|---|---:|---:|---:|
+| 1 | 4 | 1 100 | ±460 |
+| 2 | 5 | 1 000 | ±425 |
+| 3 | 6 | 910 | ±390 |
+| 4 | 7 | 830 | ±355 |
+| 5 | 8 | 760 | ±330 |
+
+Första slaget når mittlinjen efter 2,6 sekunder. Samma monotona klocka driver rörelse, ljudanrop och bedömning. Mönstren genereras lokalt och jämförs med föregående betalda pass i `s.rioPatterns`. Från tredje omgången tillkommer ett tredje instrument och möjliga vilopulser.
+
+En klar tidsatt omgång ger 5 kr per grupp om fyra träffar i följd. Serien börjar om varje omgång. Grundlön och felfrihetsbonus är oförändrade. Ett perfekt pass ger 630 kr i takt respektive 600 kr i egen takt. Vid betalning sparas längsta klarade serie i takt och minsta genomsnittliga absoluta tidsavvikelse för en klarad omgång i `s.records.rioCombo` och `s.records.rioTimingMs`. Äldre sparfiler behöver ingen konvertering.
 
 ## Isateljén · Kiruna
 
@@ -46,7 +92,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0236`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0237b`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -88,7 +134,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0236`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0237b`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
@@ -107,8 +153,6 @@ Fiskbilder med namn visas före start. Under passet har lådorna bara artnamn. S
 ## Kommande etapper
 
 - **Tokyo** – Behåll synliga sushibeställningar och möjlighet att ångra.
-- **Kairo** – Markera vald skärva, erbjud rotation åt båda håll och visa hur rätt placerade bitar fogas ihop. Illustrera skål, kakelplatta, relief och krus separat. Låt spelaren prova att välja, byta, rotera och sammanfoga under introduktionen.
-- **Rio** – Ge tydligare visuella rytmsignaler, längre träfffönster och långsammare introduktion. Prova på pekskärm med och utan ljud.
 - **Kiruna** – Kontrollera originalbakgrunden i både arbetsvyn och slutvyn före publicering.
 
 ## Tester

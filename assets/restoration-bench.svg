@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+ <defs>
+  <linearGradient id="oak" x2=".15" y2="1"><stop stop-color="#885132"/><stop offset=".35" stop-color="#b67641"/><stop offset="1" stop-color="#59341e"/></linearGradient>
+  <radialGradient id="linen" cx=".4" cy=".35" r=".8"><stop stop-color="#e4cc9d"/><stop offset=".72" stop-color="#c5a672"/><stop offset="1" stop-color="#977448"/></radialGradient>
+  <pattern id="grain" width="700" height="94" patternUnits="userSpaceOnUse">
+   <path fill="none" stroke="#3b241b" stroke-width="4" d="M0 1H700M0 93H700"/>
+   <path d="M0 19Q108 8 250 22T520 17L700 19M0 50Q101 39 230 58T502 50L700 50M0 82Q115 67 246 77T534 73L700 82M70 36Q181 10 313 38Q235 36 208 48Z" fill="none" stroke="#ecc07c" opacity=".23" stroke-width="3"/>
+  </pattern>
+  <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1H7M2 0V7" stroke="#664523" opacity=".17" fill="none"/></pattern>
+  <g id="corner"><path d="M0 0H82L64 17H17V64L0 82Z" fill="#c39249" stroke="#523820" stroke-width="3"/><circle cx="9" cy="9" r="4" fill="#f3d37a"/></g>
+ </defs>
+ <rect width="1600" height="800" fill="url(#oak)"/><rect width="1600" height="800" fill="url(#grain)"/>
+ <rect x="37" y="36" width="1526" height="733" rx="19" fill="#40261b"/>
+ <rect x="40" y="30" width="1520" height="730" rx="16" fill="url(#linen)" stroke="#f4d293" stroke-width="4"/>
+ <rect x="40" y="30" width="1520" height="730" rx="16" fill="url(#weave)"/>
+ <rect x="53" y="43" width="1494" height="704" rx="10" stroke="#765633" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+ <use href="#corner" x="37" y="28"/><use href="#corner" transform="translate(1563 28) scale(-1 1)"/>
+ <use href="#corner" transform="translate(37 762) scale(1 -1)"/><use href="#corner" transform="translate(1563 762) scale(-1 -1)"/>
+</svg>

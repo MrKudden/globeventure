@@ -1,4 +1,8 @@
-function checkCairo() {
+// Observe asynchronously decoded boards without changing the saved game.
+const openRelic=restoreRelic;
+let currentRelic;
+restoreRelic=options=>currentRelic=openRelic(options);
+async function checkCairo() {
   const assert = (ok,msg)=>{if(!ok) throw Error(msg+' '+$('title').textContent+' '+$('body').innerText.slice(0,100))};
   const click = i=>{
     const b=$('choices').children[i];
@@ -109,22 +113,7 @@ function checkCairo() {
     pin(place);click(1);click(0);
     for(let round=0;round<4;round++){
       if (bank==='cairoMuseum') {
-        // Read the source quadrant and rotation from the visible illustration.
-        const tiles=()=>[...$('fragments').children];
-        const tile=i=>tiles()[i].firstElementChild;
-        const place=i=>Number.parseFloat(tile(i).style.backgroundPositionX)/100+
-          2*Number.parseFloat(tile(i).style.backgroundPositionY)/100;
-        assert(tile(0).style.backgroundImage.includes('image/svg+xml'),'Illustration');
-        tiles()[0].click();tiles()[1].click();
-        for(let i=0;i<4;i++){
-          const j=tiles().findIndex((_,k)=>place(k)===i);
-          if(i!==j){tiles()[i].click();tiles()[j].click()}
-          tiles()[i].click();
-          click(0);
-          for(let n=0;n<3 && tile(i).style.transform!=='rotate(0deg)';n++) click(0);
-          tiles()[i].click();
-        }
-        click(1);
+        solveRestoration(await currentRelic,[4,6,9,12][round]);
         assert($('title').textContent==='Föremålet är återställt!','Puzzle');
       } else {
         click(0);click(4);
@@ -155,4 +144,80 @@ function checkCairo() {
   assert($('body').innerText.includes('Uppdrag'),'Stats');
   modal.close();
   save();
+}
+
+function solveRestoration(game,count){
+  if(!game||game.groups.length!==count)throw Error('Incorrect fragment count');
+  const {groups,canvas,fracture,scale}=game;
+  const {n,parts,labels}=fracture;
+  const sample=document.querySelector('.sample237 canvas');
+  const source=sample.getContext('2d').getImageData(0,0,sample.width,sample.height).data;
+  // A complete union must contain the same pixels as the intact silhouette,
+  // including the interior joins. Ignore rounding of partially transparent RGB.
+  function checkSurface(group){
+    const {art,left,top}=group;
+    const dest=art.getContext('2d').getImageData(0,0,art.width,art.height).data;
+    const cells=new Set(group.cells);
+    for(const i of cells){
+      if(![i-1,i-n].every(j=>!labels[j]||cells.has(j)))continue;
+      const x=i%n,y=Math.floor(i/n);
+      for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){
+        const a=4*((2*y+dy)*sample.width+2*x+dx);
+        const b=4*((2*(y-top)+dy)*art.width+2*(x-left)+dx);
+        if(source[a+3]!==dest[b+3]||source[a+3]===255&&[0,1,2].some(k=>Math.abs(source[a+k]-dest[b+k])>1))
+          throw Error('Seam in restored surface');
+      }
+    }
+  }
+  for(const p of parts){
+    // Validate connectivity and minimum area independently of the generator.
+    const cells=new Set(p.cells),queue=[p.cells[0]];
+    if(Math.sqrt(cells.size)*scale<14)throw Error('Very small shard');
+    for(const i of queue)if(cells.delete(i)){
+      if(labels[i]!==p.id)throw Error('Overlapping shards');
+      queue.push(i-n,i+n,i-1,i+1);
+    }
+    if(cells.size||!p.edges.size)throw Error('Disconnected shard');
+  }
+  const rect=canvas.getBoundingClientRect();
+  const cells=parts.flatMap(p=>p.cells);
+  const mid=a=>(Math.min(...a)+Math.max(...a)+1)/2;
+  const x=canvas.clientWidth/2-mid(cells.map(i=>i%n))*scale;
+  const y=canvas.clientHeight/2-mid(cells.map(i=>Math.floor(i/n)))*scale;
+  const capture=canvas.setPointerCapture;
+  canvas.setPointerCapture=()=>{}; // Synthetic pointers have no native capture.
+  try{
+    // Stage adjacent fragments at a known offset, then use the real drag handlers.
+    const base=groups[0];
+    Object.assign(base,{turn:0,x,y});
+    for(let i=1;i<groups.length;i++)groups[i].turn=2;
+    let assembly=base;
+    while(groups.length>1){
+      const size=groups.length;
+      Object.assign(assembly,{x,y});
+      const next=groups.find(g=>g!==assembly&&g.members.some(p=>assembly.members.some(q=>p.edges.has(q.id))));
+      if(!next)throw Error('No matching edge');
+      const dx=next.cx<n/2?38:-38;
+      Object.assign(next,{turn:0,x:x+dx,y});
+      groups.push(groups.splice(groups.indexOf(next),1)[0]);
+      const cell=next.cells[Math.floor(next.cells.length/2)];
+      const point={pointerId:91,isPrimary:true,button:0,
+        clientX:rect.left+x+dx+(cell%n+.5)*scale,
+        clientY:rect.top+y+(Math.floor(cell/n)+.5)*scale};
+      canvas.onpointerdown(point);
+      point.clientX-=dx;
+      canvas.onpointermove(point);
+      canvas.onpointerup(point);
+      if(groups.length!==size-1)throw Error('Failed edge join '+JSON.stringify([count,size,groups.length,x,y,next.x,next.y,assembly.x,assembly.y]));
+      assembly=next;
+      if(groups.length===count-1||groups.length===1)checkSurface(assembly);
+      if(groups.length>1){
+        const members=assembly.members.length;
+        const ctrls=document.querySelectorAll('.relic237 aside button');
+        ctrls[0].click();ctrls[1].click();
+        if(assembly.members.length!==members||assembly.turn!==0)throw Error('Group rotation');
+      }
+    }
+    if(assembly.cells.length!==parts.reduce((sum,p)=>sum+p.cells.length,0))throw Error('Lost pixels');
+  }finally{canvas.setPointerCapture=capture}
 }

@@ -178,7 +178,7 @@ with sync_playwright() as pw:
     print('Touch, undo, daily limit, error recovery, incomplete tags, cancellation and bonuses OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0236') && keys.includes('globeventure-0150') && keys.includes('globeventure-0142')}")
+    assert ev("async()=>{const keys=await caches.keys();return keys.includes('globeventure-0237b') && keys.includes('globeventure-0150') && keys.includes('globeventure-0142')}")
     assert ev("""async()=>{
       const list=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href);
       return (await Promise.all(list.map(url=>caches.match(url)))).every(r=>r?.ok);
@@ -209,8 +209,12 @@ with sync_playwright() as pw:
         p.screenshot(path=f'/tmp/sushi-{w}.png')
         fill_sushi()
         ev('modal.close()')
-    ev("s.city='Kairo';render();restoreCairo(0,()=>{})")
-    assert p.locator('#fragments button div').count()==4
+    assert ev("""async()=>{
+      s.city='Kairo';render();
+      const board=await restoreCairo(0,()=>{});
+      return board.groups.length===4 && board.groups.every(g=>g.art.width && g.art.height);
+    }""")
+    assert p.locator('.bench237 canvas').is_visible()
     ev("modal.close();localStorage.removeItem(key);home();setup();$('startcity').value='Tokyo';start()")
     assert ev("s.city==='Tokyo' && s.cities.length===1")
     assert not errors,errors

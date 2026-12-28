@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.23.6' in p.title()
+    assert '0.23.7' in p.title()
     assert ev("$('city').src.endsWith('/rio.webp')")
     ev("s.city='New York';s.cities=['New York'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
@@ -117,12 +117,9 @@ with sync_playwright() as pw:
         })""")
     def samba_free():
         choose(1)
-        # Match the visible symbols to the pads, ignoring rests.
-        score=p.locator('.score19 span').all_inner_texts()
-        for cell in score:
-            symbol=cell[-1]
-            if symbol!='–':
-                p.locator('.pads19 button').filter(has_text=symbol).tap()
+        for _ in range(p.locator('[data-note]').count()):
+            symbol=p.locator('.now19').inner_text()
+            p.locator('.pads19 button').filter(has_text=symbol).tap()
     def cabin():
         for _ in range(10):
             if p.locator('#choices button').last.is_enabled():
@@ -155,11 +152,11 @@ with sync_playwright() as pw:
     }""")
     choose()
     assert p.locator('[data-drum]').first.is_disabled()
-    p.wait_for_function("!document.querySelector('[data-drum]').disabled",timeout=6000)
+    p.wait_for_function("!document.querySelector('#choices button').disabled",timeout=9000)
     assert ev("hits.length>=8")
     beats=ev('sync')
     assert len(beats)==4 and all(i==j for _,i,j in beats),beats
-    jitter=max(abs(t-beats[0][0]-880*k) for k,(t,_,_) in enumerate(beats))
+    jitter=max(abs(t-beats[0][0]-1100*k) for k,(t,_,_) in enumerate(beats))
     print('Preview max deviation (ms)',jitter)
     assert jitter<100
     ev("sound12.set('muted',true);hits.length=0;[0,1,2].forEach(sound12.percussion)")
@@ -192,36 +189,42 @@ with sync_playwright() as pw:
     shift(True)
     first=ev("document.querySelector('[data-note]').dataset.note")
     for _ in range(2):
+        choose(1)
         tap(f'[data-drum="{1-int(first)}"]')
     assert 'Nästa gång' in p.locator('#title').inner_text()
     ev('modal.close()')
     assert ev('s.earned')==earned+1200
     ev("window.timed=false;rioBeatRound(0,ok=>window.timed=ok)")
+    choose(2)
     for i in range(4):
-        if i:
-            p.wait_for_function("document.querySelector('.samba19 strong').textContent.startsWith('Slå nu')")
-        tap('[data-drum="'+ev("document.querySelector('.now19').dataset.note")+'"]')
-    assert ev('timed')
+        p.wait_for_function("document.querySelector('.now19:not([hidden])')")
+        tap('[data-drum="'+ev("document.querySelector('.now19:not([hidden])').dataset.note")+'"]')
+    p.wait_for_function('window.timed')
     ev('modal.close()')
-    # Drive a deterministic monotonic clock through both variants and all rests.
-    ev("""() => {
-      const now=performance.now;
-      let t=1000;
-      performance.now=()=>t;
-      const random=Math.random;
+    # Advance a deterministic frame clock through a whole paid shift, including rests.
+    ev("""()=>{
+      const now=performance.now,raf=requestAnimationFrame,random=Math.random;
+      let t=1000,frame;
       try{
-        for(let i=0;i<5;i++)for(const r of [0,.99]){
-          Math.random=()=>r;
-          let passed=false;
-          rioBeatRound(i,ok=>passed=ok);
+        performance.now=()=>t;window.requestAnimationFrame=f=>frame=f;Math.random=()=>.1;
+        const before=s.earned;
+        rioShift('rioSamba');$('choices').firstChild.click();
+        for(let i=0;i<5;i++){
+          $('choices').lastChild.click();
+          const start=t+2600;
+          let k=0;
           for(const cell of document.querySelectorAll('[data-note]')){
-            const v=cell.dataset.note;
-            if(v!=='-')document.querySelector('[data-drum="'+v+'"]').click();
-            t+=[880,820,760,690,620][i];
+            t=start+(k+Math.max(0,k-1)*(i>=2?1:0))*[1100,1000,910,830,760][i];
+            frame();
+            if(!cell.classList.contains('now19'))throw Error('Timing '+i);
+            document.querySelector('[data-drum="'+cell.dataset.note+'"]').click();k++;
           }
-          if(!passed)throw Error('Timing '+i);
+          if($('title').textContent!=='Rätt!')throw Error('Round '+i);
+          $('choices').firstChild.click();
         }
-      }finally{performance.now=now;Math.random=random;modal.close()}
+        if(s.earned!==before+630||s.records.rioCombo!==8||s.records.rioTimingMs!==0)throw Error('Combo payout');
+        for(let i=0;i<5;i++)if(JSON.stringify(rioSequence(i,s.rioPatterns[i]))===s.rioPatterns[i])throw Error('Repeated rhythm');
+      }finally{performance.now=now;window.requestAnimationFrame=raf;Math.random=random;modal.close()}
     }""")
     # Enumerate independently and submit every valid plan, including both level-five solutions.
     from itertools import combinations
@@ -239,7 +242,7 @@ with sync_playwright() as pw:
     print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0236') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0237b') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')

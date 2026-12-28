@@ -105,9 +105,51 @@ with sync_playwright() as pw:
     p.locator('[data-place="Nadias museiverkstad"]').click()
     p.get_by_text('Restaurera fynd',exact=True).click()
     p.get_by_text('Starta passet',exact=True).click()
-    p.locator('#fragments button').first.click()
+    p.add_script_tag(content=Path('tests/cairo-flows.js').read_text())
+    ev('async()=>{await currentRelic}')
+    assert p.locator('.bench237 canvas').is_visible()
     ev('modal.close()')
     assert ev('s.earned===0 && Object.keys(s.jobs).length===0')
+    for w,h in [(390,844),(844,390),(320,568),(1440,900),(568,320)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        ev('async()=>{window.board=await restoreCairo(3,()=>{})}')
+        assert ev("""[...document.querySelectorAll('.relic237 button,.bench237 canvas')].every(b=>{
+           const r=b.getBoundingClientRect();
+           return r.width>=44&&r.height>=44&&r.bottom<=innerHeight&&r.left>=0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })"""),(w,h)
+        x,y=ev("""()=>{
+          const g=board.groups.at(-1),i=g.cells[Math.floor(g.cells.length/2)],n=board.fracture.n;
+          const [u,v]=relicTurn(i%n+.5,Math.floor(i/n)+.5,g.turn);
+          const r=board.canvas.getBoundingClientRect();
+          window.piece=g;
+          return [r.left+g.x+u*board.scale,r.top+g.y+v*board.scale];
+        }""")
+        p.touchscreen.tap(x,y)
+        buttons=p.locator('.relic237 aside button')
+        assert buttons.first.is_enabled()
+        angle=ev('piece.turn')
+        buttons.nth(1).tap()
+        assert ev('piece.turn')==(angle+1)%4
+        buttons.first.tap()
+        assert ev('piece.turn')==angle
+        before=ev('board.center(piece)')
+        p.mouse.move(x,y)
+        p.mouse.down()
+        p.mouse.move(x+(-43 if x>w/2 else 43),y+(-35 if y>h/2 else 35),steps=4)
+        p.mouse.up()
+        assert ev('board.center(piece)')!=before
+        buttons.last.tap()
+        ev('modal.close()')
+    ev("""async()=>{
+      for(let i=0;i<20;i++){
+        const level=i%4;
+        const game=await restoreCairo(level,()=>{});
+        solveRestoration(game,[4,6,9,12][level]);
+        if(!document.querySelector('.relicReveal237 canvas'))throw Error('Reveal missing');
+        $('choices').firstChild.click();modal.close();
+      }
+      if(Object.keys(s.restorations).length!==20||Object.values(s.restorations).some(n=>n!==1))throw Error('Rotation');
+    }""")
     print('Mobile, landscape, desktop, new game and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
@@ -120,6 +162,16 @@ with sync_playwright() as pw:
     inspect_map(375,812)
     inspect_map(1280,800)
     assert not errors, errors
+    ev("async()=>{const game=await restoreCairo(3,()=>{});if(game.groups.length!==12)throw Error('Offline');modal.close()}")
+    assert ev("""async()=>{
+      const cache=await caches.open('globeventure-0237b');
+      for(const [url,w,h] of [[cairoSheet,2560,2048],['assets/restoration-bench.webp',1920,960]]){
+        if(!await cache.match(url))return false;
+        const img=new Image();img.src=url;await img.decode();
+        if(img.naturalWidth!==w||img.naturalHeight!==h)return false;
+      }
+      return true;
+    }""")
     print('Offline OK, no JS or HTTP errors')
     browser.close()
 server.shutdown()
