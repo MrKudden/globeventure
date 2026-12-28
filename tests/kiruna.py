@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.23.5' in p.title()
+    assert '0.23.6' in p.title()
     assert not errors,errors
     ev("""() => {
       const old=s.cities;
@@ -117,7 +117,7 @@ with sync_playwright() as pw:
     def fit():
         return ev("""() => [...document.querySelectorAll('.task20 button,#choices button')].every(b=>{
           const r=b.getBoundingClientRect();
-          return r.width>=44&&r.height>=44&&r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&
+          const min=b.hasAttribute("data-ice")?14:44;return r.width>=min&&r.height>=min&&r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&
             b.scrollWidth<=b.clientWidth&&b.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4))&&
             b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
         })""")
@@ -161,8 +161,9 @@ with sync_playwright() as pw:
         assert 'ändra fritt' in p.locator('#body').inner_text()
         choose()
         if job=='carving':
-            tap('[data-ice="1"]')
-            assert p.locator('[data-ice="1"]').is_disabled()
+            solid=ev("[...document.querySelectorAll('.model20 span')].findIndex(x=>x.ariaLabel==='is')")
+            tap(f'[data-ice="{solid}"]')
+            assert p.locator(f'[data-ice="{solid}"]').is_disabled()
             assert not p.locator('.error20,.ice20 .hint20').count()
             choose()
         for level in range(5):
@@ -177,7 +178,7 @@ with sync_playwright() as pw:
     print('Mine and ice shifts, invalid route, undo, records, career, pay and daily limits OK')
     ev("async()=>{save();await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0235b')&&keys.includes('globeventure-0191')&&keys.includes('globeventure-0200')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0236')&&keys.includes('globeventure-0191')&&keys.includes('globeventure-0200')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')

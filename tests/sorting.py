@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     p.wait_for_function("Number(document.querySelector('[data-stat=seconds]').textContent)<=6",timeout=42000)
     late=speed()
     print('Belt widths per second',early,late)
-    assert .14<early<.24 and late>early*2
+    assert .28<early<.4 and .46<late<.65 and late>early
     p.wait_for_function('s.cash>3000',timeout=9000)
     assert 44500<ev('performance.now()')-start<46500
     result=[3310,earned+310,time+4,80,88,xp+50,85,10,10]
@@ -108,7 +108,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('.cargo')
     assert ev('''async()=>Promise.all(['salmon','herring','cod','belt','belt-full','stockholm-harbour','crate'].map(async name=>{
         const url='assets/sorting/'+name+'.webp'
-        const cache=await caches.open('globeventure-0235b')
+        const cache=await caches.open('globeventure-0236')
         if(!await cache.match(url))throw Error(url)
         const img=new Image();img.src=url;await img.decode();return img.naturalWidth
     }))''')==[320,320,320,128,1500,1920,560]

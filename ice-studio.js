@@ -1,11 +1,11 @@
-// Each pair shares a difficulty level. The same geometry drives reference, cuts and reveal.
-const iceModels=[
+// Preserve the original facet coordinates for the ten hand-polished silhouettes.
+const polishedGrids=new Map([
   [['Fjälltopp','010','111','111'],['Timglas','111','010','111']],
   [['Isport','0110','1111','1001','1001'],['Bägare','1111','0110','0110','1111']],
   [['Gran','00100','01110','00100','11111','00100'],['Hjärta','01010','11111','11111','01110','00100']],
   [['Fjällräv','10001','11011','11111','01110','00100'],['Norrskensstjärna','00100','01110','11111','01110','00100']],
   [['Renhorn','100001','101101','111111','001100','001100'],['Snölykta','001100','011110','110011','110011','011110']]
-];
+].flat().map(([name,...rows])=>[name,rows]));
 
 // Hand-polished outlines in the same 100-unit grid as each completed carving.
 const polishedIce={
@@ -21,9 +21,23 @@ const polishedIce={
   'Snölykta':'M7 401L30 212 222 72 240 9H360L378 72 570 212 593 401 480 490H120Z M181 380H419V263Q300 112 181 263Z'
 };
 
+function iceRim(rows){
+  let rim='';
+  rows.forEach((row,y)=>[...row].forEach((value,x)=>{
+    if(value!=='1')return;
+    const a=100*x,b=100*y;
+    if(rows[y-1]?.[x]!=='1')rim+=`M${a} ${b+2}h100`;
+    if(rows[y+1]?.[x]!=='1')rim+=`M${a} ${b+98}h100`;
+    if(row[x-1]!=='1')rim+=`M${a+2} ${b}v100`;
+    if(row[x+1]!=='1')rim+=`M${a+98} ${b}v100`;
+  }));
+  return rim;
+}
+
 function iceSurface(rows,id,guide=false,motif=''){
+  if(polishedGrids.has(motif))rows=polishedGrids.get(motif);
   const w=rows[0].length,h=rows.length;
-  let facets='',rim='';
+  let facets='',rim=iceRim(rows);
   rows.forEach((row,y)=>[...row].forEach((value,x)=>{
     if(value!=='1')return;
     const a=100*x,b=100*y;
@@ -34,13 +48,9 @@ function iceSurface(rows,id,guide=false,motif=''){
       <path d="M0 100V0L${m} ${n}Z" fill="#c6ffff" opacity=".24"/>
       <path d="M10 80L${m} ${n} 89 6" fill="none" stroke="#fff" opacity=".5"/>
       <circle cx="${m}" cy="${n}" r="2" fill="white"/></g>`;
-    if(rows[y-1]?.[x]!=='1')rim+=`M${a} ${b+2}h100`;
-    if(rows[y+1]?.[x]!=='1')rim+=`M${a} ${b+98}h100`;
-    if(row[x-1]!=='1')rim+=`M${a+2} ${b}v100`;
-    if(row[x+1]!=='1')rim+=`M${a+98} ${b}v100`;
   }));
   const blocks=polishedIce[motif]||rows.map((row,y)=>[...row].map((v,x)=>v==='1'?`M${x*100} ${y*100}h100v100h-100Z`:'').join('')).join('');
-  if(motif)rim=blocks;
+  if(polishedIce[motif])rim=blocks;
   const frost=Array.from({length:44},(_,i)=>
     `<circle cx="${(i*137)% (100*w)}" cy="${(i*i*31+29)%(100*h)}" r="${i%4+1}" fill="#f3ffff" opacity=".58"/>`).join('');
   return `<svg aria-hidden="true" preserveAspectRatio="xMidYMax meet" viewBox="0 0 ${100*w} ${100*h}">
@@ -60,7 +70,7 @@ function iceSurface(rows,id,guide=false,motif=''){
 }
 
 function iceRound(round,submit,award=()=>{}){
-  const [name,...rows]=iceModels[round][Math.floor(Math.random()*2)];
+  const [name,...rows]=chooseIce(round);
   const target=rows.join(''),w=rows[0].length,h=rows.length;
   const cuts=[];
   let errors=0,done=false;
@@ -70,15 +80,29 @@ function iceRound(round,submit,award=()=>{}){
     <div class="plan235"><strong>${name}</strong>
       <div class="model20" aria-label="Förlaga">${iceSurface(rows,'sample235',true)}
         ${[...target].map(v=>`<span aria-label="${v==='1'?'is':'tomt'}"></span>`).join('')}</div>
-      <small role="status"></small></div>
-    <div class="block20"><div class="surface235"></div>
+      <small role="status"></small>
+      <button class="zoom236" aria-pressed="false">Förstora</button></div>
+    <div class="pan236"><div class="block20"><div class="surface235"></div>
       ${[...target].map((_,i)=>`<button data-ice="${i}" aria-label="Rad ${1+Math.floor(i/w)}, kolumn ${1+i%w}"></button>`).join('')}
-    </div></section>`,[['Ångra',()=>{cuts.pop();draw()}],['Granska',review]]);
+    </div></div></section>`,[['Ångra',()=>{cuts.pop();draw()}],['Granska',review]]);
   const block=$('body').querySelector('.block20'),cells=[...block.querySelectorAll('button')];
   const status=$('body').querySelector('[role=status]');
+  const pan=block.parentElement,zoom=$('body').querySelector('.zoom236');
+  zoom.onclick=()=>{
+    const large=pan.classList.toggle('large236');
+    zoom.textContent=large?'Översikt':'Förstora';
+    zoom.setAttribute('aria-pressed',String(large));
+    pan.scrollTop=pan.scrollLeft=0;
+  };
+  // Keep the crystal facets in place. Only update the cut outline and clipping path.
+  const surface=block.firstElementChild;
+  surface.innerHTML=iceSurface(current(),'work235');
   function draw(){
     status.textContent='';
-    block.firstElementChild.innerHTML=iceSurface(current(),'work235');
+    const outline=[...target].map((_,i)=>cuts.includes(i)?'':
+      `M${i%w*100} ${Math.floor(i/w)*100}h100v100h-100Z`).join('');
+    surface.querySelectorAll('clipPath path,svg>path[fill-rule]').forEach(path=>path.setAttribute('d',outline));
+    surface.querySelector('svg>path[stroke]').setAttribute('d',iceRim(current()));
     cells.forEach((b,i)=>{b.disabled=cuts.includes(i);b.setAttribute('aria-pressed',String(b.disabled))});
     $('choices').firstChild.disabled=!cuts.length;
   }
@@ -100,11 +124,12 @@ function iceRound(round,submit,award=()=>{}){
       return;
     }
     const points=Math.max(0,20-5*errors);
+    const precision=collectIce(name,cuts.length,errors);
     show(name,`<div class="reveal235" style="${dimensions}"><div>${iceSurface(rows,'final235',false,name)}</div></div>`,
       [['Visa resultat',()=>{
         if(done)return;
         done=true;award(points);
-        submit(true,name+' · '+errors+' felhugg · +'+points+' kr i kvalitetsbonus');
+        submit(true,name+' · '+precision+' % precision · '+errors+' felhugg · +'+points+' kr i kvalitetsbonus');
       }]]);
   }
   draw();

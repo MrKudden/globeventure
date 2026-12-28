@@ -128,7 +128,7 @@ with sync_playwright() as pw:
                     assert ev("""async()=>{
                       const src='assets/ice-studio.webp';
                       const studio=selector=>getComputedStyle(document.querySelector(selector),'::before').backgroundImage.includes(src);
-                      if(!studio('.ice20') || !await (await caches.open('globeventure-0235b')).match(src))return false;
+                      if(!studio('.ice20') || !await (await caches.open('globeventure-0236')).match(src))return false;
                       const img=new Image();
                       img.src=src;
                       await img.decode();
@@ -137,7 +137,7 @@ with sync_playwright() as pw:
                         if(el.ariaLabel!=='is')cells[j].click();
                       });
                       $('choices').lastChild.click();
-                      return studio('.reveal235') && img.naturalWidth===1920 && img.naturalHeight===960;
+                      return Object.keys(JSON.parse(localStorage.getItem(key)).iceCollection).length>0 && studio('.reveal235') && img.naturalWidth===1920 && img.naturalHeight===960;
                     }""")
                 p.wait_for_timeout(120)
                 assert ev("modal.open && $('body').childElementCount>0")
