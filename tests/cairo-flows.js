@@ -1,4 +1,8 @@
-function checkCairo() {
+// Observe asynchronously decoded boards without changing the saved game.
+const openRelic=restoreRelic;
+let currentRelic;
+restoreRelic=options=>currentRelic=openRelic(options);
+async function checkCairo() {
   const assert = (ok,msg)=>{if(!ok) throw Error(msg+' '+$('title').textContent+' '+$('body').innerText.slice(0,100))};
   const click = i=>{
     const b=$('choices').children[i];
@@ -109,7 +113,7 @@ function checkCairo() {
     pin(place);click(1);click(0);
     for(let round=0;round<4;round++){
       if (bank==='cairoMuseum') {
-        solveRestoration(round+2);
+        solveRestoration(await currentRelic,[4,6,9,12][round]);
         assert($('title').textContent==='Föremålet är återställt!','Puzzle');
       } else {
         click(0);click(4);
@@ -142,23 +146,58 @@ function checkCairo() {
   save();
 }
 
-function solveRestoration(n){
-  const tiles=[...$('fragments').children];
-  if(tiles.length!==n*n)throw Error('Wrong grid');
-  function source(b){
-    const style=b.firstChild.style;
-    return Math.round(parseFloat(style.backgroundPositionX)*(n-1)/100)+
-      n*Math.round(parseFloat(style.backgroundPositionY)*(n-1)/100);
-  }
-  for(let i=0;i<tiles.length;i++){
-    const b=tiles[i];
-    if(b.disabled)continue;
-    const other=tiles.find(t=>source(t)===i);
-    if(other!==b){other.click();b.click()}
-    if(!b.disabled){
-      b.click();
-      for(let j=0;j<3&&!b.disabled;j++)document.querySelector('.turn237 button').click();
+function solveRestoration(game,count){
+  if(!game||game.groups.length!==count)throw Error('Incorrect fragment count');
+  const {groups,canvas,fracture,scale}=game;
+  const {n,parts,labels}=fracture;
+  for(const p of parts){
+    // Validate connectivity and minimum area independently of the generator.
+    const cells=new Set(p.cells),queue=[p.cells[0]];
+    if(Math.sqrt(cells.size)*scale<14)throw Error('Very small shard');
+    for(const i of queue)if(cells.delete(i)){
+      if(labels[i]!==p.id)throw Error('Overlapping shards');
+      queue.push(i-n,i+n,i-1,i+1);
     }
-    if(!b.disabled)throw Error('Unjoined piece '+i);
+    if(cells.size||!p.edges.size)throw Error('Disconnected shard');
   }
+  const rect=canvas.getBoundingClientRect();
+  const cells=parts.flatMap(p=>p.cells);
+  const mid=a=>(Math.min(...a)+Math.max(...a)+1)/2;
+  const x=canvas.clientWidth/2-mid(cells.map(i=>i%n))*scale;
+  const y=canvas.clientHeight/2-mid(cells.map(i=>Math.floor(i/n)))*scale;
+  const capture=canvas.setPointerCapture;
+  canvas.setPointerCapture=()=>{}; // Synthetic pointers have no native capture.
+  try{
+    // Stage adjacent fragments at a known offset, then use the real drag handlers.
+    const base=groups[0];
+    Object.assign(base,{turn:0,x,y});
+    for(let i=1;i<groups.length;i++)groups[i].turn=2;
+    let assembly=base;
+    while(groups.length>1){
+      const size=groups.length;
+      Object.assign(assembly,{x,y});
+      const next=groups.find(g=>g!==assembly&&g.members.some(p=>assembly.members.some(q=>p.edges.has(q.id))));
+      if(!next)throw Error('No matching edge');
+      const dx=next.cx<n/2?38:-38;
+      Object.assign(next,{turn:0,x:x+dx,y});
+      groups.push(groups.splice(groups.indexOf(next),1)[0]);
+      const cell=next.cells[Math.floor(next.cells.length/2)];
+      const point={pointerId:91,isPrimary:true,button:0,
+        clientX:rect.left+x+dx+(cell%n+.5)*scale,
+        clientY:rect.top+y+(Math.floor(cell/n)+.5)*scale};
+      canvas.onpointerdown(point);
+      point.clientX-=dx;
+      canvas.onpointermove(point);
+      canvas.onpointerup(point);
+      if(groups.length!==size-1)throw Error('Failed edge join '+JSON.stringify([count,size,groups.length,x,y,next.x,next.y,assembly.x,assembly.y]));
+      assembly=next;
+      if(groups.length>1){
+        const members=assembly.members.length;
+        const ctrls=document.querySelectorAll('.relic237 aside button');
+        ctrls[0].click();ctrls[1].click();
+        if(assembly.members.length!==members||assembly.turn!==0)throw Error('Group rotation');
+      }
+    }
+    if(assembly.cells.length!==parts.reduce((sum,p)=>sum+p.cells.length,0))throw Error('Lost pixels');
+  }finally{canvas.setPointerCapture=capture}
 }

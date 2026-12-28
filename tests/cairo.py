@@ -106,45 +106,49 @@ with sync_playwright() as pw:
     p.get_by_text('Restaurera fynd',exact=True).click()
     p.get_by_text('Starta passet',exact=True).click()
     p.add_script_tag(content=Path('tests/cairo-flows.js').read_text())
-    p.locator('#fragments button').first.tap()
-    assert p.locator('#fragments [aria-pressed=true]').count()==1
+    ev('async()=>{await currentRelic}')
+    assert p.locator('.bench237 canvas').is_visible()
     ev('modal.close()')
     assert ev('s.earned===0 && Object.keys(s.jobs).length===0')
     for w,h in [(390,844),(844,390),(320,568),(1440,900),(568,320)]:
         p.set_viewport_size(dict(width=w,height=h))
-        ev('restoreCairo(3,()=>{})')
-        assert ev("""[...document.querySelectorAll('.atelier237 button')].every(b=>{
+        ev('async()=>{window.board=await restoreCairo(3,()=>{})}')
+        assert ev("""[...document.querySelectorAll('.relic237 button,.bench237 canvas')].every(b=>{
            const r=b.getBoundingClientRect();
            return r.width>=44&&r.height>=44&&r.bottom<=innerHeight&&r.left>=0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
         })"""),(w,h)
-        a,b=[el.bounding_box() for el in p.locator('#fragments button').all()[:2]]
-        tile=p.locator('#fragments button div').first
-        p.locator('#fragments button').first.tap()
-        angle=tile.evaluate('e=>e.style.transform')
-        p.locator('.turn237 button').last.tap()
-        assert tile.evaluate('e=>e.style.transform')!=angle
-        p.locator('.turn237 button').first.tap()
-        assert tile.evaluate('e=>e.style.transform')==angle
-        old=tile.evaluate('e=>e.style.backgroundPosition')
-        p.mouse.move(a['x']+20,a['y']+20)
+        x,y=ev("""()=>{
+          const g=board.groups.at(-1),i=g.cells[Math.floor(g.cells.length/2)],n=board.fracture.n;
+          const [u,v]=relicTurn(i%n+.5,Math.floor(i/n)+.5,g.turn);
+          const r=board.canvas.getBoundingClientRect();
+          window.piece=g;
+          return [r.left+g.x+u*board.scale,r.top+g.y+v*board.scale];
+        }""")
+        p.touchscreen.tap(x,y)
+        buttons=p.locator('.relic237 aside button')
+        assert buttons.first.is_enabled()
+        angle=ev('piece.turn')
+        buttons.nth(1).tap()
+        assert ev('piece.turn')==(angle+1)%4
+        buttons.first.tap()
+        assert ev('piece.turn')==angle
+        before=ev('board.center(piece)')
+        p.mouse.move(x,y)
         p.mouse.down()
-        p.mouse.move(b['x']+20,b['y']+20,steps=4)
+        p.mouse.move(x+(-43 if x>w/2 else 43),y+(-35 if y>h/2 else 35),steps=4)
         p.mouse.up()
-        assert old!=tile.evaluate('e=>e.style.backgroundPosition')
+        assert ev('board.center(piece)')!=before
+        buttons.last.tap()
         ev('modal.close()')
     ev("""async()=>{
-      const images=new Set();
       for(let i=0;i<20;i++){
         const level=i%4;
-        restoreCairo(level,()=>{});
-        const img=new Image();
-        img.src=document.querySelector('#fragments button div').style.backgroundImage.split('"')[1];
-        await img.decode();images.add(img.src);
-        solveRestoration(level+2);
-        if(!document.querySelector('.restored237'))throw Error('Reveal missing');
+        const game=await restoreCairo(level,()=>{});
+        solveRestoration(game,[4,6,9,12][level]);
+        if(!document.querySelector('.relicReveal237 canvas'))throw Error('Reveal missing');
         $('choices').firstChild.click();modal.close();
       }
-      if(images.size!==20)throw Error('Rotation');
+      if(Object.keys(s.restorations).length!==20||Object.values(s.restorations).some(n=>n!==1))throw Error('Rotation');
     }""")
     print('Mobile, landscape, desktop, new game and cancellation OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
@@ -158,6 +162,8 @@ with sync_playwright() as pw:
     inspect_map(375,812)
     inspect_map(1280,800)
     assert not errors, errors
+    ev("async()=>{const game=await restoreCairo(3,()=>{});if(game.groups.length!==12)throw Error('Offline');modal.close()}")
+    assert ev("async()=>!!await caches.match('./assets/restoration-bench.svg')")
     print('Offline OK, no JS or HTTP errors')
     browser.close()
 server.shutdown()

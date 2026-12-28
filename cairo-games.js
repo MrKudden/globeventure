@@ -5,7 +5,7 @@ function cairoShift(museum) {
   const key = title + Math.floor(s.time / 24);
   if (s.jobs[key]) return show(title,'<p>Dagens pass är klart. Kom tillbaka i morgon.</p>',[]);
   const intro = museum
-    ? 'Dra en bit till en annan för att byta plats eller tryck på båda. Rätt bitar fogas ihop. Från andra motivet kan du markera en bit och vrida den åt båda hållen. Jämför med förlagan.'
+    ? 'Dra ihop skärvor med matchande brottytor. Markera en skärva och vrid med pilarna. Delar som passar ihop fäster och kan flyttas tillsammans. Sprid ut separerar lösa grupper utan att bryta fogarna.'
     : 'Packa fyra kundorder. Tryck en gång per vara. Du kan ångra innan du lämnar över påsen.';
   show(title,`<p>${intro}</p><p>4 timmar · 20 energi · 100 kr per rätt och 100 kr extra för ett felfritt pass. Avbryter du får du ingen lön.</p>`,[
     ['Starta passet', () => {
