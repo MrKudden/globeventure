@@ -6,31 +6,28 @@ Flytta skärvorna fritt på arbetsbordet. Tryck på en skärva för att välja d
 
 Varje pass omfattar 4, 6, 9 och 12 fragment. Första omgången börjar med alla skärvor rättvända. Därefter slumpas vinklarna. Varje nivå väljer slumpmässigt bland de minst spelade av sina fem motiv. Från tom samling visas alla 20 på fem hela pass. Antalet per motiv sparas i `s.restorations` när spelaren väljer Fortsätt efter att ha sett det färdiga föremålet. Avbrott ger ingen lön. Fyra lösta föremål ger som tidigare 500 kr och 45 XP. Passet tar fyra timmar och 20 energi och kan slutföras en gång per speldag.
 
-### Två originalbilder inför publicering
+### Integrerad originalgrafik · bygge 2
 
 | Fil | Mått | Transparens | Marginaler |
 |---|---|---|---|
-| `assets/cairo-restoration.webp` | 2560 × 2048 px, sRGB, förlustfri WebP | Full alfakanal. Helt transparent runt föremålen och i öppningar. | 5 kolumner × 4 rader. Varje ruta är 512 × 512 px. Minst 32 px helt transparent kant på alla fyra sidor inuti varje ruta. |
-| `assets/restoration-bench.webp` | 1920 × 960 px, sRGB, WebP | Heltäckande, ingen transparens | Håll mitten lugn. Ram, redskap och dekor endast inom de yttersta 64 px till vänster och höger och 48 px upptill och nedtill. Inga viktiga detaljer i kanten. |
+| `assets/cairo-restoration.webp` | 2560 × 2048 px, sRGB, förlustfri WebP | Full alfakanal. Helt transparent runt föremålen och i öppningar. | 5 kolumner × 4 rader. Varje ruta är 512 × 512 px. Minst 36 px helt transparent kant på alla fyra sidor i det levererade arket. |
+| `assets/restoration-bench.webp` | 1920 × 960 px, sRGB, WebP | Heltäckande, ingen transparens | Arbetsytan använder mitten av linneväven. I liggande läge reserveras 7 % på var sida om dragytan för dekor. |
 
-**Föremålsarket.** Rutorna ligger kant i kant utan extra mellanrum eller yttre marginal. Ruta (kolumn, rad), räknat från noll, börjar på pixel (512 × kolumn, 512 × rad). Centrera varje komplett, upprätt museikopia i ett område på 448 × 448 px. Låt längsta sidan vara 432–448 px. Läs från vänster till höger med översta raden först. Behåll ordningsföljden för befintliga sparfiler.
+**Föremålsarket.** Rutorna ligger kant i kant utan extra mellanrum eller yttre marginal. Ruta (kolumn, rad), räknat från noll, börjar på pixel (512 × kolumn, 512 × rad). Varje föremål är centrerat med 440 px som längsta sida. Läs från vänster till höger med översta raden först. Behåll ordningsföljden för befintliga sparfiler.
 
 | Rad | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| 1 | Lotusskål | Oljekrus | Bronspegel | Skarabé | Solskiva |
-| 2 | Rökelsekärl | Papyruskolonn | Halskrage | Kattfigur | Gravstele |
+| 1 | Lotusskål | Oljekrus | Bronspegel | Skarabé | Bevingad solspegel |
+| 2 | Rökelsekärl | Papyrusrulle | Halskrage | Kattfigur | Gravstele |
 | 3 | Amfora | Ankh | Flodbåt | Falk | Lotusblomma |
-| 4 | Kanopkärl | Bevingad sol | Ögonamulett | Sistrum | Sfinxrelief |
-
-Måla i spelets illustrerade stil med varm belysning från övre vänster, tydlig kontur och varierande ornament som går att följa över brottytor. Varje motiv ska vara en enda sammanhängande silhuett. Gör tunna förbindelser som handtag och stjälkar minst 16 px breda. Undvik fristående detaljer, halvtransparenta skuggor utanför föremålet, bakgrund, sockel, text, ramar och inritade sprickor. Hål inuti föremålet går bra. Inga separata bilder behövs för fragment, förlagor eller färdigvyer.
-
-**Restaureringsateljén.** Visa ett arbetsbord rakt uppifrån med trä, varm linneväv, diskreta mässingsdetaljer och mjukt sidoljus. Låt underlaget ha jämn kontrast mot terrakotta, guld och turkos fajans. Uteslut händer, föremål, skärvor, text, silhuetter och knappar. Samma bild används på arbetsbordet och i slutvyn. Den ska tåla att sidorna beskärs i stående format.
+| 4 | Kanopkärl | Bevingad solskiva | Ögonamulett | Sistrum | Sfinx |
 
 ### Teknik och leveranskontroll
 
-- `cairo-art.js` väljer motiv och innehåller de frilagda SVG-studierna som används under utveckling. `assets/restoration-bench.svg` är den lokalt illustrerade arbetsbänken. De två slutliga WebP-filerna återstår.
+- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0237b`.
+- Spelet behåller varje föremåls största sammanhängande silhuett, inklusive kantutjämning och hål i handtag och ornament. Små fristående pixlar med låg opacitet sorteras bort före fragmentering. Originalfilerna är oförändrade.
 - `relic.js` läser alfakanalen, låter fragment växa genom sammanhängande bildyta med varierande brottlinjer och väljer en uppdelning som undviker små skärvor. Gemensamma kanter definierar möjliga fogar. Varje grupp ritas om från originalpixlarna så att de inre skarvarna försvinner. Träffytan utökas med upp till 22 CSS-pixlar runt varje synlig skärva. Synliga pixlar prioriteras vid överlapp.
-- Vid leverans sätts `cairoSheet` till `'assets/cairo-restoration.webp'`. Byt `--table` i `relic.css` till `url(assets/restoration-bench.webp)`. Registrera båda filerna i `FILES` i `sw.js`, uppdatera resursversionerna och byt testets kontroll av arbetsbänkens cachepost till WebP. Kontrollera alla 20 silhuetter, rotation, fogar och slutvyer med och utan nät innan publicering.
+- `tests/cairo-flows.js` kontrollerar att skärvorna är sammanhängande och jämför pixlar längs fogarna med originalutsnittet efter första och sista sammanfogningen. `tests/cairo.py` provar alla 20 motiv, pekval, dragning, rotation, färdigvy, lön, äldre sparfiler och bildladdning offline.
 - Den kvadratiska bildpusselmotorn `restoreArtwork` i `restoration.js` finns kvar för framtida bruk i Paris och används inte längre i Kairo.
 
 ## Rio · Rytmspel 2.0
@@ -95,7 +92,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0237`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0237b`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -137,7 +134,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0237`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0237b`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
