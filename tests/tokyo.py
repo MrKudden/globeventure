@@ -209,8 +209,12 @@ with sync_playwright() as pw:
         p.screenshot(path=f'/tmp/sushi-{w}.png')
         fill_sushi()
         ev('modal.close()')
-    ev("s.city='Kairo';render();restoreCairo(0,()=>{})")
-    assert p.locator('#fragments button div').count()==4
+    assert ev("""async()=>{
+      s.city='Kairo';render();
+      const board=await restoreCairo(0,()=>{});
+      return board.groups.length===4 && board.groups.every(g=>g.art.width && g.art.height);
+    }""")
+    assert p.locator('.bench237 canvas').is_visible()
     ev("modal.close();localStorage.removeItem(key);home();setup();$('startcity').value='Tokyo';start()")
     assert ev("s.city==='Tokyo' && s.cities.length===1")
     assert not errors,errors
