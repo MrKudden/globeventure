@@ -55,7 +55,7 @@ with sync_playwright() as pw:
             g.send('Input.dispatchTouchEvent',dict(type=t,touchPoints=pts))
     def advance(t):
         ev(f'ms={t}')
-        p.wait_for_timeout(145)
+        ev('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))')
     def recipe(id):
         return ev("id=>pizzaMenu25.find(r=>r[0]===document.querySelector('[data-zone='+id+'] b').textContent)[1]",id)
     def prepare(customer,board):
@@ -86,6 +86,7 @@ with sync_playwright() as pw:
     assert not zone('c1').count()
     advance(22200)
     assert zone('oven').get_attribute('data-stage')=='burnt'
+    p.wait_for_timeout(520)
     p.screenshot(path='/tmp/roma-burnt.png')
     advance(24000)
     assert zone('oven').get_attribute('data-stage')=='empty'
