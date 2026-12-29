@@ -36,7 +36,7 @@ const rioPlaces=[
   {name:'Camilas gatukök',x:47,y:66,icon:3,open:()=>show('Camilas gatukök','<p>Varm lunch från Camilas grytor.</p>',[
     ['Feijoada · 85 kr',()=>buy('Feijoada',85,70,8,1)],['Tapioka med ost · 50 kr',()=>buy('Tapioka med ost',50,40,5,1)]])},
   {name:'Strandkiosken i Rio',x:75,y:85,icon:3,open:()=>show('Strandkiosken i Rio','<p>En svalkande paus på strandpromenaden.</p>',[
-    ['Kokosvatten · 30 kr',()=>buy('Kokosvatten',30,20,8,1)],['Açaískål · 65 kr',()=>buy('Açaískål',65,45,10,1)]])},
+    ['Kokosvatten · 30 kr',()=>buy('Kokosvatten',30,20,8,1)],['Açaískål · 65 kr',()=>buy('Açaískål',65,45,10,1)],kitchen25.offer('Rio')])},
   {name:'Rio vandrarhem',x:35,y:82,icon:4,open:sleep},
   {name:'Galeão flygplats',x:91,y:11,icon:6,open:world}
 ];

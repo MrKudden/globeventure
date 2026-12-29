@@ -34,7 +34,7 @@ const nyPlaces=[
     localHost('isabellaRivera','Isabella Rivera','Min deli levererar lunch till teaterkvarteren. Kan du dubbelkolla dagens beställningar? Två rätt av tre ger 350 kr och 70 XP.',
       [['Förbered leveransen · 2 timmar',()=>localQuest('riveraQuest','Lunch till teatern')]])},
   {name:'Isabellas deli',x:26,y:68,icon:3,open:()=>show('Isabellas deli','<p>Smörgåsar på rågbröd och nygräddade bagels.</p>',[
-    ['Pastramimacka · 105 kr',()=>buy('Pastramimacka',105,65,8,1)],['Bagel med färskost · 55 kr',()=>buy('Bagel med färskost',55,40,5,1)]])},
+    ['Pastramimacka · 105 kr',()=>buy('Pastramimacka',105,65,8,1)],['Bagel med färskost · 55 kr',()=>buy('Bagel med färskost',55,40,5,1)],kitchen25.offer('New York')])},
   {name:'Brooklyn Pizza',x:91,y:73,icon:3,open:()=>show('Brooklyn Pizza','<p>En bit direkt ur ugnen.</p>',[
     ['Ostpizza · 60 kr',()=>buy('Ostpizza',60,45,6,1)],['Svamppizza · 80 kr',()=>buy('Svamppizza',80,55,8,1)]])},
   {name:'Manhattan vandrarhem',x:49,y:85,icon:4,open:sleep},

@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.reload()
     p.click('#resume')
     assert ev('JSON.stringify(s)')==previous
-    assert '0.24.2' in p.title()
+    assert '0.25.0' in p.title()
     assert ev("$('city').src.endsWith('/rio.webp')")
     ev("s.city='New York';s.cities=['New York'];render()")
     p.add_script_tag(content=Path('tests/tokyo-flows.js').read_text())
@@ -249,7 +249,7 @@ with sync_playwright() as pw:
     print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0242') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0250') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
     p.on('requestfailed',lambda r:print('Offline request failed',r.url,r.failure))
     offline(p,server)
     p.reload()

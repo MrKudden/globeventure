@@ -1,0 +1,52 @@
+#modal .recipes25 p{font-size:clamp(13px,3.8dvh,16px);line-height:1.28;margin:5px 0}
+.recipes25>div{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.recipes25 article{background:#fffae9;border-left:3px solid #b78a47;padding:5px 9px;border-radius:4px;font-size:clamp(13px,3.7dvh,16px)}
+.recipes25 article b{display:block;color:#154238}
+#modal[open]:has(.kitchen25){
+ width:min(1100px,100vw);height:min(710px,100dvh);max-height:100dvh;max-width:100vw;
+ padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ display:block;background:#123d35;border:0
+}
+#modal:has(.kitchen25)>#title{display:none}
+#modal:has(.kitchen25)>#body{height:100%;margin:0;padding:0;overflow:auto}
+#modal:has(.kitchen25)>.close{position:absolute;top:max(5px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;z-index:2}
+.kitchen25{height:100%;min-height:274px;display:grid;grid-template-rows:44px minmax(60px,1fr) minmax(62px,2fr) minmax(64px,1.35fr);gap:5px;position:relative;isolation:isolate;color:#fff4d5}
+.kitchen25.art25:before{content:'';position:absolute;inset:48px 0 0;background:url(assets/kitchen/rooms.webp) var(--x) var(--y)/200% 300%;z-index:-1;border-radius:10px}
+.kitchen25 header{display:flex;align-items:center;gap:12px;padding:0 50px 0 8px;font-size:clamp(13px,2vw,20px)}
+.kitchen25 time{color:#ffdc81;font-weight:800;font-variant-numeric:tabular-nums}
+#feedback25{flex:1;text-align:center;color:#ffdd85}
+#orders25,.pantry25,.counter25,#plate25{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,12px)}
+#modal .kitchen25 button{touch-action:manipulation;user-select:none;min-height:44px;min-width:0;margin:0;padding:3px;border:2px solid transparent;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#243f36;background:#fbf0d7;box-shadow:none;line-height:1.1}
+#modal .kitchen25 button[aria-pressed=true]{border-color:#f7ba42;background:#ffdd92;box-shadow:inset 0 0 0 1px #704413}
+#modal #orders25 button{position:relative;overflow:hidden;flex:0 1 32%;height:min(100%,94px);padding:4px 5px 10px;gap:5px;flex-direction:column;font-size:clamp(13px,2.1vw,20px)}
+#orders25 span{font-size:13px;font-variant-numeric:tabular-nums}
+#orders25 i{height:7px;position:absolute;left:0;bottom:0;width:100%;background:#29745d;transform-origin:left}
+#orders25 .urgent25 i{background:#b23822}
+#plate25{width:72%;max-width:670px;height:86%;min-height:54px;background:#fff9e9;border:4px double #c19955;border-radius:50px;gap:1px}
+#modal #plate25 button{background:transparent;width:16%;height:100%;min-width:44px;padding:0}
+#modal .kitchen25 [data-serve]{width:23%;background:#e8b44d;color:#172e29;height:min(75%,82px);font-size:clamp(15px,2.4vw,23px)}
+#modal .kitchen25 [data-serve]:disabled{opacity:.62}
+#modal .pantry25 button{height:100%;flex:1;flex-direction:column;gap:3px}
+.pantry25 small{font-size:clamp(12px,1.8vw,16px);overflow-wrap:anywhere}
+.kitchen25 [data-item] span,.piece25{font-size:clamp(24px,8dvh,58px);line-height:1}
+.kitchen25 [data-item] .pastryicon,.piece25{display:block;width:min(90%,10dvh);aspect-ratio:1;height:auto}
+.piece25{background:url(assets/kitchen/food.webp) no-repeat;background-size:600% 500%}
+@media(max-width:520px){
+ .recipes25>div{grid-template-columns:1fr}
+ .kitchen25{grid-template-rows:60px 1fr 2fr 2fr}
+ .kitchen25 header{gap:4px;flex-wrap:wrap}
+ .pantry25{display:grid;grid-template-columns:repeat(3,1fr)}
+ #plate25{flex-wrap:wrap}
+ #modal #plate25 button{height:46%;width:29%}
+ .kitchen25 [data-item] .pastryicon,.piece25{max-width:48px}
+}
+#modal .kitchen25 header{background:#123d35;color:#fff4d5;box-shadow:none;border:0}
+#plate25.stack25{position:relative}
+.stack25 .piece25{position:absolute;height:100%;width:auto;max-width:none;inset:0;margin:auto}
+#modal .kitchen25 .pastryicon{clip-path:inset(0 3% 3%)}
+@media (orientation:landscape) and (max-height:400px){
+ #modal[open]:has(.recipes25){padding:4px 8px;gap:3px;max-height:calc(100dvh - 6px)}
+ #modal .recipes25 article{padding:3px 6px;line-height:1.13}
+ #modal .recipes25 p{margin:3px 0}
+ #modal .recipes25>div{gap:3px}
+}

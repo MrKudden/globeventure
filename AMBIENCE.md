@@ -61,7 +61,7 @@ Klippen har kortats till högst 26 sekunder, högpassfiltrerats vid 65 Hz, nivå
 
 Spelaren använder sitt sparade miljöreglage. Ljudmotorn använder samma gestaktiverade ljudkontext och bakgrundspaus som musiken. Under sambaspelet tonas omgivningen snabbt ut och stoppas. Den återkommer från en ny position efter passet. Inaktiva ljudkällor kopplas bort och varje stads avkodade buffertar släpps vid byte.
 
-Inga miljöljud ingår i installationslistan. Endast aktiva bakgrunder och valda inslag hämtas. Vid offlinespel hörs redan cachelagrade klipp. Saknade bakgrunder prövas igen efter 20 sekunder. Spelskal och miljö använder `globeventure-0242`. Musiken ligger kvar i `globeventure-0240` så att tidigare hämtade spår kan återanvändas.
+Inga miljöljud ingår i installationslistan. Endast aktiva bakgrunder och valda inslag hämtas. Vid offlinespel hörs redan cachelagrade klipp. Saknade bakgrunder prövas igen efter 20 sekunder. Spelskal och miljö använder `globeventure-0250`. Musiken ligger kvar i `globeventure-0240` så att tidigare hämtade spår kan återanvändas.
 
 ## Testning
 
