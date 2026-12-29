@@ -20,105 +20,100 @@ with sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
     ev = p.evaluate
-    p.goto(url)
-    assert '0.25.0' in p.title()
-    ev("""setup();start();s.records.Bageriet=90;s.records.Pizzabagare=75;
-       s.records.Sushiservice=4;save();sound12.set('muted',true)""")
-    cities=ev('Object.keys(kitchens25)')
-    assert len(cities)==6
-    # Drive a range of random queues without real-time sleeps.
-    ev("""()=>{
-      for(const shop of Object.values(kitchens25)){
-        const names=new Set(),recipes=new Set(),first=new Set();
-        for(const [name,ids] of shop.menu){
-          names.add(name);recipes.add(ids);
-          const m=kitchenShift25(shop.menu);
-          m.advance(0);m.state.orders[0].recipe=[name,ids];
-          for(const id of [...ids].reverse())m.act('item',+id);
-          if(!m.act('serve')||m.state.served!==1)throw Error(name);
-        }
-        if(names.size!==6||recipes.size!==6)throw Error(shop.title);
-        for(let i=0;i<30;i++){
-          const m=kitchenShift25(shop.menu);
-          m.advance(0);first.add(m.state.orders[0].recipe[0]);
-          for(let t=0;t<60000;t+=250){
-            m.advance(t);
-            const q=m.state.orders;
-            if(!q.length||q.length>1+Math.floor(t/20000)||new Set(q.map(o=>o.recipe)).size!==q.length)
-              throw Error('Queue '+t);
-          }
-          if(!m.state.missed||m.advance(60000))throw Error('Timeout');
-        }
-        if(first.size<2)throw Error('No rotation');
-      }
-    }""")
-    for city,opener in zip(cities,['parisBakery()','romeTrattoria13()',*[
-        group+'.find(x=>x.name===kitchens25[s.city].place).open()'
-        for group in ['tokyoPlaces','bangkokPlaces','nyPlaces','rioPlaces']]],strict=True):
-        ev('modal.close();s.city='+repr(city)+';render();'+opener)
-        p.locator('#choices button').filter(has_text='Kökspass').tap()
-        assert p.locator('.recipes25 article').count()==6
-    ev('modal.close();save()')
-    regular=ev('localStorage.getItem(key)')
     p.goto(url+'?test=1')
-    ev("setup();start();developerMenu()")
-    assert ev('developerMode') and p.locator('#testKitchens button').count()==6
-    ev("""window.ms=0;performance.now=()=>ms""")
-    for i,city in enumerate(cities):
-        w,h=[(844,390),(568,320),(667,375),(812,375),(844,390),(896,414)][i]
-        p.set_viewport_size(dict(width=w,height=h))
-        ev('developerMenu()')
-        p.locator('#testKitchens button').nth(i).tap()
-        assert ev('s.city')==city
-        before=ev('[s.earned,s.cash,s.xp,s.time,s.energy,s.career[kitchens25[s.city].career||"Restaurang"]||0]')
-        p.locator('#choices button').first.tap()
-        assert not p.locator('.recipes25').count()
-        ev('ms+=18100')
-        p.wait_for_function("document.querySelector('[data-select]').dataset.select==='2'")
-        ev('ms+=3900')
-        p.wait_for_function("document.querySelectorAll('[data-select]').length===2")
-        p.locator('.pantry25 button').first.tap()
-        p.locator('#plate25 button').first.tap()
-        assert ev("document.querySelector('[data-serve]').disabled")
-        p.locator('.pantry25 button').first.tap()
-        p.locator('[data-serve]').tap()
-        assert 'Fel' in p.locator('#feedback25').inner_text()
-        p.locator('[data-select]').nth(1).tap()
-        assert p.locator('#plate25 button').count()==0
-        p.locator('[data-select]').first.tap()
-        assert p.locator('#plate25 button').count()==1
-        p.locator('#plate25 button').first.tap()
-        ids=ev("kitchens25[s.city].menu.find(r=>r[0]===document.querySelector('#orders25 b').textContent)[1]")
-        for item in ids:
-            p.locator('.pantry25 button').nth(int(item)).tap()
-        p.locator('[data-serve]').tap()
-        assert p.locator('#score25').inner_text()=='1 klara'
-        for delta in [14000,5000,3500,3500]:
-            ev(f'ms+={delta}')
-            p.wait_for_function("document.querySelector('.kitchen25 time').textContent===Math.ceil((60000-ms%61000)/1000)+' s'")
-        p.wait_for_function("document.querySelectorAll('[data-select]').length===3")
-        assert ev("""()=>[...document.querySelectorAll('.kitchen25 button')].every(b=>{
-          const r=b.getBoundingClientRect();
-          return r.width>=44&&r.height>=44&&r.top>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1&&
-            b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
-        })"""),city
-        ev('ms+=13000')
-        p.wait_for_function("!document.querySelector('.kitchen25')")
-        after=ev('[s.earned,s.cash,s.xp,s.time,s.energy,s.career[kitchens25[s.city].career||"Restaurang"]]')
-        assert [x-y for x,y in zip(after,before)]==[50,50,5,4,-20,5],(city,before,after)
-        assert ev("s.records['Kök · '+s.city]===1")
-        print(city,'OK')
-    assert ev("localStorage.getItem('globeventure-v01')")==regular
-    ev('developerMenu()')
-    p.locator('#testKitchens button').first.tap()
+    ev("setup();start();sound12.set('muted',true);s.city='Rom';render();developerMenu()")
+    assert ev("Object.keys(developerGames).filter(c=>developerGames[c].some(([n])=>n.includes('prototyp'))).join()==='Rom'")
+    ev("""()=>{
+      for(const r of pizzaMenu25){
+        const m=kitchenShift25();m.advance(0);m.state.orders[0].recipe=r;
+        for(const i of r[1])m.drop('i'+i,'0');
+        if(m.drop('0','oven')!=='bake'||m.drop('oven','c1'))throw Error('Raw');
+        m.advance(2200);
+        if(m.drop('oven','c1')!=='served'||m.state.served!==1)throw Error(r[0]);
+        if(m.advance(60000)||m.drop('i1','0'))throw Error('End');
+      }
+      const m=kitchenShift25();m.advance(0);m.advance(11000);m.advance(25000);
+      if(!m.state.missed)throw Error('Expiry');
+      window.ms=0;performance.now=()=>ms
+    }""")
+    p.set_viewport_size(dict(width=844,height=390))
+    p.locator('#testGames button').last.tap()
+    assert p.locator('.recipes25 article').count()==6
     p.locator('#choices button').first.tap()
-    earned=ev('s.earned')
-    ev('modal.close();ms+=61000')
-    p.wait_for_timeout(150)
-    assert ev('s.earned')==earned
-    p.goto(url)
-    p.click('#resume')
-    assert ev('s.records.Bageriet===90&&s.records.Pizzabagare===75&&s.records.Sushiservice===4')
+    assert not p.locator('.recipes25').count()
+    before=ev('[s.cash,s.earned,s.time,s.xp,s.energy,s.career.Restaurang||0]')
+    g=Gestures(p)
+    def zone(id):
+        return p.locator('[data-zone="'+str(id)+'"]')
+    def point(id):
+        b=zone(id).bounding_box()
+        assert b['width']>=44 and b['height']>=44,b
+        return dict(x=b['x']+b['width']/2,y=b['y']+b['height']/2)
+    def drag(a,b):
+        src,dest=point(a),point(b)
+        for t,pts in [('touchStart',[src]),('touchMove',[dest]),('touchEnd',[])]:
+            g.send('Input.dispatchTouchEvent',dict(type=t,touchPoints=pts))
+    def advance(t):
+        ev(f'ms={t}')
+        p.wait_for_timeout(145)
+    def recipe(id):
+        return ev("id=>pizzaMenu25.find(r=>r[0]===document.querySelector('[data-zone='+id+'] b').textContent)[1]",id)
+    def prepare(customer,board):
+        for i in recipe(customer):
+            drag('i'+i,board)
+    drag('i5',0)
+    assert zone(0).locator('.t5').count()==1,errors
+    zone(0).tap()
+    assert not zone(0).locator('.t5').count()
+    advance(11000)
+    prepare('c1',0)
+    prepare('c2',1)
+    p.screenshot(path='/tmp/roma-prep.png')
+    drag(0,'oven')
+    drag(1,'oven')
+    assert zone(1).locator('.layer25').count()>=3
+    advance(12100)
+    assert zone('oven').get_attribute('data-stage')=='baking'
+    p.screenshot(path='/tmp/roma-baking.png')
+    advance(14100)
+    assert zone('oven').get_attribute('data-stage')=='ready'
+    p.screenshot(path='/tmp/roma-ready.png')
+    drag('oven','c2')
+    assert zone('oven').get_attribute('data-stage')=='ready'
+    drag('oven',0)
+    drag(1,'oven')
+    drag(0,'c1')
+    assert not zone('c1').count()
+    advance(22200)
+    assert zone('oven').get_attribute('data-stage')=='burnt'
+    p.screenshot(path='/tmp/roma-burnt.png')
+    advance(24000)
+    assert zone('oven').get_attribute('data-stage')=='empty'
+    for t in (29000,34500,38200,41200):
+        advance(t)
+    ids=ev("[...document.querySelectorAll('.guests25>[data-zone]')].map(e=>e.dataset.zone)")
+    assert len(ids)==3,ids
+    prepare(ids[0],0)
+    prepare(ids[1],1)
+    drag(0,"oven")
+    drag("i0",0)
+    drag("i1",0)
+    advance(42200)
+    for w,h in [(568,320),(844,390),(1366,768)]:
+        p.set_viewport_size(dict(width=w,height=h))
+        assert ev("""()=>[...document.querySelectorAll('[data-zone]')].every(b=>{
+           const r=b.getBoundingClientRect();
+           return r.width>=44&&r.height>=44&&r.x>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
+            b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })"""),w
+        p.screenshot(path=f'/tmp/roma-{w}.png')
+    advance(60001)
+    p.wait_for_function("!document.querySelector('.pizzeria25')")
+    after=ev('[s.cash,s.earned,s.time,s.xp,s.energy,s.career.Restaurang]')
+    assert [a-b for a,b in zip(after,before)]==[50,50,4,5,-20,5],(before,after)
+    assert ev("s.records['Kök · Rom']===1")
+    ev("modal.close();romeTrattoria13()")
+    assert p.locator('#choices button').count()==4
     assert not errors,errors
-    print('Rotation, persistence, older records, test isolation and cancellation OK')
+    print('All recipes, parallel prep, corrections, oven, wrong guest, serving, burn, hit targets and pay OK')
     browser.close()

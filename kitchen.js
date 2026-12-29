@@ -1,169 +1,197 @@
-// Pure shift model. Time is elapsed active milliseconds, never the device date.
-function kitchenShift25(menu,random=Math.random){
-  const state={orders:[],selected:0,served:0,missed:0,errors:0,elapsed:0};
-  let serial=0,next=0,deck=[],lastRecipe;
-  function recipe(){
-    if(!deck.length)deck=menu.slice();
-    const available=deck.filter(r=>r!==lastRecipe&&!state.orders.some(o=>o.recipe===r));
-    const pool=available.length?available:menu.filter(r=>r!==lastRecipe&&!state.orders.some(o=>o.recipe===r));
-    const short=pool.filter(r=>r[1].length<=3);
-    const list=short.length&&random()>state.elapsed/60000?short:pool;
-    const pick=list[Math.floor(random()*list.length)];
-    deck=deck.filter(r=>r!==pick);
-    lastRecipe=pick;
-    return pick;
+function kitchenShift25(random=Math.random){
+  const s={elapsed:0,orders:[],boards:[[],[]],oven:null,served:0,missed:0,burnt:0,wrong:0};
+  let serial=0,next=0,deck=[],last;
+  function invite(){
+    const available=r=>r!==last&&!s.orders.some(o=>o.recipe===r);
+    if(!deck.some(available))deck=pizzaMenu25.slice();
+    const pool=deck.filter(available),simple=pool.filter(r=>r[1].length===3);
+    const choices=simple.length&&random()>s.elapsed/60000?simple:pool;
+    last=choices[Math.floor(random()*choices.length)];
+    deck.splice(deck.indexOf(last),1);
+    const faces=[0,1,2,3,4,5].filter(f=>!s.orders.some(o=>o.face===f));
+    const life=24000-s.elapsed*.16;
+    s.orders.push({id:++serial,face:faces[Math.floor(random()*faces.length)],recipe:last,life,end:s.elapsed+life});
+    next=s.elapsed+9500-s.elapsed*.09;
   }
   function advance(ms){
-    state.elapsed=Math.min(60000,ms);
-    const expired=state.orders.filter(o=>ms>=o.end);
-    state.missed+=expired.length;
-    state.orders=state.orders.filter(o=>ms<o.end);
+    s.elapsed=Math.min(60000,ms);
+    const valid=s.orders.filter(o=>o.end>ms);
+    s.missed+=s.orders.length-valid.length;
+    s.orders=valid;
     if(ms>=60000)return false;
-    if(!state.orders.length)next=ms;
-    const progress=ms/60000,limit=1+(ms>=20000)+(ms>=40000);
-    if(ms>=next&&state.orders.length<limit){
-      const life=18000-progress*8500;
-      state.orders.push({id:++serial,recipe:recipe(),tray:[],life,end:ms+life});
-      next=ms+4200-progress*2500;
-    }
-    if(!state.orders.some(o=>o.id===state.selected))state.selected=state.orders[0]?.id;
+    const oven=s.oven;
+    if(oven&&ms>=oven.burn&&!oven.burnt){oven.burnt=true;s.burnt++}
+    if(oven&&ms>=oven.burn+1700)s.oven=null;
+    if(!s.orders.length||(ms>=next&&s.orders.length<1+(ms>=10500)+(ms>=34000)))invite();
     return true;
   }
-  function act(type,value){
-    const order=state.orders.find(o=>o.id===state.selected);
-    if(!order||state.elapsed>=60000)return;
-    if(type==='select'&&state.orders.some(o=>o.id===value))state.selected=value;
-    if(type==='item'&&Number.isInteger(value)&&value>=0&&value<6){
-      const i=order.tray.indexOf(value);
-      if(i<0)order.tray.push(value);
-      else order.tray.splice(i,1);
+  function drop(from,to){
+    if(s.elapsed>=60000)return;
+    const dough=s.boards[to];
+    if(from.startsWith('i')&&dough&&!dough.cooked){
+      const id=+from.slice(1);
+      if(!pantry25[id]||dough.includes(id))return;
+      dough.push(id);return 'added';
     }
-    if(type!=='serve'||!order.tray.length)return;
-    if(order.tray.slice().sort().join('')!==order.recipe[1]){
-      state.errors++;
-      order.end-=1500;
-      return false;
+    const hot=from==='oven';
+    const pie=hot?s.oven?.pie:s.boards[from];
+    if(!pie?.length)return;
+    if(hot&&(s.oven.burnt||s.elapsed<s.oven.ready))return;
+    if(!hot&&!pie.cooked){
+      if(to==='undo'){pie.pop();return 'undo'}
+      if(to!=='oven'||s.oven)return;
+      s.oven={pie,ready:s.elapsed+2200,burn:s.elapsed+8000-s.elapsed*.035};
+      s.boards[from]=[];
+      return 'bake';
     }
-    state.served++;
-    state.orders=state.orders.filter(o=>o!==order);
-    state.selected=state.orders[0]?.id;
-    // Keep service continuous for a fast player.
-    if(!state.orders.length)next=state.elapsed;
-    advance(state.elapsed);
-    return true;
+    if(hot&&dough&&!dough.length){
+      pie.cooked=true;s.boards[to]=pie;s.oven=null;
+      return 'park';
+    }
+    if(to!=='bin'){
+      const order=s.orders.find(o=>'c'+o.id===to);
+      if(!order)return;
+      if(pie.slice().sort().join('')!==order.recipe[1]){s.wrong++;return 'wrong'}
+      s.orders.splice(s.orders.indexOf(order),1);
+      s.served++;
+      if(!s.orders.length)invite();
+    }
+    if(hot)s.oven=null;else s.boards[from]=[];
+    return to==='bin'?'discard':'served';
   }
-  return {state,advance,act};
+  return {state:s,advance,drop};
 }
 
 const kitchen25=(()=>{
-  // Set to true only once both local sheets have been integrated and reviewed.
-  const artwork=false;
-  const cities=Object.keys(kitchens25);
-  function open(city){
-    if(city!==s.city||s.ended)return;
-    const site=kitchens25[city],career=site.career||'Restaurang';
-    const record='Kök · '+city,key=record+' · '+Math.floor(s.time/24);
-    if(s.jobs[key])return show(site.title,'<p>Dagens kökspass är klart. Välkommen tillbaka i morgon!</p>',[]);
-    const recipes=site.menu.map(([name,ids])=>`<article><b>${name}</b><span>${[...ids].map(i=>site.items[i]).join(' · ')}</span></article>`).join('');
-    show(site.title+' · Recept',`<section class="recipes25">
-      <p>Välj kund och varor. Tryck igen för att ta bort. Servera innan tiden tar slut. Fel kostar 1,5 s.</p>
-      <div>${recipes}</div><p>60 s · 4 tim · 20 energi · 50 kr + 5 XP per order · Rekord ${s.records?.[record]||0}</p>
-      </section>`,[['Starta passet',()=>{if(can(0,20))run(city,site,career,record,key)}]]);
+  function open(){
+    if(s.city!=='Rom'||s.ended)return;
+    const key='Kök · Rom · '+Math.floor(s.time/24);
+    if(s.jobs[key])return show('Pizzerian','<p>Dagens pass är klart.</p>',[]);
+    show('Pizzerian · Trattoria Roma',`<section class="recipes25">
+      <p>Dra varor till valfri deg. Tryck på degen för att ångra senaste valet. Dra pizzan till ugnen.</p>
+      <div>${pizzaMenu25.map(([name,ids])=>`<article><b>${name}</b><span>${[...ids].map(i=>pantry25[i]).join(' · ')}</span></article>`).join('')}</div>
+      <p>Grönt = klar! Dra till kunden eller en tom arbetsyta. Väntar du för länge bränns pizzan. Släng felbak i korgen.</p>
+      </section>`,[['Starta · 60 s · 20 energi',()=>{if(can(0,20))run(key)}]]);
     $('body').scrollTop=0;
   }
-  function run(city,site,career,record,key){
-    const game=kitchenShift25(site.menu),state=game.state,owner=s;
-    const row=cities.indexOf(city);
-    function icon(i){
-      if(site.pastries)return pastryIconParis(site.pastries[i]);
-      if(!artwork)return '<span aria-hidden="true">'+site.icons.split(' ')[i]+'</span>';
-      return `<i class="piece25" style="background-position:${i*20}% ${(row-1)*25}%"></i>`;
-    }
-    const items=site.items.map((name,i)=>`<button data-item="${i}">${icon(i)}<small>${name}</small></button>`).join('');
-    show(site.title,`<section class="kitchen25${artwork?' art25':''}" style="--x:${row%2*100}%;--y:${Math.floor(row/2)*50}%">
-      <header><b>${site.title}</b><span id="feedback25" role="status"></span><strong id="score25"></strong><time></time></header>
-      <div id="orders25"></div><div class="counter25"><div id="plate25"></div><button data-serve>Servera</button></div>
-      <div class="pantry25">${items}</div></section>`,[]);
-    const root=document.querySelector('.kitchen25'),orders=$('orders25'),plate=$('plate25');
-    const serve=root.querySelector('[data-serve]'),buttons=root.querySelectorAll('[data-item]');
-    let last=performance.now(),frame,ended=false,signature='',until=0;
+  function run(key){
+    const game=kitchenShift25(),state=game.state,owner=s;
+    show('Pizzerian',`<section class="pizzeria25">
+      <div class="guests25"></div>
+      <div class="bench25">
+        <div class="board25" data-zone="0"></div><div class="board25" data-zone="1"></div>
+        <div class="oven25" data-zone="oven"><div class="fire25"></div><div class="inside25"></div><b></b><span><i></i></span></div>
+      </div>
+      <div class="shelf25">${pantry25.map((label,i)=>`<div data-zone="i${i}"><i class="layer25 t${i}">${'<em></em>'.repeat(5)}</i><b>${label}</b></div>`).join('')}</div>
+      <aside><time></time><strong></strong><div data-zone="bin" aria-label="Släng pizza"><svg viewBox="0 0 32 32" width="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 8h22M12 7V4h8v3M8 11l2 17h12l2-17M14 13v11m4-11v11"/></svg></div></aside>
+    </section>`,[]);
+    const root=document.querySelector('.pizzeria25'),find=q=>root.querySelector(q);
+    const guests=find('.guests25'),oven=find('.oven25'),boards=root.querySelectorAll('.board25');
+    let frame,last=performance.now(),done=false,drag,orderKey,ovenKey;
     function cleanup(){
-      ended=true;cancelAnimationFrame(frame);
-      document.removeEventListener('visibilitychange',visibility);
-      observer.disconnect();
+      done=true;cancelAnimationFrame(frame);reset();
+      observer.disconnect();document.removeEventListener('visibilitychange',visibility);
     }
     const observer=new MutationObserver(()=>{if(!root.isConnected||!modal.open)cleanup()});
     observer.observe(modal,{attributes:true,attributeFilter:['open'],subtree:true,childList:true});
-    function visibility(){last=performance.now()}
+    function visibility(){last=performance.now();reset()}
     document.addEventListener('visibilitychange',visibility);
-    function finishShift(){
+    function end(){
       cleanup();
       if(owner!==s||s.jobs[key])return;
-      const n=state.served,wage=n*50,xp=n*5;
-      s.records??={};
-      s.records[record]=Math.max(n,s.records[record]||0);
-      s.jobs[key]=true;
-      s.cash+=wage;s.earned+=wage;s.xp+=xp;
-      s.career[career]=(s.career[career]||0)+xp;
-      if(!s.used.includes(site.place))s.used.push(site.place);
+      const n=state.served,wage=n*50,xp=n*5,record='Kök · Rom';
+      s.records??={};s.records[record]=Math.max(n,s.records[record]||0);
+      s.jobs[key]=true;s.cash+=wage;s.earned+=wage;s.xp+=xp;
+      s.career.Restaurang=(s.career.Restaurang||0)+xp;
+      if(!s.used.includes('Trattoria Roma'))s.used.push('Trattoria Roma');
       tick(4,20);
-      finish(site.title+' · '+wage+' kr',{title:'Kökspasset är klart',ok:n>0,
-        message:n?'Du serverade '+n+' beställningar.':'Inga beställningar serverades.',
-        rows:[['Lön',wage+' kr'],['Resenärs-XP','+'+xp],[career+' · XP','+'+xp],
-          ['Felserveringar',state.errors],['Gäster som gick',state.missed],['Rekord',s.records[record]]]});
+      finish('Pizzerian · '+wage+' kr',{title:'Kökspasset är klart',ok:n>0,
+        message:n+' pizzor serverade',rows:[['Lön',wage+' kr'],['Resenärs-XP','+'+xp],['Restaurang · XP','+'+xp],
+        ['Brända',state.burnt],['Felserveringar',state.wrong],['Gäster som gick',state.missed],['Rekord',s.records[record]]]});
     }
     function sync(){
-      if(ended||!modal.open||!root.isConnected||owner!==s){cleanup();return false}
+      if(done||!root.isConnected||!modal.open||owner!==s){cleanup();return false}
       const now=performance.now(),delta=document.hidden?0:Math.max(0,now-last);
       last=now;
-      const missed=state.missed;
-      if(!game.advance(state.elapsed+delta)){finishShift();return false}
-      if(state.missed!==missed)notice('Kunden gick');
+      if(!game.advance(state.elapsed+delta)){end();return false}
+      if(drag?.from==='oven'&&(!state.oven||state.oven.burnt))reset();
       return true;
     }
-    function notice(text){$('feedback25').textContent=text;until=state.elapsed+1100}
+    function text(el,value){if(el.textContent!==value)el.textContent=value}
     function draw(){
-      const active=state.orders.find(o=>o.id===state.selected);
-      const sig=state.orders.map(o=>o.id).join('-')+':'+state.selected+':'+active?.tray;
-      if(sig!==signature){
-        signature=sig;
-        orders.innerHTML=state.orders.map(o=>`<button data-select="${o.id}" aria-pressed="${o===active}"><b>${o.recipe[0]}</b><span></span><i></i></button>`).join('');
-        const tray=active?.tray||[];
-        const layers=tray.slice().sort();
-        // Transparent, registered layers share one origin and stack in recipe order.
-        const assemble=artwork&&!site.pastries;
-        plate.classList.toggle('stack25',assemble);
-        plate.innerHTML=assemble?layers.map(i=>`<i class="piece25" role="img" aria-label="${site.items[i]}" style="background-position:${i*20}% ${(row-1)*25}%"></i>`).join(''):layers.map(i=>`<button data-item="${i}" aria-label="Ta bort ${site.items[i]}">${icon(i)}</button>`).join('');
-        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',tray.includes(i)));
-        serve.disabled=!tray.length;
-        $('score25').textContent=state.served+' klara';
+      const ms=state.elapsed,o=state.oven,ids=state.orders.map(c=>c.id).join();
+      if(ids!==orderKey){
+        orderKey=ids;
+        guests.innerHTML=state.orders.map(c=>`<div data-zone="c${c.id}"><i style="background-position:${c.face%3*50}% ${Math.floor(c.face/3)*100}%"></i><div><b>${c.recipe[0]}</b><span><i></i></span></div></div>`).join('');
       }
-      state.orders.forEach((o,i)=>{
-        const b=orders.children[i],ratio=Math.max(0,(o.end-state.elapsed)/o.life);
-        const seconds=Math.ceil(ratio*o.life/1000)+' s';
-        if(b.children[1].textContent!==seconds)b.children[1].textContent=seconds;
-        b.lastChild.style.transform='scaleX('+ratio+')';
-        b.classList.toggle('urgent25',ratio<.25);
+      state.orders.forEach((c,i)=>{
+        const el=guests.children[i],ratio=(c.end-ms)/c.life;
+        el.querySelector('span i').style.transform='scaleX('+ratio+')';
+        el.classList.toggle('urgent25',ratio<.28);
       });
-      const time=root.querySelector('time'),left=Math.ceil((60000-state.elapsed)/1000)+' s';
-      if(time.textContent!==left)time.textContent=left;
-      if(until&&state.elapsed>=until){$('feedback25').textContent='';until=0}
-    }
-    root.onclick=e=>{
-      const b=e.target.closest('button');
-      const before=state.selected;
-      if(!b||!sync())return;
-      if(before!==state.selected){draw();return}
-      const d=b.dataset;
-      const result=d.serve!==undefined?game.act('serve'):d.select?game.act('select',+d.select):game.act('item',+d.item);
-      if(result!==undefined){
-        sound12.effect(result?'correct':'incorrect');
-        notice(result?'+50 kr':'Fel · −1,5 s');
+      state.boards.forEach((a,i)=>{
+        const key=String(!!a.cooked)+a.join();
+        if(boards[i].dataset.key===key)return;
+        boards[i].dataset.key=key;
+        boards[i].innerHTML=pizzaArt25(a,a.cooked)+(a.cooked?'<b>✓</b>':'');
+      });
+      const stage=!o?'empty':o.burnt?'burnt':ms>=o.ready?'ready':'baking';
+      if(stage!==ovenKey){
+        ovenKey=stage;oven.dataset.stage=stage;
+        find('.inside25').innerHTML=o?pizzaArt25(o.pie,ms>=o.ready):'';
+        text(oven.querySelector('b'),{empty:'Ugn',baking:'Gräddas',ready:'✓ Klar',burnt:'Bränd'}[stage]);
       }
-      draw();
+      if(o)oven.querySelector('span i').style.transform='scaleX('+Math.max(0,ms<o.ready?1-(o.ready-ms)/2200:(o.burn-ms)/(o.burn-o.ready))+')';
+      text(find('time'),Math.ceil((60000-ms)/1000)+' s');
+      text(find('strong'),state.served*50+' kr');
+    }
+    // Same captured pointer and finger-relative drag copy as the conveyor.
+    function move(e){drag.ghost.style.transform=`translate3d(${e.clientX-drag.dx}px,${e.clientY-drag.dy}px,0)`}
+    function reset(){
+      if(!drag)return;
+      const {ghost,id,origin}=drag;drag=null;
+      ghost.remove();origin.classList.remove('lift25');
+      if(root.hasPointerCapture(id))root.releasePointerCapture(id);
+    }
+    root.onpointerdown=e=>{
+      if(drag||e.button!==0||!sync())return;
+      const origin=e.target.closest('[data-zone]'),from=origin?.dataset.zone;
+      if(!from)return;
+      const item=from.startsWith('i');
+      if(!item&&(from==='oven'?ovenKey!=='ready':!state.boards[from]?.length))return;
+      e.preventDefault();
+      const el=origin.querySelector(item?'.layer25':'.pie25'),box=el.getBoundingClientRect();
+      const ghost=el.cloneNode(true);
+      ghost.classList.add('ghost25');ghost.style.width=box.width+'px';ghost.style.height=box.height+'px';
+      root.append(ghost);origin.classList.add('lift25');
+      drag={from,origin,ghost,id:e.pointerId,x:e.clientX,y:e.clientY,dx:box.width/2,dy:box.height*.7};
+      root.setPointerCapture(e.pointerId);move(e);
+    };
+    root.onpointermove=e=>{if(drag?.id===e.pointerId)move(e)};
+    root.onpointercancel=root.onlostpointercapture=e=>{if(drag?.id===e.pointerId)reset()};
+    root.onpointerup=e=>{
+      if(!sync()||drag?.id!==e.pointerId)return;
+      const {from,x,y,ghost}=drag;
+      const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-zone]');
+      const tap=Math.hypot(x-e.clientX,y-e.clientY)<9;
+      const to=tap&&from===target?.dataset.zone?'undo':target?.dataset.zone;
+      const result=game.drop(from,to);
+      if(result==='served'){
+        move(e);
+        const token=ghost.cloneNode(true);
+        root.append(token);
+        token.classList.add('serve25');
+        setTimeout(()=>token.remove(),480);
+        sound12.effect('correct');
+      }
+      if(result==='wrong'){
+        target.classList.add('reject25');setTimeout(()=>target.classList.remove('reject25'),380);
+        sound12.effect('incorrect');
+      }
+      reset();draw();
     };
     function loop(){if(sync()){draw();frame=requestAnimationFrame(loop)}}
     loop();
   }
-  return {open,offer:city=>['Kökspass · '+kitchens25[city].title,()=>open(city)]};
+  return {open};
 })();

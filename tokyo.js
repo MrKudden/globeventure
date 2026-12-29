@@ -45,11 +45,6 @@ function tokyoPurchase(name,rest) {
 
 function tokyoEmployer(id,name,line) {
   localEmployer(tokyoJobs[id],tokyoShift,id,name,line);
-  if(id==='sushi'){
-    const [label,action]=kitchen25.offer('Tokyo');
-    const button=document.createElement('button');
-    button.textContent=label;button.onclick=action;$('choices').append(button);
-  }
 }
 
 function renderTokyo() {

@@ -36,7 +36,7 @@ const bangkokPlaces=[
     localHost('pim','Pim','Jag visar hur floden binder samman tempel och gamla kvarter. Hjälp mig förbereda turen. Två rätt av tre ger 350 kr och 70 XP.',
       [['Förbered turen · 2 timmar',()=>localQuest('pimQuest','Pims flodvandring')],['Stadsquiz',cityKnowledgeMenu11]])},
   {name:'Nirans gatukök',x:41,y:86,icon:3,open:()=>show('Nirans gatukök','<p>Från wokpannan till din tallrik.</p>',[
-    ['Pad thai · 65 kr',()=>buy('Pad thai',65,55,8,1)],['Khao pad · 75 kr',()=>buy('Khao pad',75,65,10,1)],kitchen25.offer('Bangkok')])},
+    ['Pad thai · 65 kr',()=>buy('Pad thai',65,55,8,1)],['Khao pad · 75 kr',()=>buy('Khao pad',75,65,10,1)]])},
   {name:'Kafé vid kanalen',x:46,y:56,icon:3,open:()=>show('Kafé vid kanalen','<p>Ta en paus i skuggan.</p>',[
     ['Thaiste · 25 kr',()=>buy('Thaiste',25,15,8,1)],['Mango med klibbigt ris · 45 kr',()=>buy('Mangoris',45,35,5,1)]])},
   {name:'Bangkok vandrarhem',x:56,y:78,icon:4,open:sleep},

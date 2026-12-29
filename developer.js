@@ -11,7 +11,7 @@ const developerGames={
   London:[['Paketsortering',londonPost]],
   Paris:[['Bageriet',bakeryShiftParis],['Restaurering · 6 bitar',()=>restoreParis(3,2,false)],
     ['Restaurering · 9 bitar',()=>restoreParis(3,3,true)],['Restaurering · 16 bitar',()=>restoreParis(4,4,true)]],
-  Rom:[['Pizzabakning',pizzaShift13]],
+  Rom:[['Pizzabakning',pizzaShift13],['Pizzerian · prototyp',()=>{delete s.jobs['Kök · Rom · '+Math.floor(s.time/24)];kitchen25.open()}]],
   Kairo:[['Fyndrestaurering',()=>cairoShift(true)],['Basarbeställningar',()=>cairoShift(false)]],
   Tokyo:[['Sushiservice',()=>tokyoShift('sushi')],['Bagagesortering',()=>tokyoShift('rail')]],
   Bangkok:[['Kransverkstad',()=>bangkokShift('florist')],['Kanaltransport',()=>bangkokShift('boat')]],
@@ -34,7 +34,7 @@ function developerMenu(){
     <select id="testCity" aria-label="Resmål">${playableCities.map(city=>
       '<option '+(city===s.city?'selected':'')+'>'+city+'</option>').join('')}</select>
     <button id="testTravel">Res direkt</button>
-    <h3>Minispel i ${s.city}</h3><div id="testGames"></div><h3>Kökspass · alla städer</h3><div id="testKitchens"></div>`,
+    <h3>Minispel i ${s.city}</h3><div id="testGames"></div>`,
     [['Till kartan',()=>modal.close()],['Lämna testläget',()=>switchDeveloperMode(false)]]);
   function button(id,label,action){
     const b=document.createElement('button');
@@ -54,15 +54,6 @@ function developerMenu(){
     s.ended=false;
     modal.close();render();note('Testläge · '+city);
   };
-  for(const city of Object.keys(kitchens25)){
-    button('testKitchens',city+' · '+kitchens25[city].title,()=>{
-      s.city=city;
-      if(!s.cities.includes(city))s.cities.push(city);
-      delete s.jobs['Kök · '+city+' · '+Math.floor(s.time/24)];
-      s.energy=100;s.food=100;s.ended=false;
-      render();kitchen25.open(city);
-    });
-  }
   for(const [name,launch] of developerGames[s.city]){
     button('testGames',name,()=>{
       // Only a direct test launch clears daily restrictions, never a regular shift.
