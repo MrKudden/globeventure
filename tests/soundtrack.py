@@ -36,7 +36,7 @@ with sync_playwright() as pw:
       };
       const fetch0=window.fetch;
       window.fetch=(url,...args)=>{
-        if(String(url).endsWith('.mp3'))window.lastSong=url.split('/').pop();
+        if(String(url).includes('assets/music/'))window.lastSong=url.split('/').pop();
         return fetch0(url,...args)
       };
     })()""")
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     p.reload()
     def cached():
         return ev("""async()=> (await (await caches.open('globeventure-0240')).keys())
-          .filter(r=>r.url.endsWith('.mp3')).length""")
+          .filter(r=>r.url.includes('assets/music/')).length""")
     def song(name):
         p.wait_for_function("name=>window.track===name",arg=name+'.mp3')
         assert ev("current.loopStart===2&&current.loopEnd===current.buffer.duration&&current.buffer.numberOfChannels===2")

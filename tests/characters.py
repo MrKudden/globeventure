@@ -41,11 +41,11 @@ with sync_playwright() as pw:
     p.unroute('**/*',old)
     p.reload()
     p.click('#resume')
-    assert '0.24.0' in p.title() and ev('JSON.stringify(s)')==previous
+    assert '0.24.1' in p.title() and ev('JSON.stringify(s)')==previous
     print('v0.21.1 save retained')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null',timeout=20000)
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0240')&&keys.includes('globeventure-0211')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0241')&&keys.includes('globeventure-0211')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')
