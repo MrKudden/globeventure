@@ -1,68 +1,45 @@
-# Globeventure v0.25.0 · Kitchen Collection
+# Kitchen Collection v0.25.0 · Pizzerian i Rom
 
-Programmeringsversion på `dev/kitchen-collection-v0.25.0`. Låt versionen ligga kvar på grenen tills originalbilderna har integrerats och testats. Två nya WebP-ark behövs. De är inte med i denna version. Paris använder redan spelets bakverksbilder. Övriga kök använder tillfälliga symboler på utvecklingsgrenen.
+Välj **Rom → Trattoria Roma → Pizzerian · prototyp** eller öppna testlägets minispel i Rom. Den tidigare pizzabakningen finns kvar. Bedöm spelkänslan innan originalgrafik beställs.
 
-## Hitta passen
+## Speltest
 
-Välj **Kökspass** hos respektive värd. De tidigare alternativen finns kvar i samma ordning. I Inställningar → Testläge → Kökspass finns sex direktknappar. De byter stad, fyller på energi och mättnad och öppnar receptbladet. Bara dagens spärr för det valda köket tas bort från testsparfilen.
+Läs recepten före passet. Alla pizzor har tomat och mozzarella. Resten varierar.
 
-| Stad | Ingång på kartan | Arbetsplats | Karriär |
-|---|---|---|---|
-| Paris | Lucien Moreau | Bageriet | Bageri |
-| Rom | Trattoria Roma | Pizzerian | Restaurang |
-| Tokyo | Kenjis sushikök | Sushibaren | Restaurang |
-| Bangkok | Nirans gatukök | Gatuköket | Restaurang |
-| New York | Isabellas deli | Isabellas diner | Restaurang |
-| Rio | Strandkiosken i Rio | Strandrestaurangen | Restaurang |
+| Beställning | Extra råvaror |
+|---|---|
+| Margherita | Basilika |
+| Funghi | Svamp |
+| Prosciutto | Skinka |
+| Olive | Oliver |
+| Cotto e funghi | Skinka och svamp |
+| Bosco | Basilika och svamp |
 
-## Spelregler
+Dra råvaror till någon av de två degarna i valfri ordning. Ett tryck på en rå pizza ångrar senaste valet. Dra pizzan till den lediga ugnen. Efter 2,2 sekunder blir den klar. Dra den till rätt gäst eller mellanlanda på en tom arbetsyta. Fel kund avvisar pizzan. Släng felbak i korgen. En bränd pizza försvinner automatiskt efter 1,7 sekunder.
 
-Varje kök har sex namngivna beställningar. Receptbladet visar förenklade spelrecept. Under passet visas bara kundernas beställningsnamn, tålamod och spelarens egna val. En guldmarkerad kund har en egen bricka. Växla kund utan att tömma brickan. Tryck på samma vara igen för att ta bort den. Varje vara används högst en gång. Ordningen saknar betydelse. Fel servering kostar 1,5 sekunders tålamod och brickan kan korrigeras.
+Passet pågår i 60 sekunder. En andra kundplats öppnas efter 10,5 sekunder och en tredje efter 34 sekunder. Gästernas tålamod minskar från 24 till 14,4 sekunder och tiden från klar till bränd minskar från 5,8 till 3,7 sekunder. Följ staplarna ovanför bänken och på ugnen.
 
-Passet pågår i 60 aktiva sekunder. Tid i en dold flik räknas inte. Högst en, två respektive tre beställningar är öppna under de tre 20-sekundersperioderna. Tålamodet minskar linjärt från 18 till 9,5 sekunder för nytillkomna kunder och tiden mellan nya kunder från 4,2 till 1,7 sekunder. En tom kö fylls direkt. Korta beställningar prioriteras i början. Urvalet blandas om för varje pass. Samma rätt visas inte två gånger i följd eller hos två samtidiga kunder.
+En korrekt leverans ger 50 kr, 5 resenärs-XP och 5 restaurang-XP. Ett avslutat pass kostar fyra speltimmar och 20 energi. Rekordet använder befintliga `Kök · Rom`.
 
-Varje korrekt servering ger **50 kr, 5 resenärs-XP och 5 karriär-XP**. Ett avslutat pass kostar fyra speltimmar och 20 energi med spelets vanliga hungerregler. Ett kökspass per spelstad och speldag. Avbrutna pass ger ingen utbetalning och registreras inte. Ett avslutat pass sparar högsta antal serverade kunder i en egen post, exempelvis `s.records['Kök · Rom']`. Äldre rekord och tidigare spels dagsspärrar används inte för de nya passen. Ingen konvertering av sparfiler krävs.
+## Grafik för nästa steg
 
-## Originalgrafik – leverera två filer i assets/kitchen/
+Prototypen använder tillfälliga CSS-illustrationer och befintliga gäster från `assets/customersParis.webp`. Endast **ett nytt bildark** behövs när mekaniken är godkänd.
 
-### 1. rooms.webp · 3072 × 2304 px
+`assets/kitchen/pizzeria.webp` · 2048 × 2048 px · sRGB · WebP med förlustfri alfa. Origo i övre vänstra hörnet. Inga mellanrum mellan celler. Kolumnerna läses från vänster.
 
-Ogenomskinlig sRGB, 2 kolumner × 3 rader, exakt **1536 × 768 px per scen**. Inga mellanrum, skiljelinjer, texter, symboler, människor, kundkort eller inritade knappar. Som i spelets stadsbilder, illustrerat med mjuka penseldrag och varm belysning. Visa miljöerna från personalens sida av disken. Använd samma perspektiv i alla sex scener.
-
-| Rad | Vänster, x 0–1535 | Höger, x 1536–3071 |
+| Y i pixlar | Cellmått | Motiv i ordning |
 |---|---|---|
-| 1 · y 0–767 | Paris, ljust bageri med brödhyllor, koppar och mässing | Rom, murad pizzaugn, terrakotta och basilika |
-| 2 · y 768–1535 | Tokyo, ljus träbar, indigo och keramik | Bangkok, gatukök med wok, markis och lyktor |
-| 3 · y 1536–2303 | New York, diner med rött läder, krom och kakel | Rio, öppen strandservering med palmer, hav och turkosmålat trä |
+| 0–1023 | 2048 × 1024 | Ogenomskinlig romersk trattoria, mörkgrön bakvägg upptill, varm träbänk i mitten, rödvit duk nedtill. Inga fasta spelobjekt. |
+| 1024–1279 | 8 × 256 × 256 | Sex fyllda skålar, rå deg, rund träbräda |
+| 1280–1535 | 8 × 256 × 256 | Sex utbredda pålägg utan deg, gyllene kant, brända fläckar |
+| 1536–2047 | 4 × 512 × 512 | Tom tegelugn, tänd ugn, het ugn med glöd, avfallskorg |
 
-Låt arbetsbänken gå tvärs över varje cell. Håll de översta 25 procenten och de nedersta 30 procenten lugna för kundkort och varuknappar. Lämna mitten fri för spelets serveringsbricka. Lägg igenkännbara miljödetaljer på sidorna. Undvik cirklar eller motiv som kräver ett exakt bildförhållande nära kanterna.
+Båda sexgrupperna följer samma ordning som hyllan i spelet. Tomatsås, mozzarella, basilika, skivad champinjon, skinka och svarta oliver. Visa råvarorna uppifrån. Håll påläggen synliga tillsammans genom att förskjuta bitarna mellan lagren.
 
-### 2. food.webp · 1536 × 1280 px
+Alla celler under bakgrunden har transparent omgivning, även runt mjuka skuggor. Lämna minst 12 px fri kant i små celler och 24 px i stora. Centrera deg och pizzalager vid (128, 128). Degdiameter 232 px, pålägg inom 198 px, gräddad kant mellan dessa diametrar. Brädan skalas separat. Ugnarna har samma frontperspektiv och identisk mörk öppning med plats för en pizza med diameter 280 px centrerad vid (256, 264). Ingen inbakad pizza, text, kund eller statusindikator.
 
-Transparent sRGB WebP med alfa, **6 kolumner × 5 rader**, exakt **256 × 256 px per lager**. Vänsterkant för kolumn 1–6 är 0, 256, 512, 768, 1024 och 1280 px. Överkant för rad 1–5 är 0, 256, 512, 768 och 1024 px. Inga mellanrum. Håll minst 12 px helt transparent marginal runt varje cell. Ingen bakgrund, färgplatta, text, tallrik, ram eller slagskugga utanför maten.
+Rita bakgrund, bräda eller ugn, deg, pålägg i hyllordning, gräddad kant och eventuella brännmärken. Lägg rök, gäster, beställningar, skålar och status ovanpå. Dragna objekt ligger överst. Anpassa bakgrunden med beskärning i ytterkanterna och behåll proportionerna på alla interaktiva objekt.
 
-| Rad | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Rom | Pizzabotten med tomatsås | Mozzarellabitar | Basilikablad | Champinjonskivor | Skinkbitar | Olivringar |
-| Tokyo | Oval risbädd | Smalt noriband | Laxskiva | Gurkstavar | Avokadoskivor | Räka |
-| Bangkok | Jasminris | Risnudlar | Strimlat ägg | Kycklingbitar | Räkor | Limeklyfta |
-| New York | Delat hamburgerbröd | Grillad burgare | Ostskiva | Salladsblad | Tomatskivor | Bacon |
-| Rio | Öppen tapiokakaka | Riven ost | Strimlad kyckling | Bananskivor | Kokosflingor | Honungsstråk |
+## Kontroll
 
-**Passning och lagerordning.** Varje cell används både i varuknappen och som ett lager i den sammansatta rätten. Placera därför ingredienserna i förhållande till samma tänkta mittpunkt (128, 128). Ändra inte skala eller kameravinkel inom en rad. Spelet lägger valda lager från vänster till höger i tabellen oavsett tryckordning. Transparenta delar måste släppa igenom tidigare lager.
-
-- Rom och Rio ses ovanifrån. Basens diameter är cirka 220 px. Sprid tillbehören över olika delar av basen så att även kombinerade tillbehör syns.
-- Tokyo ses snett ovanifrån. Ris i mitten, nori längs kanten, lax eller räka till vänster och grönsaker till höger.
-- Bangkok har två alternativa baser på samma plats. Placera ägg i överkant, protein i mitten och lime nere till höger.
-- New York ses från sidan. Placera underbrödet längst ned och överbrödet ovanför fyllningen i samma cell. Lämna y 65–200 fri för lager 2–6. Fördela fyllningen nedifrån och upp. Låt ost, sallad och tomat sticka ut åt olika håll.
-
-Paris återanvänder `assets/pastriesParis.webp` (810 × 100 px) via `pastryIconParis` med index 0, 1, 2, 3, 5 och 8. Bakverken står bredvid varandra. Varken kundporträtt, separata färdigrätter, tallrikar, knappar eller ytterligare bilder behövs.
-
-## Integration och slutkontroll
-
-1. Kontrollera båda arkens mått, cellkanter, färgrymd och alfa. Lägg filerna på ovanstående sökvägar. Sätt `artwork` i `kitchen.js` till `true`. Behåll ordningen i `kitchen-data.js`.
-2. Lägg till båda filerna i `FILES` i `sw.js` och uppdatera cacheversionen. Inga referenser till saknade bilder hämtas i programmeringsversionen.
-3. Kontrollera alla 36 kombinationer, även i omvänd tryckordning. Vid aktiverade lager används varuknapparna för borttagning. Anpassa testet som trycker direkt på en fristående symbol för att använda motsvarande varuknapp när lagren är aktiva.
-4. Kontrollera kontrast, beskärning, tydliga lager, skärmutskärningar och träffytor på fysisk iPhone i båda liggande riktningarna. Speltesta tempo, receptminne och lönebalans innan publicering.
-
-`kitchen.js` innehåller passmodellen, gränssnittet och utbetalningen. `kitchen-data.js` definierar namn och recept med nollbaserade ingrediensindex. `kitchen.css` gäller bara köksvyer. Kör `tests/kitchen.py` och `tests/smoke.py` med Playwright och `ENGINE=chromium` respektive `ENGINE=webkit`.
+`tests/kitchen.py` provar recept, parallell tillagning, ångra, upptagen ugn, servering, bränd pizza, tålamod, träffytor och ersättning. Kontrollera även på fysisk iPhone hur lätt det är att se ugnen under fingret och att hinna växla mellan tre beställningar.
