@@ -11,7 +11,7 @@ const developerGames={
   London:[['Paketsortering',londonPost]],
   Paris:[['Bageriet',bakeryShiftParis],['Restaurering · 6 bitar',()=>restoreParis(3,2,false)],
     ['Restaurering · 9 bitar',()=>restoreParis(3,3,true)],['Restaurering · 16 bitar',()=>restoreParis(4,4,true)]],
-  Rom:[['Pizzabakning',pizzaShift13]],
+  Rom:[['Pizzabakning',pizzaShift13],...(developerMode?[['Pizzerian · prototyp',()=>{delete s.jobs['Kök · Rom · '+Math.floor(s.time/24)];kitchen25.open()}]]:[])],
   Kairo:[['Fyndrestaurering',()=>cairoShift(true)],['Basarbeställningar',()=>cairoShift(false)]],
   Tokyo:[['Sushiservice',()=>tokyoShift('sushi')],['Bagagesortering',()=>tokyoShift('rail')]],
   Bangkok:[['Kransverkstad',()=>bangkokShift('florist')],['Kanaltransport',()=>bangkokShift('boat')]],

@@ -1,0 +1,33 @@
+name: Kitchen Collection
+on:
+  push:
+    branches: [dev/kitchen-collection-v0.25.0]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        suite: [kitchen, smoke]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - name: Run regression suite
+        env:
+          ENGINE: ${{ matrix.engine }}
+          SUITE: ${{ matrix.suite }}
+        run: |
+          python -m playwright install --with-deps "$ENGINE"
+          python -u "tests/$SUITE.py" "$ENGINE"
