@@ -40,7 +40,11 @@ self.addEventListener('fetch',e=>{
      }
      return response;
    }catch{
-     return (await fallback())||Response.error();
+     // A first visit offline has no track. WebKit surfaces Response.error()
+     // as a page exception even when the audio loader handles the rejection.
+     const stale=await fallback();
+     if(!stale&&u.pathname.endsWith('.mp3'))return new Response(null,{status:204});
+     return stale||Response.error();
    }
  })());
 });

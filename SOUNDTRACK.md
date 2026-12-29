@@ -12,7 +12,7 @@ Spelets utvecklare har skapat samtliga tolv originalkompositioner med **ComfyUI 
 
 ## Offline och minne
 
-Cachen `globeventure-0240` installerar spelkoden utan MP3-filer. Den befintliga service workern sparar hela låten vid första lyckade hämtning när den kontrollerar sidan. En tidigare ohörd stad kan sakna musik offline. Hämtningen försöker då igen efter 15 sekunder. Webbläsaren kan rensa lagrade filer. Avkodat stereoljud vid 44,1 kHz kräver cirka 30–40 MiB per låt under uppspelning. Under en övertoning finns båda spåren i minnet.
+Cachen `globeventure-0240` installerar spelkoden utan MP3-filer. Service workern sparar låten vid första lyckade hämtning. Innan den har tagit över sidan sparar ljudmotorn själv filen i samma cache. En tidigare ohörd stad kan sakna musik offline. Hämtningen försöker då igen efter 15 sekunder. Webbläsaren kan rensa lagrade filer. Avkodat stereoljud vid 44,1 kHz kräver cirka 30–40 MiB per låt under uppspelning. Under en övertoning finns båda spåren i minnet.
 
 ## Leverans
 

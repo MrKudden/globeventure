@@ -110,6 +110,13 @@ with sync_playwright() as pw:
     p.click('#resume')
     song('rio')
     assert ev("s.city==='Rio'&&JSON.parse(localStorage.getItem('globeventure-audio')).ambience===16")
+    # Simulate cache eviction while offline. No stale city soundtrack or page error.
+    ev("""async()=>{
+      await (await caches.open('globeventure-0240')).delete('./assets/music/paris.mp3');
+      s.city='Paris';render()
+    }""")
+    p.wait_for_function('current.outputNode.gain.value<.01&&current.context.currentTime>2.5')
+    assert ev("track==='rio.mp3'&&count===1")
     assert not errors,errors
     print('Offline resume OK')
     browser.close()

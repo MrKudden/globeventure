@@ -60,8 +60,16 @@ function soundtrack240(ctx,bus){
   async function load(name){
     const job=request=new AbortController();
     try{
-      const response=await fetch('assets/music/'+name+'.mp3',{signal:job.signal});
-      if(!response.ok)throw Error('Missing soundtrack');
+      const path='assets/music/'+name+'.mp3';
+      // First gesture may precede service worker activation. Keep that first
+      // song available on the next offline launch, too.
+      const controlled=navigator.serviceWorker?.controller;
+      const response=await fetch(path,{signal:job.signal});
+      if(!response.ok||response.status===204)throw Error('Missing soundtrack');
+      if(!controlled&&window.caches){
+        const copy=response.clone();
+        caches.open('globeventure-0240').then(c=>c.put(path,copy)).catch(()=>{});
+      }
       const bytes=await response.arrayBuffer();
       if(job.signal.aborted)return;
       const buffer=await new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail));
