@@ -1,6 +1,6 @@
-# Kitchen Collection v0.25.0 · Pizzerian i Rom
+# Kitchen Collection v0.25.1 · Pizzerian i Rom
 
-Välj **Rom → Trattoria Roma → Pizzerian · prototyp** eller öppna testlägets minispel i Rom. Den tidigare pizzabakningen finns kvar. Bedöm spelkänslan innan originalgrafik beställs.
+Öppna spelet med `?test=1`. Välj **Rom → Trattoria Roma → Pizzerian · prototyp** eller öppna testlägets minispel i Rom. Den tidigare pizzabakningen finns kvar. Bedöm spelkänslan innan originalgrafik beställs.
 
 ## Speltest
 

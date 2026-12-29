@@ -20,6 +20,13 @@ with sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
     ev = p.evaluate
+    p.goto(url)
+    assert '0.25.1' in p.title()
+    ev("setup();start();s.city='Rom';render();romeTrattoria13()")
+    assert p.locator('#choices button').all_text_contents()==['Restaurangjobb','Baka pizza','Ät pizza · 95 kr']
+    assert ev("developerGames.Rom.length===1 && developerGames.Rom[0][1]===pizzaShift13")
+    ev("modal.close();kitchen25.open()")
+    assert ev("!modal.open")
     p.goto(url+'?test=1')
     ev("setup();start();sound12.set('muted',true);s.city='Rom';render();developerMenu()")
     assert ev("Object.keys(developerGames).filter(c=>developerGames[c].some(([n])=>n.includes('prototyp'))).join()==='Rom'")

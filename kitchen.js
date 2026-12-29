@@ -64,7 +64,7 @@ function kitchenShift25(random=Math.random){
 
 const kitchen25=(()=>{
   function open(){
-    if(s.city!=='Rom'||s.ended)return;
+    if(!developerMode||s.city!=='Rom'||s.ended)return;
     const key='Kök · Rom · '+Math.floor(s.time/24);
     if(s.jobs[key])return show('Pizzerian','<p>Dagens pass är klart.</p>',[]);
     show('Pizzerian · Trattoria Roma',`<section class="recipes25">
