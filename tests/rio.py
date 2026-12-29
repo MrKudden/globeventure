@@ -249,7 +249,7 @@ with sync_playwright() as pw:
     print('Muted and timed rhythms, preview, six cabin solutions, weight, retry, pay and daily limits OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0238') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0238cc0') && keys.includes('globeventure-0190') && keys.includes('globeventure-0181')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')

@@ -1,14 +1,14 @@
 // Rio only. One decoded buffer, eight isolated recordings. See assets/samba/LICENSE.txt.
 const samba238=(()=>{
-  const cuts=[[0,1420],[1440,475],[1935,1050],[3005,320],
-    [3345,220],[3585,410],[4015,290],[4325,375]];
-  const volumes=[.86,.63,.54,.39,.2,.26,.17,.24];
+  const cuts=[[0,530],[1440,360],[1935,260],[3005,235],
+    [3345,135],[3585,190],[4015,170],[4325,210]];
+  const volumes=[.78,.53,.66,.33,.13,.245,.105,.165];
   let buffer,loading;
   function prepare(){
     const bus=sound12.sambaBus();
     if(!bus||bus.muted)return Promise.resolve(false);
     if(!loading){
-      loading=fetch('assets/samba/bateria.wav').then(r=>{
+      loading=fetch('assets/samba/bateria-cc0.wav').then(r=>{
         if(!r.ok)throw Error('Missing bateria');
         return r.arrayBuffer();
       }).then(data=>new Promise((resolve,reject)=>{

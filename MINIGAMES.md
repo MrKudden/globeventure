@@ -24,7 +24,7 @@ Varje pass omfattar 4, 6, 9 och 12 fragment. Första omgången börjar med alla 
 
 ### Teknik och leveranskontroll
 
-- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0238`.
+- `cairo-art.js` väljer motiv i originalarket. `relic.css` beskär arbetsbordet proportionellt kring väven och visar en större del av bordet i slutvyn. Båda originalfilerna finns i offline-cachen `globeventure-0238cc0`.
 - Spelet behåller varje föremåls största sammanhängande silhuett, inklusive kantutjämning och hål i handtag och ornament. Små fristående pixlar med låg opacitet sorteras bort före fragmentering. Originalfilerna är oförändrade.
 - `relic.js` läser alfakanalen, låter fragment växa genom sammanhängande bildyta med varierande brottlinjer och väljer en uppdelning som undviker små skärvor. Gemensamma kanter definierar möjliga fogar. Varje grupp ritas om från originalpixlarna så att de inre skarvarna försvinner. Träffytan utökas med upp till 22 CSS-pixlar runt varje synlig skärva. Synliga pixlar prioriteras vid överlapp.
 - `tests/cairo-flows.js` kontrollerar att skärvorna är sammanhängande och jämför pixlar längs fogarna med originalutsnittet efter första och sista sammanfogningen. `tests/cairo.py` provar alla 20 motiv, pekval, dragning, rotation, färdigvy, lön, äldre sparfiler och bildladdning offline.
@@ -36,7 +36,7 @@ Välj Visa rytm för en demonstration, Spela för tidsatta slag eller Egen takt 
 
 ### Grafik och offlinefiler
 
-Båda illustrationerna är nyskapade med bildgenerering för spelet. De ligger i `assets/samba/` och ingår tillsammans med ljudfilen och licensen i `globeventure-0238`.
+Båda illustrationerna är nyskapade med bildgenerering för spelet. De ligger i `assets/samba/` och ingår tillsammans med ljudfilen och licensen i `globeventure-0238cc0`.
 
 | Fil | Mått | Innehåll |
 |---|---|---|
@@ -45,24 +45,11 @@ Båda illustrationerna är nyskapade med bildgenerering för spelet. De ligger i
 
 ### Inspelningar och licens
 
-**Distribution av ljudet är inte klarerad.** BananaDrums MIT-licens är verifierad på projektnivå. För de åtta inspelningarna saknas bekräftelse från rättighetshavaren. Se [källkontroll och CC0-alternativ](SAMBA_AUDIO.md) före publicering.
-
-Slagen har trimmats, nivåjusterats och tonats ut i `assets/samba/bateria.wav` (mono, 32 kHz, PCM 16 bitar). Tiderna nedan är start och längd i millisekunder.
-
-| Källa | Start | Längd |
-|---|---:|---:|
-| Low_Surdo_Accent.mp3 | 0 | 1420 |
-| Tamborim_Accent.mp3 | 1440 | 475 |
-| Agogo_High.mp3 | 1935 | 1050 |
-| Mid_Surdo_Muted.mp3 | 3005 | 320 |
-| Caixa_Ghost.mp3 | 3345 | 220 |
-| Caixa_Accent.mp3 | 3585 | 410 |
-| Chocalho_Ghost.mp3 | 4015 | 290 |
-| Chocalho_Accent.mp3 | 4325 | 375 |
+Åtta akustiska slag från VSCO 2 Community Edition används under CC0 1.0. [Källfiler, licens och mix](SAMBA_AUDIO.md) dokumenterar varje slag i `assets/samba/bateria-cc0.wav`. Baspuls, quinto och koskälla fyller spelarens tre instrumentroller. Kompet använder bastrumma, virvel och tamburin.
 
 ### Samspel och timing
 
-`samba.js` avkodar ljudfilen en gång vid introduktionen i spelets befintliga ljudkontext. Ett eget tvåtaktskomp med dämpad surdo, caixa och chocalho följer åtta underdelningar per spelpuls. Kompet lämnar plats för spelarens slag. Visa rytm spelar även spelarens stämma. Egen takt spelar bara spelarens slag. Musikreglaget styr kompet och effektreglaget styr instrumenten.
+`samba.js` avkodar ljudfilen en gång vid introduktionen i spelets befintliga ljudkontext. Ett eget tvåtaktskomp med dämpad bastrumma, virvel och tamburin följer åtta underdelningar per spelpuls. Kompet lämnar plats för spelarens slag. Visa rytm spelar även spelarens stämma. Egen takt spelar bara spelarens slag. Musikreglaget styr kompet och effektreglaget styr instrumenten.
 
 Web Audio schemalägger kompet 200 ms framåt med uppdateringar var 35:e ms. När webbläsaren erbjuder en aktuell tidsstämpel för ljudutgången används den för att synka med bilden. Spelarens slag startar direkt. Vid utebliven avkodning fortsätter de visuella signalerna utan syntetiskt ersättningsljud.
 
@@ -124,7 +111,7 @@ Båda passen använder `runConveyor` och delar vy i `sorting-collection.js` och 
 
 ## Integrerad originalgrafik · bygge 2
 
-Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0238`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
+Alla 14 WebP-filer från Sorting_Collection_assets.zip ligger under `assets/sorting/` och ingår i `globeventure-0238cc0`. Stockholms transportband och sorteringsmotor återanvänds utan ytterligare ändringar för grafiken.
 
 | Filer | Pixlar | Transparens |
 |---|---|---|
@@ -166,7 +153,7 @@ Varje rätt ger 25 kr, 5 XP och 5 poäng i Industri. Minst tio rätt utan felsor
 
 ## Fisksortering 2.0 · integrerad grafik
 
-Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0238`. Stockholms ankomstbild och övriga städer är oförändrade.
+Samtliga sju original från `Fish_Sorting_assets.zip` ligger i `assets/sorting/` och ingår i offline-cache `globeventure-0238cc0`. Stockholms ankomstbild och övriga städer är oförändrade.
 
 | Fil | Pixlar | Transparens | Användning |
 |---|---|---|---|
