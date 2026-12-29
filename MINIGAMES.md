@@ -45,7 +45,7 @@ Båda illustrationerna är nyskapade med bildgenerering för spelet. De ligger i
 
 ### Inspelningar och licens
 
-Åtta enkelslag från [BananaDrum, version 4ebc855](https://github.com/mooseling/BananaDrum/tree/4ebc85525a5bacd3cf5065e1691e0225c480b31c/packages/bananadrum-webapp/www/sounds) används enligt [projektets MIT-licens](https://github.com/mooseling/BananaDrum/blob/4ebc85525a5bacd3cf5065e1691e0225c480b31c/LICENSE), © 2022 James Stevenson. Kommersiell distribution tillåts med bevarad upphovsrätts- och licenstext. Distribuera [LICENSE.txt](assets/samba/LICENSE.txt) med ljudet. Licensuppgiften gäller projektet. Inga separata CC0-deklarationer har hittats för filerna.
+**Distribution av ljudet är inte klarerad.** BananaDrums MIT-licens är verifierad på projektnivå. För de åtta inspelningarna saknas bekräftelse från rättighetshavaren. Se [källkontroll och CC0-alternativ](SAMBA_AUDIO.md) före publicering.
 
 Slagen har trimmats, nivåjusterats och tonats ut i `assets/samba/bateria.wav` (mono, 32 kHz, PCM 16 bitar). Tiderna nedan är start och längd i millisekunder.
 
