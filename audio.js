@@ -13,6 +13,14 @@ function schedule(){
   soundtrack(sc,!prefs.muted&&Number(prefs.music)>0);
   ambience(sc,!prefs.muted&&Number(prefs.ambience)>0);
 }
+// Apply modal transitions immediately. Timers may be deferred in WebKit
+// while city images and MP3s are being decoded.
+const modalBody=document.getElementById('body');
+if(modalBody){
+  const observer=new MutationObserver(schedule);
+  observer.observe(modalBody,{childList:true});
+  observer.observe(document.getElementById('modal'),{attributes:true,attributeFilter:['open']});
+}
 function init(){if(document.hidden)return;if(ctx){if(ctx.state!=='running')ctx.resume().catch(()=>{});return}try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);for(let k of ['music','ambience','effects']){buses[k]=ctx.createGain();buses[k].connect(master)}ambience=ambience241(ctx,buses.ambience);soundtrack=soundtrack240(ctx,buses.music);apply();ctx.resume().catch(()=>{});setInterval(schedule,100)}catch{}}
 function effect(kind){if(!ctx||ctx.state!=='running')return;let t=ctx.currentTime+.01,ns=kind==='right'?[72,76]:kind==='wrong'?[55,51]:kind==='reward'?[60,64,67,72]:kind==='travel'?[48,55,60,67]:kind==='stamp'?[45,45,72]:kind==='money'?[84,88,91]:kind==='sort'?[76,79]:kind==='meal'?[64,67,64]:kind==='rest'?[60,55,48]:[81];ns.forEach((n,i)=>tone(n,t+i*.085,kind==='click'?.07:.25,kind==='click'?.07:.18,'effects','triangle'))}
 document.addEventListener('pointerdown',e=>{init();if(e.target.closest?.('button:not([data-drum])'))effect('click')},{passive:true});document.addEventListener('touchend',init,{passive:true});document.addEventListener('click',init,true);document.addEventListener('keydown',init);
