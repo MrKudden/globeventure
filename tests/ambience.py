@@ -36,6 +36,7 @@ with sync_playwright() as pw:
       };
       const proto=AudioBufferSourceNode.prototype,start=proto.start;
       proto.start=function(...args){
+        if(args.length===3)return start.apply(this,args);
         voices.push(this);this.addEventListener('ended',()=>voices.splice(voices.indexOf(this),1));
         return start.apply(this,args)
       };
@@ -94,7 +95,7 @@ with sync_playwright() as pw:
     p.wait_for_function('offlineBeds===2')
     p.wait_for_function("sound12.sambaBus().ctx.state==='running'")
     p.wait_for_timeout(600)
-    assert ev("""async()=>!!await (await caches.open('globeventure-0241')).match('./assets/ambience/surf.mp3')""")
+    assert ev("""async()=>!!await (await caches.open('globeventure-0242')).match('./assets/ambience/surf.mp3')""")
     assert not errors,errors
     print('Eleven profiles, all recordings, Rio pause, saved mute and offline OK')
     browser.close()
