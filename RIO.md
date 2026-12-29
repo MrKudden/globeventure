@@ -35,7 +35,7 @@ Alla filer i `assets/` är byteidentiska med leveransen i `Rio_assets.zip`. Kart
 - Slagverkare använder Kultur och linbaneoperatör använder Industri. Varje yrke har 40 intervjufrågor och 100 arbetsfrågor. Löner, XP, statistik, rekord, ljud och dagsgränser följer New York.
 - Sambaskolan använder rörliga signaler, tre slagverk och genererade mönster över fem nivåer. Spela i takt med ljud eller tyst, eller välj Egen takt. I v0.23.8 tillkommer illustrerade instrument och inspelade enkelslag. Se [MINIGAMES.md](MINIGAMES.md) för ljudlicens, träfffönster, bonus och rekord.
 - Linbanan använder påhittade övningsvärden och förenklade destinationsnamn. De beskriver inga verkliga driftgränser. Hela grupper väljs till samma mål. Fyll alla platser, räkna gruppvikten inklusive bagage och håll dig under eller på maxvikten. Alla giltiga planer godkänns. Ledtråd visar ett möjligt nästa val eller en grupp att ta bort.
-- Rios nio förbindelser fungerar i båda riktningarna med två flygval per sträcka. Priser och tider är spelvärden. Offline-cachen heter `globeventure-0241`.
+- Rios nio förbindelser fungerar i båda riktningarna med två flygval per sträcka. Priser och tider är spelvärden. Offline-cachen heter `globeventure-0242`.
 
 ## Testning
 

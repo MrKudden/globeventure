@@ -1,18 +1,37 @@
 // Background layers with individual gains, then occasional foreground sounds.
 // Recordings and locations are credited in AMBIENCE.md.
+// City trim, loop gains and individual event gains (linear amplitude).
 const citySounds241={
-  Stockholm:[{pier:.53},['gulls','motor','hull']],
-  London:[{road:.26,walk:.14},['steps']],
-  Paris:[{cafe:.31,distant:.09},['china','plate']],
-  Rom:[{fountain:.4,walk:.14},['bells','steps']],
-  Kairo:[{market:.32,distant:.13},['steps','plate']],
-  Tokyo:[{station:.16,crowd:.17},['train','steps','tram']],
-  Bangkok:[{market:.26,street:.14},['birds','dawn']],
-  Sydney:[{harbor:.28,walk:.09},['hull','gulls','motor']],
-  'New York':[{street:.23,walk:.18},['steps']],
-  Rio:[{surf:.27,walk:.12},['wash','birds','dawn']],
-  Kiruna:[{winter:.18},['snow']]
+  Stockholm:[{pier:.58},['gulls','motor','hull'],1,{gulls:.17,motor:.15,hull:.26}],
+  London:[{road:.23,walk:.14},['steps'],.98,{steps:.25}],
+  Paris:[{cafe:.27,distant:.14},['china','plate'],1,{china:.15,plate:.095}],
+  Rom:[{fountain:.23,walk:.14},['bells','steps'],1,{bells:.12,steps:.23}],
+  Kairo:[{market:.14,distant:.265},['steps','plate'],.94,{steps:.23,plate:.09}],
+  Tokyo:[{station:.19,crowd:.17},['train','steps','tram'],1.02,{train:.15,steps:.24,tram:.10}],
+  Bangkok:[{market:.17,street:.19},['birds','dawn'],.98,{birds:.09,dawn:.105}],
+  Sydney:[{harbor:.30,walk:.10},['hull','gulls','motor'],1.02,{hull:.26,gulls:.18,motor:.16}],
+  'New York':[{street:.24,walk:.16},['steps'],.99,{steps:.25}],
+  Rio:[{surf:.23,walk:.12},['wash','birds','dawn'],1.02,{wash:.13,birds:.09,dawn:.105}],
+  Kiruna:[{winter:.27},['snow'],1,{snow:.17}]
 };
+
+// Smooth short, loud passages before looping. Separate attack and release
+// avoid hard clipping. Market calls receive extra control in Cairo only.
+function balance242(buffer,calls,pier){
+  const rate=buffer.sampleRate;
+  const attack=Math.exp(-1/(.008*rate)),release=Math.exp(-1/(.23*rate));
+  const threshold=calls ? .072 : pier ? .085 : .13;
+  for(let channel=0;channel<buffer.numberOfChannels;channel++){
+    const data=buffer.getChannelData(channel);
+    let envelope=0;
+    for(let i=0;i<data.length;i++){
+      const power=data[i]*data[i];
+      envelope=power+(envelope-power)*(power>envelope?attack:release);
+      const gain=Math.min(1,threshold/Math.sqrt(envelope+1e-10));
+      data[i]=.46*Math.tanh(data[i]*gain/.46);
+    }
+  }
+}
 
 function ambience241(ctx,bus){
   let current,paused=false;
@@ -38,10 +57,12 @@ function ambience241(ctx,bus){
       if(!response.ok||response.status===204)throw Error('Missing recording');
       if(!controlled&&window.caches){
         const copy=response.clone();
-        caches.open('globeventure-0241').then(c=>c.put(path,copy)).catch(()=>{});
+        caches.open('globeventure-0242').then(c=>c.put(path,copy)).catch(()=>{});
       }
       const bytes=await response.arrayBuffer();
-      return new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail));
+      const decoded=await new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail));
+      balance242(decoded,scene.city==='Kairo'&&name==='market',name==='pier');
+      return decoded;
     })().catch(()=>{
       scene.clips.delete(name);
       return null;
@@ -72,7 +93,7 @@ function ambience241(ctx,bus){
       source.disconnect();level.disconnect();pan?.disconnect();
     };
     level.gain.setValueAtTime(0,now);
-    level.gain.linearRampToValueAtTime(gain,now+(loop?2:.015));
+    level.gain.linearRampToValueAtTime(gain*scene.trim,now+(loop?2:.015));
     source.start(now,loop?random(source.loopStart,buffer.duration-.2):0);
   }
 
@@ -107,7 +128,7 @@ function ambience241(ctx,bus){
     const steps=name==='snow'||name==='steps';
     if(buffer){
       const count=steps?Math.floor(random(3,6)):1;
-      for(let i=0;i<count;i++)play(scene,buffer,random(.16,.27),false,i*random(.51,.56));
+      for(let i=0;i<count;i++)play(scene,buffer,scene.events[name]*random(.88,1.10),false,i*random(.51,.56));
     }
     scene.next=ctx.currentTime+(steps?3:buffer?.duration||1)+random(9,24);
   }
@@ -121,7 +142,7 @@ function ambience241(ctx,bus){
       current=null;
     }
     if(!profile)return;
-    current??={city,clips:new Map(),voices:new Set(),abort:new AbortController(),
+    current??={city,trim:profile[2],events:profile[3],clips:new Map(),voices:new Set(),abort:new AbortController(),
       next:ctx.currentTime+random(4,9),retry:{}};
     for(const [name,gain] of Object.entries(profile[0])){
       if((current.retry[name]||0)<=ctx.currentTime)bed(current,name,gain);

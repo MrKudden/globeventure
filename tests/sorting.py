@@ -108,7 +108,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('.cargo')
     assert ev('''async()=>Promise.all(['salmon','herring','cod','belt','belt-full','stockholm-harbour','crate'].map(async name=>{
         const url='assets/sorting/'+name+'.webp'
-        const cache=await caches.open('globeventure-0241')
+        const cache=await caches.open('globeventure-0242')
         if(!await cache.match(url))throw Error(url)
         const img=new Image();img.src=url;await img.decode();return img.naturalWidth
     }))''')==[320,320,320,128,1500,1920,560]
