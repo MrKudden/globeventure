@@ -164,7 +164,7 @@ with sync_playwright() as pw:
     assert not errors, errors
     ev("async()=>{const game=await restoreCairo(3,()=>{});if(game.groups.length!==12)throw Error('Offline');modal.close()}")
     assert ev("""async()=>{
-      const cache=await caches.open('globeventure-0237b');
+      const cache=await caches.open('globeventure-0238cc0');
       for(const [url,w,h] of [[cairoSheet,2560,2048],['assets/restoration-bench.webp',1920,960]]){
         if(!await cache.match(url))return false;
         const img=new Image();img.src=url;await img.decode();

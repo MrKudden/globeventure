@@ -1,0 +1,39 @@
+/* Rio only. The same grid centers each falling cue over its instrument. */
+#modal[open]:has(.samba19){width:min(97vw,1050px);max-width:98vw}
+.task19.samba19{
+  --rail:clamp(6px,9vw,100px);
+  --pad:clamp(78px,23dvh,158px);
+  background:#12483e url(assets/samba/school.webp) center/cover no-repeat;
+  border-radius:12px;gap:0;overflow:hidden;padding:0 var(--rail) 5px;
+  box-shadow:inset 0 0 0 1px #704426
+}
+.samba19 header{background:#072e2cdb;border-radius:0 0 12px 12px;min-height:26px;padding:0 10px}
+.samba19 header b,.samba19 header small,.samba19 header strong{color:#fff3cb}
+.samba19 .track237{
+ height:clamp(103px,calc(100dvh - 163px - var(--pad)),390px);
+ background:linear-gradient(90deg,transparent 49.5%,#fce7ac52 49.5% 50.5%,transparent 50.5%) center left/ calc(100% / var(--lanes)) 100%,
+ linear-gradient(90deg,#ffdf9077 1px,transparent 1px) left top/ calc(100% / var(--lanes)) 100%,#062d2bd9;
+ border-inline:1px solid #ffdf9088;border-radius:0;box-shadow:none
+}
+.samba19 .zone237{background:#ffbf276b;box-shadow:0 0 12px #fbc44055}
+.samba19.task19 .pads19{gap:0;background:#082e2da6;border-radius:0 0 12px 12px}
+.samba19.task19 .pads19 button{
+  display:flex;flex-direction:column;align-items:center;justify-content:end;gap:1px;
+  background:none;border:none;box-shadow:none;border-radius:0;padding:0;height:var(--pad);
+  min-height:0;color:#ffefb9;opacity:1
+}
+.samba19 [data-drum] i{
+  display:block;height:calc(100% - 25px);max-width:100%;aspect-ratio:1;
+  background:url(assets/samba/instruments.webp) var(--sprite) center/300% 100% no-repeat;
+  filter:drop-shadow(0 3px 3px #0009);transform-origin:center bottom
+}
+.samba19 [data-drum] span{font-size:clamp(12px,1.9vw,16px);line-height:21px;border-radius:10px;padding:0 8px;background:#082926ef}
+.samba19 [data-drum="0"] span{color:#9edbff}
+.samba19 [data-drum="1"] span{color:#ffdc76}
+.samba19 [data-drum="2"] span{color:#ffb6ce}
+@media(orientation:portrait){
+ .task19.samba19{--rail:5px;--pad:clamp(90px,31vw,150px)}
+ .samba19 [data-drum] span{padding:0 2px}
+ .samba19 .track237{height:min(45dvh,380px)}
+}
+@media(max-height:360px){.task19.samba19{--pad:72px}.samba19 .track237{height:calc(100dvh - 220px)}}

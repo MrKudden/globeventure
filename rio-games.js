@@ -1,8 +1,9 @@
 function rioShift(id){
   const samba=id==='rioSamba';
+  if(samba)samba238.prepare();
   const session={bonus:0,best:0,patterns:[]};
   playShift(rioJobs[id],5,samba
-    ? 'Tryck på trumman när symbolens mitt når guldfältet. Visa rytm spelar upp mönstret. Spela följer pulsen och ger 5 kr per fyra träffar i en klar runda. Egen takt saknar tidskrav och kombobonus. Ljud är valfritt.'
+    ? 'Tryck på instrumentet när symbolens mitt når guldfältet. Visa rytm spelar upp mönstret. Spela följer pulsen och ger 5 kr per fyra träffar i en klar runda. Egen takt saknar tidskrav och kombobonus. Ljud är valfritt.'
     : 'Beatriz visar destination, antal platser och maxvikt. Välj hela grupper till samma mål och fyll exakt alla platser utan att överskrida vikten. Gruppvikten inkluderar bagage. Tryck igen för att ta bort en grupp. Ledtråd visar ett möjligt nästa steg.',
     samba?(round,submit)=>rioBeatRound(round,submit,session):rioCabinRound,
     false,null,samba?()=>{
