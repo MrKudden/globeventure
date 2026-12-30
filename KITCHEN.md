@@ -25,4 +25,4 @@ Centrera varje produkt med minst 24 px transparent marginal på alla sidor. Visa
 
 `serviceShift25(menu, random)` hanterar tid, turordning och kundplatser oberoende av stad. Menyn anger namn och bild för varje produkt. Rom sköter start, ersättning och testbehörighet. Tidigare testrekord och sparnycklar behålls. Cachen heter `globeventure-0251rs` för att skilja serveringen från den tidigare utgåvan med samma versionsnummer.
 
-Kör `python tests/kitchen.py chromium` respektive `python tests/kitchen.py webkit` med Playwright. Prova även på iPhone om tre bilder per gäst är tydliga när alla fyra platser är upptagna.
+Kör `ENGINE=chromium python tests/kitchen.py` respektive `ENGINE=webkit python tests/kitchen.py` med Playwright. Prova även på iPhone om tre bilder per gäst är tydliga när alla fyra platser är upptagna.
