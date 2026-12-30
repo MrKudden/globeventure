@@ -95,7 +95,7 @@ with sync_playwright() as pw:
     p.wait_for_function('offlineBeds===2')
     p.wait_for_function("sound12.sambaBus().ctx.state==='running'")
     p.wait_for_timeout(600)
-    assert ev("""async()=>!!await (await caches.open('globeventure-0251')).match('./assets/ambience/surf.mp3')""")
+    assert ev("""async()=>!!await (await caches.open('globeventure-0251rs')).match('./assets/ambience/surf.mp3')""")
     assert not errors,errors
     print('Eleven profiles, all recordings, Rio pause, saved mute and offline OK')
     browser.close()

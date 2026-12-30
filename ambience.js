@@ -57,7 +57,7 @@ function ambience241(ctx,bus){
       if(!response.ok||response.status===204)throw Error('Missing recording');
       if(!controlled&&window.caches){
         const copy=response.clone();
-        caches.open('globeventure-0251').then(c=>c.put(path,copy)).catch(()=>{});
+        caches.open('globeventure-0251rs').then(c=>c.put(path,copy)).catch(()=>{});
       }
       const bytes=await response.arrayBuffer();
       const decoded=await new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail));
