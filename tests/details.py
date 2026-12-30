@@ -60,7 +60,7 @@ with sync_playwright() as pw:
         check(f"sound12.effect('click');sound12.effect('{cue}')",cue)
     check("sound12.set('muted',true);sound12.effect('stamp')",None)
     check("sound12.set('muted',false);sound12.set('effects',0);sound12.effect('buy')",None)
-    assert ev("""async()=>!!await (await caches.open('globeventure-0251')).match('./assets/sfx/details.wav')""")
+    assert ev("""async()=>!!await (await caches.open('globeventure-0251rs')).match('./assets/sfx/details.wav')""")
     assert not errors,errors
     print('All cue regions, priority, purchases, progression, passport, mute and offline cache OK')
     browser.close()

@@ -1,7 +1,7 @@
-name: Kitchen Collection
+name: Restaurant Service
 on:
   push:
-    branches: [dev/kitchen-collection-v0.25.0]
+    branches: [dev/restaurant-service-v0.25.1]
     paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:

@@ -165,7 +165,7 @@ with sync_playwright() as pw:
     print('Visible hints, both shifts, pay, records, retry, cancellation and daily limit OK')
     ev("async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
     p.wait_for_function('navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0251') && keys.includes('globeventure-0170') && keys.includes('globeventure-0161')}""")
+    assert ev("""async()=>{const keys=await caches.keys();return keys.includes('globeventure-0251rs') && keys.includes('globeventure-0170') && keys.includes('globeventure-0161')}""")
     offline(p,server)
     p.reload()
     p.click('#resume')

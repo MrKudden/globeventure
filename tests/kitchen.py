@@ -31,97 +31,70 @@ with sync_playwright() as pw:
     ev("setup();start();sound12.set('muted',true);s.city='Rom';render();developerMenu()")
     assert ev("Object.keys(developerGames).filter(c=>developerGames[c].some(([n])=>n.includes('prototyp'))).join()==='Rom'")
     ev("""()=>{
-      for(const r of pizzaMenu25){
-        const m=kitchenShift25();m.advance(0);m.state.orders[0].recipe=r;
-        for(const i of r[1])m.drop('i'+i,'0');
-        if(m.drop('0','oven')!=='bake'||m.drop('oven','c1'))throw Error('Raw');
-        m.advance(2200);
-        if(m.drop('oven','c1')!=='served'||m.state.served!==1)throw Error(r[0]);
-        if(m.advance(60000)||m.drop('i1','0'))throw Error('End');
-      }
-      const m=kitchenShift25();m.advance(0);m.advance(11000);m.advance(25000);
-      if(!m.state.missed)throw Error('Expiry');
+      const m=serviceShift25(romeService25,()=>0);
+      m.advance(0);
+      if(m.state.orders.length!==2)throw Error('Start');
+      m.advance(18000);
+      m.advance(39000);
+      const c=m.state.orders[3],end=c.end;
+      const [a,b,d]=c.products;
+      if(c.products.length!==3||m.drop(b,c.id)!=='wrong'||c.end!==end-1400||c.index)throw Error('Order');
+      if(m.drop(a,c.id)!=='checked'||m.drop(b,c.id)!=='checked'||m.drop(d,c.id)!=='served')throw Error('Serve');
+      m.advance(41000);
+      if(!m.state.missed||m.state.orders[3].id===c.id||m.drop(a,c.id))throw Error('Replacement');
+      if(m.advance(60000)||m.drop(a,m.state.orders[3].id))throw Error('End');
       window.ms=0;performance.now=()=>ms
     }""")
     p.set_viewport_size(dict(width=844,height=390))
     p.locator('#testGames button').last.tap()
-    assert p.locator('.recipes25 article').count()==6
     p.locator('#choices button').first.tap()
-    assert not p.locator('.recipes25').count()
     before=ev('[s.cash,s.earned,s.time,s.xp,s.energy,s.career.Restaurang||0]')
     g=Gestures(p)
-    def zone(id):
-        return p.locator('[data-zone="'+str(id)+'"]')
-    def point(id):
-        b=zone(id).bounding_box()
-        assert b['width']>=44 and b['height']>=44,b
-        return dict(x=b['x']+b['width']/2,y=b['y']+b['height']/2)
-    def drag(a,b):
-        src,dest=point(a),point(b)
-        for t,pts in [('touchStart',[src]),('touchMove',[dest]),('touchEnd',[])]:
-            g.send('Input.dispatchTouchEvent',dict(type=t,touchPoints=pts))
     def advance(t):
         ev(f'ms={t}')
         ev('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))')
-    def recipe(id):
-        return ev("id=>pizzaMenu25.find(r=>r[0]===document.querySelector('[data-zone='+id+'] b').textContent)[1]",id)
-    def prepare(customer,board):
-        for i in recipe(customer):
-            drag('i'+i,board)
-    drag('i5',0)
-    assert zone(0).locator('.t5').count()==1,errors
-    zone(0).tap()
-    assert not zone(0).locator('.t5').count()
-    advance(11000)
-    prepare('c1',0)
-    prepare('c2',1)
-    p.screenshot(path='/tmp/roma-prep.png')
-    drag(0,'oven')
-    drag(1,'oven')
-    assert zone(1).locator('.layer25').count()>=3
-    advance(12100)
-    assert zone('oven').get_attribute('data-stage')=='baking'
-    p.screenshot(path='/tmp/roma-baking.png')
-    advance(14100)
-    assert zone('oven').get_attribute('data-stage')=='ready'
-    p.screenshot(path='/tmp/roma-ready.png')
-    drag('oven','c2')
-    assert zone('oven').get_attribute('data-stage')=='ready'
-    drag('oven',0)
-    drag(1,'oven')
-    drag(0,'c1')
-    assert not zone('c1').count()
-    advance(22200)
-    assert zone('oven').get_attribute('data-stage')=='burnt'
-    p.wait_for_timeout(520)
-    p.screenshot(path='/tmp/roma-burnt.png')
-    advance(24000)
-    assert zone('oven').get_attribute('data-stage')=='empty'
-    for t in (29000,34500,38200,41200):
+    def drag(name,guest):
+        def point(loc):
+            b=loc.bounding_box()
+            return dict(x=b['x']+b['width']/2,y=b['y']+b['height']/2)
+        src=point(p.locator('[data-product]').filter(has_text=name))
+        dest=point(guest)
+        for t,pts in [('touchStart',[src]),('touchMove',[dest]),('touchEnd',[])]:
+            g.send('Input.dispatchTouchEvent',dict(type=t,touchPoints=pts))
+    guests=p.locator('[data-guest]')
+    assert guests.count()==2
+    first=guests.first
+    def order(guest):
+        return guest.locator('span').evaluate_all('els=>els.map(e=>e.ariaLabel||e.getAttribute("aria-label"))')
+    drag(order(guests.last)[0],first)
+    assert guests.count()==2 and 'reject25' in first.get_attribute('class')
+    drag(order(first)[0],first)
+    assert guests.count()==1
+    advance(1300)
+    assert guests.count()==2
+    for t in (18000,20000,38000,39000,41000):
         advance(t)
-    ids=ev("[...document.querySelectorAll('.guests25>[data-zone]')].map(e=>e.dataset.zone)")
-    assert len(ids)==3,ids
-    prepare(ids[0],0)
-    prepare(ids[1],1)
-    drag(0,"oven")
-    drag("i0",0)
-    drag("i1",0)
-    advance(42200)
-    for w,h in [(568,320),(844,390),(1366,768)]:
+    assert guests.count()==4
+    for w,h in [(568,320),(844,390)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert ev("""()=>[...document.querySelectorAll('[data-zone]')].every(b=>{
+        assert ev("""()=>[...document.querySelectorAll('[data-guest],[data-product]')].every(b=>{
            const r=b.getBoundingClientRect();
            return r.width>=44&&r.height>=44&&r.x>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&
             b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
         })"""),w
-        p.screenshot(path=f'/tmp/roma-{w}.png')
+        p.screenshot(path=f'/tmp/service-{w}.png')
+    items=order(guests.last)
+    assert len(items)>=2
+    drag(items[0],guests.last)
+    assert p.locator('.checked25').count()==1
+    for item in items[1:]:
+        drag(item,guests.last)
+    assert guests.count()==3
     advance(60001)
-    p.wait_for_function("!document.querySelector('.pizzeria25')")
+    p.wait_for_function("!document.querySelector('.service25')")
     after=ev('[s.cash,s.earned,s.time,s.xp,s.energy,s.career.Restaurang]')
-    assert [a-b for a,b in zip(after,before)]==[50,50,4,5,-20,5],(before,after)
-    assert ev("s.records['Kök · Rom']===1")
-    ev("modal.close();romeTrattoria13()")
-    assert p.locator('#choices button').count()==4
+    assert [a-b for a,b in zip(after,before)]==[100,100,4,10,-20,10],(before,after)
+    assert ev("s.records['Kök · Rom']===2")
     assert not errors,errors
-    print('All recipes, parallel prep, corrections, oven, wrong guest, serving, burn, hit targets and pay OK')
+    print('Service, guest rotation, order, touch, pay and normal mode OK')
     browser.close()
